@@ -138,7 +138,9 @@ def run(period: str, decisions: dict | None = None, inbox: tuple = ()) -> dict:
         got = {**summary, **{b: boxes[b]["value"] for b in ("box1", "box4", "box5", "box6", "box7")}}
         checks = [{"item": k, "expected": D(v), "actual": got[k], "difference": got[k] - D(v), "match": got[k] == D(v)}
                   for k, v in key.items()]
-    open_flags = [f for f in flags if f["status"] == "open"]
+    open_flags = [f for f in flags if f["status"] in ("open", "ask client")]
+    sale_ids = {r["id"] for r in sales}
+    payouts = [p for p in payouts if start <= dt.date.fromisoformat(str(p["date"])) <= end or sale_ids & set(p["item_ids"])]
     result = {
         "client": "Larkhall Coffee Roasters Ltd", "vrn": "GB901234511", "period": period,
         "period_start": start, "period_end": end, "generated_at": dt.datetime.now().isoformat(timespec="seconds"),

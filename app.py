@@ -53,10 +53,13 @@ def show_evidence(s: dict, key: str):
     """Show the actual source: the CSV row, the PDF page, the photo, or the quoted message."""
     st.caption(src(s))
     if s.get("quote"):
-        st.info(f"**{s.get('from', '')}**, {s.get('date', '')}: “{s['quote']}”")
+        st.text(f"{s.get('from', '')}, {s.get('date', '')}:\n“{s['quote']}”")
         return
     f = DATA / s.get("file", "")
-    if not s.get("file") or not f.exists():
+    if not s.get("file"):
+        return
+    if not f.exists():
+        st.caption("Source file not in this copy. Unzip the Keane & Keith data pack into data/ to view it.")
         return
     suf = f.suffix.lower()
     if suf == ".csv" and "row" in s:
@@ -110,12 +113,13 @@ dec = decisions()
 for f in D["flags"]:
     if f["id"] in dec:
         f["status"], f["decision_note"] = dec[f["id"]]["decision"], dec[f["id"]].get("note")
-open_flags = [f for f in D["flags"] if f["status"] == "open"]
+UNRESOLVED = ("open", "ask client")
+open_flags = [f for f in D["flags"] if f["status"] in UNRESOLVED]
 
 st.title("Larkhall Coffee Roasters Ltd")
 st.caption(f"VAT {vat['vrn']} · period {vat['period_start']} to {vat['period_end']} · generated {vat['generated_at']}")
 if open_flags:
-    st.warning(f"DRAFT: needs review. {len(open_flags)} flag(s) open. Flagged items are left out of the boxes until decided.")
+    st.warning(f"DRAFT: needs review. {len(open_flags)} flag(s) unresolved. Flagged items are left out of the boxes until decided.")
 else:
     st.success("DRAFT: no open flags.")
 
@@ -128,7 +132,7 @@ for col, k in zip(cols, ("box1", "box4", "box5", "box6", "box7")):
 if b["box5"]["value"] < 0:
     st.caption("Box 5 is negative: HMRC owes Larkhall a repayment.")
 
-tabs = st.tabs(["VAT boxes", "Stripe payouts", f"Flags ({len(open_flags)} open)", "This week", "Fiona's checklist",
+tabs = st.tabs(["VAT boxes", "Stripe payouts", f"Flags ({len(open_flags)} unresolved)", "This week", "Fiona's checklist",
                 "Bank lines", "Markets & invoices"])
 
 # ------------------------------------------------------------------ boxes
@@ -172,7 +176,7 @@ with tabs[1]:
                        format_func=lambda i: next(f"{p['date']} · {money(p['net'])} · {i}" for p in pos if p["payout_id"] == i))
     p = next(p for p in pos if p["payout_id"] == pid)
     bank = next((l for l in D["bank"] if l["id"] == p["bank_id"]), None)
-    st.code(f"Stripe payout, {p['date']}".ljust(48) + f"{money(p['net']):>12}   " + (src(bank["source"]) if bank else "NOT ON BANK") + "\n"
+    st.code(f"Stripe payout, {p['date']}".ljust(48) + f"{money(p['net']):>12}   " + (src(bank["source"]) if bank else "not on this quarter's bank lines") + "\n"
             + f"  Sales ({p['n_charges']} charges)".ljust(48) + f"{money(p['sales']):>12}\n"
             + f"  Refunds ({p['n_refunds']})".ljust(48) + f"{money(-p['refunds']):>12}\n"
             + "  Stripe fees".ljust(48) + f"{money(-p['fees']):>12}\n"
@@ -186,7 +190,7 @@ with tabs[2]:
     who = c2.multiselect("Question for", sorted({f["ask"] for f in D["flags"]}))
     status = c3.multiselect("Status", sorted({f["status"] for f in D["flags"]}), default=None)
     order = {"high": 0, "medium": 1, "low": 2}
-    shown = [f for f in sorted(D["flags"], key=lambda f: (f["status"] != "open", order[f["severity"]], -(abs(f["amount"] or 0))))
+    shown = [f for f in sorted(D["flags"], key=lambda f: (f["status"] not in UNRESOLVED, order[f["severity"]], -(abs(f["amount"] or 0))))
              if f["severity"] in sev and (not who or f["ask"] in who) and (not status or f["status"] in status)]
     st.caption(f"{len(shown)} of {len(D['flags'])} flags shown. Decisions are saved to out/decisions.json.")
     for f in shown:

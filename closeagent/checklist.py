@@ -75,7 +75,8 @@ def _c_docs(res):
                       and "spend with no receipt" in r["description"].lower()]
     if included_cards:
         n = len(included_cards)
-        return "needs review", f"{n} card {'payment was' if n == 1 else 'payments were'} included without a receipt; standard rate assumed."
+        msg = f"{n} card {'payment was' if n == 1 else 'payments were'} included without a receipt; standard rate assumed."
+        return "needs review", msg + (f" {len(waiting)} other payment(s) still have no usable document." if waiting else "")
     msg = "Every Box 4 record points at a bill or receipt."
     return ("needs review", msg + f" {len(waiting)} payment(s) have no usable document; their VAT is disallowed until one arrives.") if waiting else ("pass", msg)
 

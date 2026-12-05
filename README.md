@@ -5,7 +5,22 @@ Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). 
 It reads the client's raw files, explains every bank line, builds the nine VAT boxes, traces each figure to a
 source row or PDF page, and flags what it cannot explain with one question for Fiona or Maya.
 
-## Live website
+## Piggy website (main frontend)
+
+**https://stealthoperation.github.io/Piggy_AI/**: the team's frontend, hosted on GitHub Pages from `main` by
+`.github/workflows/pages.yml`. Each push to `main` rebuilds it with a copy of `out/`, so it always shows the latest
+committed close. Source: `web/app.html`, `web/base.css`, `web/pig.html`, assembled by `scripts/build_web.py`.
+
+- **Landing upload:** drop files or a folder; each file is recognised and checked against the agent's latest run, and new files are listed for the next `make open`.
+- **Dashboard:** worked and open quarter, VAT box cards with drill-down to source rows, Stripe payouts, flags with Accept / Reject / Ask client, this week's messages, Fiona's checklist, bank lines.
+- **Working papers tab:** every sheet of `working_papers.json`, with PDF, Excel and JSON downloads.
+- **Flag decisions:** saved in the browser; download or connect `decisions.json`, put it at `out/decisions.json`, and the next `make open` applies it.
+- **Ask Piggy (chat and voice):** not connected yet. It needs an n8n webhook (`N8N_ASK_WEBHOOK`) and an ElevenLabs agent (`ELEVENLABS_AGENT_ID`) in `CONFIG` in `web/app.html`; until then the chat says so.
+
+Run it locally with `make web`, then open http://localhost:8000. Rebuild after editing `web/` with
+`python3 scripts/build_web.py`.
+
+## Review screen (Streamlit)
 
 **https://larkhall-vat.streamlit.app**: open it in any browser, nothing to install.
 

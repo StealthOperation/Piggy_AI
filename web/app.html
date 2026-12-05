@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piggy · Larkhall VAT close</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*BASE_CSS*/
+/* ---- dashboard additions ---- */
+.top{padding:34px 0 30px}
+.top .wrap{display:grid;grid-template-columns:1fr 240px;gap:4px 20px;align-items:center;min-height:auto}
+.client{font-size:46px;line-height:1.02;letter-spacing:-.04em;font-weight:700;margin:0}
+.meta{color:var(--muted);font-size:13.5px;margin:8px 0 14px}
+.seg{display:inline-flex;background:rgba(255,255,255,.7);border-radius:999px;padding:4px;gap:4px;box-shadow:0 6px 20px rgba(224,112,143,.12)}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;font:600 13.5px var(--font);color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.status{display:inline-block;margin-left:10px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.status.draft{background:#fff1d6;color:#a86b00}.status.closed{background:#e2f4ec;color:var(--ok)}
+.healthline{font-size:13px;color:var(--muted);text-align:center;margin-top:-4px}
+.healthline b{color:var(--ink);font-size:20px}
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+.boxcard{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:12px 14px;cursor:pointer;transition:.15s;text-align:left;font-family:var(--font);color:var(--ink)}
+.boxcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(224,112,143,.18)}
+.boxcard.on{outline:2px solid var(--pinkd)}
+.boxcard .k{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boxcard .v{font-size:22px;font-weight:700;letter-spacing:-.03em;margin:2px 0}
+.boxcard .c{font-size:11.5px;color:var(--muted)}
+.boxcard.zero{opacity:.55}
+main.wrap{padding-top:26px;padding-bottom:110px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:14px var(--font);color:var(--ink);background:#fff}
+.toolbar input:not([type=checkbox]){flex:1;min-width:200px}
+.toolbar input[type=checkbox]{padding:0}
+td:first-child{white-space:nowrap}
+.src{font-family:var(--mono);font-size:12px;color:#c2486c;text-decoration:none;white-space:nowrap}
+.src:hover{text-decoration:underline}
+.split{display:grid;grid-template-columns:280px 1fr;gap:18px}
+.list{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.list button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;padding:10px 12px;font:14px var(--font);cursor:pointer;text-align:left;color:var(--ink)}
+.list button.on{background:var(--lav)}
+.eq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 16px}
+.eq div{background:#fff8fa;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.eq b{display:block;font-size:20px;letter-spacing:-.02em}.eq span{font-size:12px;color:var(--muted)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.vs>div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.secthead{font-weight:700;margin:18px 0 6px;font-size:14px}
+.res{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.res.pass{background:#e2f4ec;color:var(--ok)}.res.nr{background:#fdf1dc;color:var(--warn)}.res.na{background:#f1eef0;color:var(--muted)}
+.quote{border-left:3px solid var(--pink);padding:6px 10px;margin:6px 0;white-space:pre-wrap;font-size:13px;background:#fff8fa;border-radius:0 8px 8px 0}
+.savebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8fa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+.err{background:#fde4e8;color:var(--bad);border-radius:12px;padding:12px;margin:10px 0}
+.more{margin-top:10px}
+@media (max-width:900px){.boxes{grid-template-columns:repeat(2,1fr)}.top .wrap,.split{grid-template-columns:1fr}.eq{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<!--PIG_TEMPLATE-->
+
+<header><div class="wrap">
+  <div class="logo">piggy</div>
+  <nav class="navpills"><a href="#" data-home>Upload</a><a href="#" data-goclose>Close</a><a href="#" data-openchat>Ask</a></nav>
+  <a class="btn-dark" id="ghLink" target="_blank" rel="noopener" style="text-decoration:none">Backend on GitHub</a>
+</div></header>
+
+<div id="landing">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Books that<br>close themselves.</h1>
+    <p class="lead">Drop in the quarter's bank exports and paperwork. Piggy explains every line, builds the VAT return and leaves only the real questions for your accountant.</p>
+    <label class="droppill" id="heroDrop">Drop bank CSVs, invoices and receipts
+      <span class="go">↓</span><input type="file" multiple hidden data-picker></label>
+  </div>
+  <div class="pigstage"><div class="glow"></div>
+    <svg class="sparkle" style="top:4%;right:14%" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z"/></svg>
+    <div id="landPig" style="width:330px;position:relative"></div></div>
+</div></section>
+<div class="wrap">
+  <div class="features">
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+      <h3>Upload as it comes.</h3><p>Bank exports, Stripe reports, bills, receipts and the client's messages, in whatever shape they arrive.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+      <h3>Every figure traced.</h3><p>Each VAT box opens to the rows behind it, back to the original file, row and page.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <h3>People decide.</h3><p>Anything unproven or suspicious waits for Fiona, and her decision is saved for the next run.</p></div>
+  </div>
+  <section class="work" id="work">
+    <div class="card">
+      <div class="cardhead"><h2>The upload</h2><button class="ghost" id="sampleBtn">🗂 Open Larkhall's close</button></div>
+      <label class="f">Client</label><div class="chips"><span class="pill on">Larkhall Coffee Roasters Ltd</span></div>
+      <label class="f">Documents</label>
+      <label class="dz" id="dz"><b>Drop files here</b> or click to browse<br><span class="hint">Or choose the client's whole folder.</span><input type="file" multiple hidden data-picker></label>
+      <div class="actions" style="margin-top:10px"><label class="ghost">📁 Choose a folder<input type="file" webkitdirectory multiple hidden data-picker></label></div>
+    </div>
+    <div class="card" id="statusCard"><div class="empty"><div id="emptyPig" style="width:150px;margin:0 auto"></div>
+      <h3>Nothing uploaded yet</h3><p>Drop the client's files and I'll check them against the close agent's latest run, then open the VAT close.</p></div></div>
+  </section>
+</div>
+</div>
+<div id="dash" hidden>
+<section class="hero top"><div class="wrap">
+  <div>
+    <h1 class="client" id="client">Larkhall Coffee Roasters Ltd</h1>
+    <div class="meta" id="meta">Loading the close…</div>
+    <div class="seg" id="quarters">
+      <button data-q="2026-06_2026-08">Worked quarter · Jun–Aug</button>
+      <button data-q="2026-09_2026-11">Open quarter · Sep–Nov</button>
+    </div><span class="status" id="statusTag"></span>
+  </div>
+  <div><div id="heroPig" style="width:190px;margin:0 auto"></div><div class="healthline" id="healthLine"></div></div>
+  <div class="boxes" id="boxes" style="grid-column:1/-1"></div>
+</div></section>
+
+<main class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="uploadNote"></div>
+  <div class="panel" id="view"><p class="hint">Loading…</p></div>
+</main>
+</div>
+
+<div id="drawer"></div>
+<button id="fab" data-openchat><span id="fabPig"></span>Ask Piggy</button>
+<div id="chat">
+  <div class="top" style="padding:10px 14px"><span id="chatPig"></span><div><div class="who">Piggy</div><div class="st" id="chatStatus">Ask me about Larkhall's numbers</div></div><button id="closeChat">✕</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sugg" id="sugg"></div>
+  <form class="composer" id="composer"><input id="q" placeholder="Ask Piggy…" autocomplete="off"><button type="button" class="mic" id="mic">🎙</button></form>
+</div>
+
+<script type="module">
+/* ================= Config ================= */
+const params = new URLSearchParams(location.search);
+const CONFIG = {
+  REPO: 'StealthOperation/Piggy_AI', BRANCH: 'main',
+  // Results written by the backend (make worked / make open). ?data=<url> overrides, e.g. a local server on out/
+  // GitHub Pages serves out/ next to index.html; a file:// copy falls back to the committed results on GitHub.
+  DATA_BASE: params.get('data') || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
+  N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: '',
+};
+const GH = `https://github.com/${CONFIG.REPO}`;
+document.getElementById('ghLink').href = GH;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gbp = v => v == null ? '' : (v < 0 ? '−' : '') + '£' + Math.abs(+v).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const whole = v => (v < 0 ? '−' : '') + '£' + Math.abs(Math.round(+v)).toLocaleString('en-GB');
+
+/* source → readable label + link to the original file in the backend repo */
+function srcLink(s){
+  if (!s || !s.file) return '';
+  const where = 'row' in s ? `row ${s.row}` : 'page' in s ? `p.${s.page}${'line' in s ? ` l.${s.line}` : ''}` : 'line' in s ? `line ${s.line}` : '';
+  const path = 'data/' + s.file.split('/').map(encodeURIComponent).join('/');
+  const anchor = /\.(csv|txt|eml)$/i.test(s.file) && (s.row || s.line) ? `?plain=1#L${s.row || s.line}` : '';
+  return `<a class="src" href="${GH}/blob/${CONFIG.BRANCH}/${path}${anchor}" target="_blank" rel="noopener" title="${esc(s.file)}">${esc(s.file.split('/').pop())}${where ? ' · ' + where : ''}</a>`;
+}
+
+/* ================= Pig ================= */
+const pigs = [];
+const mountPig = el => { const svg = $('#pigtpl').content.firstElementChild.cloneNode(true); el.replaceChildren(svg); pigs.push(svg); return svg; };
+['#heroPig','#fabPig','#chatPig','#landPig','#emptyPig'].forEach(s => mountPig($(s)));
+$('#landPig').addEventListener('click', () => setMood('happy', 1400));
+let baseMood = 'ok', moodT;
+const setMood = (m, ms) => { clearTimeout(moodT); pigs.forEach(p => p.dataset.mood = m); if (ms) moodT = setTimeout(() => setMood(baseMood), ms); };
+const setTalk = v => pigs.forEach(p => v ? p.dataset.talk = v : delete p.dataset.talk);
+const setThink = v => pigs.forEach(p => v ? p.dataset.think = 1 : delete p.dataset.think);
+document.addEventListener('mousemove', e => pigs.forEach(p => { const r = p.getBoundingClientRect(); if (!r.width) return;
+  const cx = r.left + r.width/2, cy = r.top + r.height*.42, a = Math.atan2(e.clientY-cy, e.clientX-cx), d = Math.min(3.5, Math.hypot(e.clientX-cx, e.clientY-cy)/70);
+  p.querySelectorAll('.look').forEach(g => g.style.transform = `translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`); }));
+$('#heroPig').addEventListener('click', () => setMood('happy', 1400));
+
+/* ================= Decisions (same shape the backend applies from out/decisions.json) ================= */
+const DKEY = 'piggy.flag-decisions';
+let decisions = JSON.parse(localStorage.getItem(DKEY) || '{}');
+let fileHandle = null;
+async function persist(){
+  localStorage.setItem(DKEY, JSON.stringify(decisions));
+  if (fileHandle) { try { const w = await fileHandle.createWritable(); await w.write(JSON.stringify(decisions, null, 1)); await w.close(); saveState = `Saved to ${fileHandle.name}`; }
+    catch (e) { saveState = 'Could not write the file: ' + e.message; } }
+  if (CONFIG.N8N_DECISION_WEBHOOK) fetch(CONFIG.N8N_DECISION_WEBHOOK, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(decisions)}).catch(()=>{});
+}
+let saveState = 'Saved in this browser. Connect a file to write decisions.json directly.';
+async function decide(id, decision){
+  decisions[id] = { decision, note: ($(`[data-note="${CSS.escape(id)}"]`)?.value || ''), at: new Date().toISOString().slice(0,19) };
+  await persist(); computeHealth(); render();
+  setMood(decision === 'ask client' ? 'ok' : 'happy', 1300);
+}
+
+/* ================= Data ================= */
+const cache = {};
+let Q = params.get('q') || '2026-09_2026-11', D = null, tab = 'boxes', selBox = 'box1', selPayout = null;
+async function load(q){
+  if (cache[q]) return cache[q];
+  const get = async f => { const r = await fetch(CONFIG.DATA_BASE + q + '/' + f + '.json'); if (!r.ok) throw new Error(`${f}.json: HTTP ${r.status}`); return r.json(); };
+  const [vat, flags, payouts, bank, records] = await Promise.all(['vat_return','flags','payouts','bank','records'].map(get));
+  const papers = await get('working-papers/working_papers').catch(() => null);
+  const rec = Object.fromEntries(records.map(r => [r.id, r])), bk = Object.fromEntries(bank.map(b => [b.id, b]));
+  return cache[q] = { vat, flags, payouts, bank, records, rec, bk, papers };
+}
+function computeHealth(){
+  const explained = D.bank.filter(b => b.status === 'explained').length, pct = 100 * explained / D.bank.length;
+  const open = D.flags.filter(f => f.status === 'open' && !decisions[f.id]);
+  const pen = open.reduce((s,f) => s + ({high:3, medium:1, low:.25}[f.severity] || 1), 0);
+  D.health = Math.max(0, Math.round(pct - pen)); D.openFlags = open;
+  baseMood = D.health >= 85 ? 'happy' : D.health >= 65 ? 'ok' : 'sad';
+  setMood(baseMood);
+  $('#healthLine').innerHTML = `Invoice health <b>${D.health}%</b><br>${explained}/${D.bank.length} bank lines explained · ${open.length} open flags`;
+}
+async function switchQuarter(q){
+  Q = q; document.querySelectorAll('#quarters button').forEach(b => b.classList.toggle('on', b.dataset.q === q));
+  $('#view').innerHTML = '<p class="hint">Loading the close…</p>'; setThink(true);
+  try { D = await load(q); } catch (e) { setThink(false); setMood('alarmed'); $('#view').innerHTML = `<div class="err">Could not load the backend results from ${esc(CONFIG.DATA_BASE)}. ${esc(e.message)}</div>`; return; }
+  setThink(false); selPayout = D.payouts[0]?.payout_id;
+  const v = D.vat;
+  $('#client').textContent = v.client;
+  $('#meta').textContent = `VAT ${v.vrn} · ${v.period_start} to ${v.period_end} · generated ${v.generated_at.replace('T',' ')}`;
+  const closed = !/draft/i.test(v.status || '') && q.startsWith('2026-06');
+  $('#statusTag').className = 'status ' + (/draft/i.test(v.status) ? 'draft' : 'closed'); $('#statusTag').textContent = v.status;
+  computeHealth(); renderBoxes(); render();
+}
+document.querySelectorAll('#quarters button').forEach(b => b.addEventListener('click', () => switchQuarter(b.dataset.q)));
+
+/* ================= Top: VAT box cards ================= */
+function renderBoxes(){
+  const show = ['box1','box4','box5','box6','box7','box2','box3','box8','box9'];
+  $('#boxes').innerHTML = show.map(k => { const b = D.vat.boxes[k]; const n = +k.slice(3);
+    return `<button class="boxcard ${k===selBox&&tab==='boxes'?'on':''} ${!b.value&&!b.records.length?'zero':''}" data-box="${k}">
+      <div class="k">Box ${n} · ${esc(b.label)}</div><div class="v">${n>=6?whole(b.value):gbp(b.value)}</div><div class="c">${b.records.length} records</div></button>`; }).join('');
+}
+
+/* ================= Views ================= */
+const TABS = () => [['boxes','Box drill-down'],['payouts','Stripe payouts', D.payouts.length],['flags','Flags', D.openFlags.length],
+  ['week','This week', D.vat.inbox?.changes?.length || 0],['check','Checklist', D.vat.checklist.filter(c=>c.result==='needs review').length],['bank','Bank lines', D.bank.length],['papers','Working papers']];
+let filter = '', limit = 150;
+const V = {};
+
+V.boxes = () => {
+  const b = D.vat.boxes[selBox], n = +selBox.slice(3);
+  let recs = b.records.map(id => D.rec[id]).filter(Boolean);
+  const f = filter.toLowerCase(); if (f) recs = recs.filter(r => JSON.stringify(r).toLowerCase().includes(f));
+  const field = n === 1 || n === 4 ? 'vat' : 'net';
+  const sum = recs.reduce((s,r) => s + (+r[field] || 0), 0);
+  const checks = D.vat.answer_key_checks;
+  return `<h2 style="margin:0 0 2px;font-weight:600;letter-spacing:-.03em">Box ${n} · ${esc(b.label)}</h2>
+    <p class="hint">${n>=6?whole(b.value):gbp(b.value)}${b.exact!=null?` (exact ${gbp(b.exact)})`:''} from ${b.records.length} records. ${n===5?'Box 5 = Box 3 − Box 4.':''} Click any card above to switch box.</p>
+    ${checks ? `<div class="savebar">✓ Checked against Tom's working papers: <b>${checks.filter(c=>c.match).length} of ${checks.length} match</b> ${checks.filter(c=>!c.match).map(c=>`<span class="tag high">${esc(c.item)} off by ${c.difference}</span>`).join('')}</div>` : ''}
+    <div class="toolbar"><input placeholder="Search customer, invoice, file…" value="${esc(filter)}" data-filter><span class="hint">${recs.length} shown · ${field} total ${gbp(sum)}</span></div>
+    <table><tr><th>Date</th><th>Item</th><th>Rate</th><th class="n">Net</th><th class="n">VAT</th><th>Came from</th></tr>
+    ${recs.slice(0, limit).map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.description)}<div class="hint">${esc(r.channel||'')} · ${esc(r.kind||'')}</div></td><td>${esc(r.vat_rate||'')}</td>
+      <td class="n">${gbp(r.net)}</td><td class="n">${gbp(r.vat)}</td><td>${srcLink(r.source)}</td></tr>`).join('')}</table>
+    ${recs.length > limit ? `<button class="pill more" data-more>Show all ${recs.length}</button>` : ''}`;
+};
+
+V.payouts = () => {
+  const p = D.payouts.find(p => p.payout_id === selPayout) || D.payouts[0]; if (!p) return '<p class="hint">No Stripe payouts in this quarter.</p>';
+  const bank = D.bk[p.bank_id], items = (p.item_ids || []).map(id => D.rec[id]).filter(Boolean);
+  return `<div class="split"><div class="list">${D.payouts.map(x => `<button class="${x.payout_id===p.payout_id?'on':''}" data-payout="${x.payout_id}"><span>${x.date}</span><span>${gbp(x.net)} ${x.matched?'✓':'<span class="tag high">!</span>'}</span></button>`).join('')}</div>
+    <div><h2 style="margin:0;font-weight:600;letter-spacing:-.03em">Payout ${esc(p.date)}</h2><p class="hint">${esc(p.payout_id)}</p>
+    <div class="eq"><div><b>${gbp(p.sales)}</b><span>${p.n_charges} sales</span></div><div><b>− ${gbp(Math.abs(p.refunds))}</b><span>${p.n_refunds} refunds</span></div>
+      <div><b>− ${gbp(p.fees)}</b><span>Stripe fees</span></div><div style="background:var(--lav)"><b>${gbp(p.net)}</b><span>net payout</span></div></div>
+    <div class="vs"><div><div class="hint">Stripe says</div><b>${gbp(p.net)}</b></div>
+      <div><div class="hint">Bank line</div>${bank ? `<b>${gbp(bank.amount)}</b> ${Math.abs(bank.amount-p.net)<.005?'<span class="ok">✓ matches</span>':'<span class="bad">✗ differs</span>'}<div class="hint">${esc(bank.date)} · ${esc(bank.description)}</div>${srcLink(bank.source)}` : '<span class="bad">No bank line found</span>'}</div></div>
+    <table><tr><th>Date</th><th>Item</th><th class="n">Gross</th><th>Came from</th></tr>${items.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.description)}<div class="hint">${esc(r.kind)}</div></td><td class="n">${gbp(r.gross ?? r.net)}</td><td>${srcLink(r.source)}</td></tr>`).join('')}</table></div></div>`;
+};
+
+V.flags = () => {
+  const order = {high:0, medium:1, low:2};
+  const flags = D.flags.slice().sort((a,b) => (!!decisions[a.id]) - (!!decisions[b.id]) || order[a.severity] - order[b.severity]);
+  return `<div class="savebar"><b>Decisions</b> <span id="saveState">${esc(saveState)}</span>
+      ${'showSaveFilePicker' in window ? '<button class="pill" data-connect>Connect decisions.json</button>' : ''}
+      <button class="pill" data-download>Download decisions.json</button>
+      <span class="hint">Put it at <code>out/decisions.json</code> and the next <code>make open</code> applies it.</span></div>` +
+  flags.map(f => { const d = decisions[f.id], done = d || f.status !== 'open';
+    return `<div class="qcard"><h4>${esc(f.title)} <span class="tag ${f.severity}">${f.severity}</span> ${f.amount!=null?`<span class="hint">${gbp(f.amount)} · ${esc(f.date||'')}</span>`:''}
+      ${/security|bank details/i.test(f.id+f.title) && !d ? '<span class="tag hold">on hold</span>' : ''}</h4>
+      <div>${esc(f.reason)}</div><div class="hint">Tried: ${esc(f.tried||'')}</div>
+      ${(f.evidence||[]).map(e => `<div class="ev"><b>evidence</b>${srcLink(e)}${e.quote?`<div class="quote">${esc(e.quote)}</div>`:''}</div>`).join('')}
+      <div class="ask"><b>Question for ${esc(f.ask)}.</b> ${esc(f.question)}</div>
+      ${d ? `<div class="done">✓ <b>${esc(d.decision)}</b> · ${esc(d.at)}${d.note?' · '+esc(d.note):''} <button class="pill" data-undo="${esc(f.id)}">Undo</button></div>`
+        : f.status !== 'open' ? `<div class="done">Status from the backend: <b>${esc(f.status)}</b>${f.decision_note?' · '+esc(f.decision_note):''}</div>`
+        : `<div class="actions"><input data-note="${esc(f.id)}" placeholder="Note (optional)" style="border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:13px var(--font);flex:1;min-width:160px">
+          <button class="pill on" data-decide="${esc(f.id)}" data-d="accepted">Accept</button><button class="pill" data-decide="${esc(f.id)}" data-d="rejected">Reject</button>
+          <button class="pill" data-decide="${esc(f.id)}" data-d="ask client">Ask client</button></div>`}</div>`; }).join('');
+};
+
+V.week = () => { const ch = D.vat.inbox?.changes || [];
+  if (!ch.length) return '<p class="hint">No new messages were taken in for this quarter. Switch to the open quarter to see this week.</p>';
+  return `<p class="hint">${D.vat.inbox.messages} messages read from ${D.vat.inbox.paths.map(esc).join(' and ')}. ${D.vat.inbox.skipped?.length ? `Skipped (cannot read): ${D.vat.inbox.skipped.map(s=>esc(s.split('/').pop())).join(', ')}.` : ''}</p>` +
+  ch.map(c => { const b = c.because || {}; const f = D.flags.find(x => x.id === c.flag);
+    return `<div class="qcard"><h4>${esc(c.title || f?.title || c.flag || 'Change')} ${c.amount!=null?`<span class="hint">${gbp(c.amount)}</span>`:''}</h4>
+      <div><span class="tag ${/raised/.test(c.change)?'high':/cleared|answered|arrived/.test(c.change)?'low':'medium'}">${esc(c.change.length>40?'updated':c.change)}</span> ${c.change.length>40?esc(c.change):''}</div>
+      <div class="ev"><b>because of</b>${srcLink(b)} ${b.from?`<span class="hint">from ${esc(b.from)}</span>`:''} ${b.date?`<span class="hint">${esc(b.date)}</span>`:''}${b.quote?`<div class="quote">${esc(b.quote)}</div>`:''}</div>
+      ${f ? `<button class="pill" data-gotoflag="${esc(f.id)}">Open the flag</button>` : ''}</div>`; }).join('');
+};
+
+V.check = () => { const cl = D.vat.checklist, t = r => cl.filter(c => c.result === r).length; let sec = '';
+  return `<div class="eq"><div><b class="ok">${t('pass')}</b><span>pass</span></div><div><b style="color:var(--warn)">${t('needs review')}</b><span>need review</span></div><div><b>${t('n/a')}</b><span>not applicable</span></div><div><b>${cl.length}</b><span>Fiona's checks</span></div></div>
+  <table>${cl.map(c => (c.section !== sec ? `<tr><td colspan="3" class="secthead">${esc(sec = c.section)}</td></tr>` : '') +
+    `<tr><td>${c.n}</td><td>${esc(c.text)}<div class="hint">${esc(c.why)}</div></td><td><span class="res ${c.result==='pass'?'pass':c.result==='n/a'?'na':'nr'}">${esc(c.result)}</span></td></tr>`).join('')}</table>`; };
+
+let bankOnlyFlagged = false;
+V.bank = () => { let rows = D.bank; if (bankOnlyFlagged) rows = rows.filter(b => b.status !== 'explained');
+  const f = filter.toLowerCase(); if (f) rows = rows.filter(b => JSON.stringify(b).toLowerCase().includes(f));
+  return `<div class="toolbar"><input placeholder="Search description, counterparty…" value="${esc(filter)}" data-filter>
+    <label class="hint"><input type="checkbox" data-onlyflagged ${bankOnlyFlagged?'checked':''}> Only unexplained</label><span class="hint">${rows.length} lines</span></div>
+  <table><tr><th>Date</th><th>Bank line</th><th class="n">Amount</th><th>What explains it</th><th>Source</th></tr>
+  ${rows.slice(0, limit).map(b => `<tr><td>${esc(b.date)}</td><td>${esc(b.description)}<div class="hint">${esc(b.category||b.type||'')}</div></td><td class="n">${gbp(b.amount)}</td>
+    <td><span class="tag ${b.status==='explained'?'ev':'miss'}">${esc(b.status)}</span> ${(b.explained_by||[]).map(e => `<div class="hint">${esc(e.text)}</div>`).join('')}
+      ${(b.documents||[]).map(d => typeof d === 'string' ? `<div class="hint">${esc(d)}</div>` : srcLink(d)).join(' ')}</td><td>${srcLink(b.source)}</td></tr>`).join('')}</table>
+  ${rows.length > limit ? `<button class="pill more" data-more>Show all ${rows.length}</button>` : ''}`; };
+
+let selSheet = 'W4 VAT return';
+const cell = v => typeof v === 'number' ? `<td class="n">${v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>` : `<td>${esc(v)}</td>`;
+V.papers = () => { const P = D.papers;
+  if (!P) return `<div class="err">No working papers for this quarter yet. Run <code>make papers</code> in the backend and commit <code>out/</code>.</div>`;
+  const base = CONFIG.DATA_BASE + Q + '/working-papers/', name = encodeURIComponent(P.file), sheets = P.sheets;
+  if (!sheets[selSheet]) selSheet = Object.keys(sheets)[0];
+  const s = sheets[selSheet];
+  return `<div class="savebar"><b>Working papers</b> in Tom's format: <a class="pill" href="${base + name}.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+      <a class="pill" href="${base + name}.xlsx" download>Download Excel</a> <a class="pill" href="${base}working_papers.json" target="_blank" rel="noopener">JSON</a>
+      <span class="hint">${esc(P.file)}</span></div>
+    <div class="toolbar">${Object.keys(sheets).map(k => `<button class="pill ${k===selSheet?'on':''}" data-sheet="${esc(k)}">${esc(k)}</button>`).join(' ')}</div>
+    <h3>${esc(s.title || selSheet)}</h3>
+    ${s.kv ? `<table>${s.kv.map(([k,v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table>` : ''}
+    ${s.head ? `<table><tr>${s.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${s.values.map(r => `<tr>${r.map(cell).join('')}</tr>`).join('')}</table>` : ''}
+    ${s.lines ? `<ol>${s.lines.map(l => `<li>${esc(l.replace(/^\d+\.\s*/, ''))}</li>`).join('')}</ol>` : ''}
+    ${s.note ? `<p class="hint">${esc(s.note)}</p>` : ''}`; };
+
+function render(){
+  $('#tabs').innerHTML = TABS().map(([k,l,n]) => `<button class="pill ${k===tab?'on':''}" data-tab="${k}">${l}${n?`<span class="n">${n}</span>`:''}</button>`).join('');
+  $('#view').innerHTML = V[tab](); renderBoxes();
+}
+
+/* ================= Events ================= */
+document.addEventListener('click', async e => {
+  const sh = e.target.closest('[data-sheet]'); if (sh) { selSheet = sh.dataset.sheet; render(); return; }
+  const t = e.target.closest('[data-box],[data-tab],[data-payout],[data-decide],[data-undo],[data-download],[data-connect],[data-more],[data-gotoflag],[data-openchat],#closeChat'); if (!t) return;
+  if (t.dataset.box) { selBox = t.dataset.box; tab = 'boxes'; filter = ''; limit = 150; render(); $('#tabs').scrollIntoView({behavior:'smooth'}); }
+  else if (t.dataset.tab) { tab = t.dataset.tab; filter = ''; limit = 150; render(); }
+  else if (t.dataset.payout) { selPayout = t.dataset.payout; render(); }
+  else if (t.dataset.decide) decide(t.dataset.decide, t.dataset.d);
+  else if (t.dataset.undo) { delete decisions[t.dataset.undo]; await persist(); computeHealth(); render(); }
+  else if ('download' in t.dataset) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(decisions, null, 1)], {type:'application/json'})); a.download = 'decisions.json'; a.click(); }
+  else if ('connect' in t.dataset) { try { fileHandle = await showSaveFilePicker({suggestedName:'decisions.json', types:[{description:'JSON', accept:{'application/json':['.json']}}]}); await persist(); render(); } catch {} }
+  else if ('more' in t.dataset) { limit = 1e9; render(); }
+  else if (t.dataset.gotoflag) { tab = 'flags'; render(); }
+  else if (t.id === 'closeChat') { $('#chat').classList.remove('open'); $('#fab').style.display = ''; }
+  else if (t.hasAttribute('data-openchat')) { e.preventDefault(); $('#chat').classList.add('open'); $('#fab').style.display = 'none'; }
+});
+document.addEventListener('input', e => { if (e.target.matches('[data-filter]')) { filter = e.target.value; const pos = e.target.selectionStart; render(); const i = $('[data-filter]'); i.focus(); i.setSelectionRange(pos, pos); } });
+document.addEventListener('change', e => { if (e.target.matches('[data-onlyflagged]')) { bankOnlyFlagged = e.target.checked; render(); } });
+
+/* ================= Ask Piggy ================= */
+const say = (t, who='pig') => { const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = t; $('#msgs').append(d); $('#msgs').scrollTop = 1e9; };
+const status = t => $('#chatStatus').textContent = t;
+say("Hi Maya! Ask me why a number is what it is. I'll answer from the close and show you where it came from. Anything the records can't settle goes to Fiona.");
+$('#sugg').innerHTML = ['Why is Box 5 a repayment this quarter?', 'Sales are up but the bank keeps going down. Why?', 'Steamline want 10x my biggest order on 60-day terms. Can I take it?']
+  .map(s => `<button type="button" class="pill">${esc(s)}</button>`).join('');
+$('#sugg').addEventListener('click', e => { if (e.target.matches('.pill')) ask(e.target.textContent); });
+const summary = () => D && { quarter: Q, boxes: Object.fromEntries(Object.entries(D.vat.boxes).map(([k,b]) => [k, {label:b.label, value:b.value}])),
+  sales_summary: D.vat.sales_summary, purchase_summary: D.vat.purchase_summary, assumptions: D.vat.assumptions,
+  open_flags: D.openFlags.map(f => ({id:f.id, severity:f.severity, title:f.title, amount:f.amount, question:f.question})) };
+async function ask(q){
+  if (!q.trim()) return; say(q, 'me'); $('#q').value = '';
+  if (!CONFIG.N8N_ASK_WEBHOOK) { say('Piggy is not connected yet. Set N8N_ASK_WEBHOOK in CONFIG.', 'sys'); return; }
+  setThink(true); status('Checking the close…');
+  try { const res = await (await fetch(CONFIG.N8N_ASK_WEBHOOK, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q, client:'larkhall', summary:summary()})})).json();
+    setThink(false); setTalk('anim'); status('Talking'); say(res.answer);
+    setTimeout(() => { setTalk(null); status("Ask me about Larkhall's numbers"); }, Math.min(6000, 55 * res.answer.length));
+    if (res.open_box) { selBox = res.open_box; tab = 'boxes'; render(); }
+    if (res.open_flag) { tab = 'flags'; render(); }
+  } catch (err) { setThink(false); setMood('alarmed', 1800); say('Could not reach n8n: ' + err.message, 'sys'); status('Connection problem'); }
+}
+$('#composer').addEventListener('submit', e => { e.preventDefault(); ask($('#q').value); });
+let live = null;
+$('#mic').addEventListener('click', async () => {
+  if (live) { await live.endSession(); return; }
+  if (!CONFIG.ELEVENLABS_AGENT_ID) { say('Voice is not connected yet. Set ELEVENLABS_AGENT_ID in CONFIG.', 'sys'); return; }
+  try { await navigator.mediaDevices.getUserMedia({audio:true});
+    const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm');
+    live = await Conversation.startSession({ agentId: CONFIG.ELEVENLABS_AGENT_ID,
+      clientTools: { get_close_summary: () => JSON.stringify(summary()), open_box: ({box}) => { if (!D.vat.boxes[box]) return 'unknown box'; selBox = box; tab = 'boxes'; render(); return 'opened'; },
+        open_flags: () => { tab = 'flags'; render(); return 'opened'; } },
+      onConnect: () => { $('#mic').classList.add('live'); status('Listening…'); },
+      onDisconnect: () => { live = null; $('#mic').classList.remove('live'); setTalk(null); status("Ask me about Larkhall's numbers"); },
+      onModeChange: ({mode}) => { setTalk(mode === 'speaking' ? 'anim' : null); status(mode === 'speaking' ? 'Talking' : 'Listening…'); },
+      onMessage: ({message, source}) => say(message, source === 'user' ? 'me' : 'pig'),
+      onError: err => { say('Voice error: ' + err, 'sys'); setMood('alarmed', 1800); } });
+  } catch (err) { say('Could not start voice: ' + err.message, 'sys'); setMood('alarmed', 1800); }
+});
+
+/* ================= Landing → upload → close ================= */
+const kindOf = n => { n = n.toLowerCase();
+  if (/stripe|payout_reconciliation|balance_change/.test(n)) return 'Stripe report'; if (/bank|^\d{4}-\d{2}\.csv$|statement/.test(n)) return 'bank export';
+  if (/^lcr-\d+|sales-invoice/.test(n)) return 'sales invoice'; if (/remittance/.test(n)) return 'remittance'; if (/items-|till/.test(n)) return 'till export';
+  if (/card_|thameside_card/.test(n)) return 'card statement'; if (/\.eml$/.test(n)) return 'email'; if (/_chat\.txt|whatsapp/.test(n)) return 'WhatsApp';
+  if (/\.(opus|txt)$/.test(n) && /audio|ptt/.test(n)) return 'voice note'; if (/\.(jpe?g|png|heic)$/.test(n)) return 'photo or receipt';
+  if (/\.(pdf|xml)$/.test(n)) return 'bill'; if (/\.xlsx?$/.test(n)) return 'spreadsheet'; return 'other'; };
+function showDash(){ $('#landing').hidden = true; $('#dash').hidden = false; scrollTo(0,0); if (!D) switchQuarter(Q); }
+function showLanding(){ $('#dash').hidden = true; $('#landing').hidden = false; scrollTo(0,0); setMood('ok'); }
+async function handleUpload(list){
+  const files = [...list].filter(f => !f.name.startsWith('.')); if (!files.length) return;
+  $('#work').scrollIntoView({behavior:'smooth'});
+  const steps = [`Reading ${files.length} file${files.length>1?'s':''}`, 'Recognising bank, Stripe, bills and messages', "Checking them against the close agent's latest run", 'Opening the VAT close'];
+  $('#statusCard').innerHTML = `<div class="empty"><div id="workPig" style="width:130px;margin:0 auto"></div><h3>Reading your files…</h3><ul class="steps">${steps.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  mountPig($('#workPig')); setThink(true);
+  const li = [...document.querySelectorAll('.steps li')], tick = async i => { await new Promise(r=>setTimeout(r,300)); li[i].classList.add('done'); };
+  await tick(0); const kinds = {}; files.forEach(f => (kinds[kindOf(f.name)] ??= []).push(f.name)); await tick(1);
+  let known = new Set(), err = null;
+  try { D = await load(Q);
+    const add = s => s?.file && known.add(s.file.split('/').pop());
+    D.records.forEach(r => add(r.source)); D.bank.forEach(b => add(b.source)); D.flags.forEach(f => (f.evidence||[]).forEach(add));
+    (D.vat.inbox?.changes||[]).forEach(c => add(c.because));
+  } catch (e) { err = e; }
+  await tick(2); setThink(false);
+  if (err) { setMood('alarmed'); $('#statusCard').insertAdjacentHTML('beforeend', `<div class="err">Could not reach the close agent's results: ${esc(err.message)}</div>`); return; }
+  const inRun = files.filter(f => known.has(f.name)), fresh = files.filter(f => !known.has(f.name));
+  await tick(3);
+  $('#uploadNote').innerHTML = `<div class="savebar"><b>Your upload</b> ${files.length} files · ${Object.entries(kinds).map(([k,v])=>`${v.length} ${esc(k)}`).join(' · ')}.
+    <span><b class="ok">${inRun.length}</b> are in the close agent's run from ${esc(D.vat.generated_at.replace('T',' '))}.</span>
+    ${fresh.length ? `<span><b style="color:var(--warn)">${fresh.length} new</b> (${fresh.slice(0,6).map(f=>esc(f.name)).join(', ')}${fresh.length>6?'…':''}). They join the figures after the next <code>make open</code>.</span>` : '<span>Nothing new: these figures already include every file.</span>'}</div>`;
+  $('#landing').hidden = true; $('#dash').hidden = false; scrollTo(0,0); await switchQuarter(Q);
+}
+document.querySelectorAll('[data-picker]').forEach(inp => inp.addEventListener('change', e => handleUpload(e.target.files)));
+for (const z of [$('#dz'), $('#heroDrop')]) {
+  z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('over'); }); z.addEventListener('dragleave', () => z.classList.remove('over'));
+  z.addEventListener('drop', e => { e.preventDefault(); z.classList.remove('over'); handleUpload(e.dataTransfer.files); });
+}
+$('#sampleBtn').addEventListener('click', () => { $('#uploadNote').innerHTML = ''; showDash(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-home]')) { e.preventDefault(); showLanding(); } else if (e.target.closest('[data-goclose]')) { e.preventDefault(); showDash(); } });
+if (location.hash === '#close' || params.get('q')) showDash(); else setMood('ok');
+</script>
+</body>
+</html>

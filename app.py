@@ -2,7 +2,7 @@
 
     streamlit run app.py
 """
-import csv, io, json, datetime as dt
+import csv, io, json, os, datetime as dt
 from pathlib import Path
 import pandas as pd
 import streamlit as st
@@ -27,14 +27,20 @@ def load(period: str, stamp: float) -> dict:
     return out
 
 
+PUBLIC = os.environ.get("LARKHALL_SAVE_DECISIONS") != "1"
+
+
 def decisions() -> dict:
+    if PUBLIC:
+        return st.session_state.setdefault("decisions", {})
     return json.loads(DECISIONS.read_text()) if DECISIONS.exists() else {}
 
 
 def decide(fid: str, decision: str, note: str):
     d = decisions()
     d[fid] = {"decision": decision, "note": note, "at": dt.datetime.now().isoformat(timespec="seconds")}
-    DECISIONS.write_text(json.dumps(d, indent=1))
+    if not PUBLIC:
+        DECISIONS.write_text(json.dumps(d, indent=1))
 
 
 def money(x) -> str:
@@ -104,6 +110,9 @@ def records_table(recs: list, key: str):
 # ------------------------------------------------------------------ header
 label = st.sidebar.radio("Quarter", list(PERIODS))
 period = PERIODS[label]
+if PUBLIC:
+    st.sidebar.info("Public copy: figures come from the results committed to GitHub. "
+                    "Flag decisions you make here are only visible to you and are lost when you close the page.")
 if not (OUT / period / "vat_return.json").exists():
     st.error(f"No output for {period}. Run `make demo` first.")
     st.stop()
@@ -132,7 +141,7 @@ for col, k in zip(cols, ("box1", "box4", "box5", "box6", "box7")):
 if b["box5"]["value"] < 0:
     st.caption("Box 5 is negative: HMRC owes Larkhall a repayment.")
 
-tabs = st.tabs(["VAT boxes", "Stripe payouts", f"Flags ({len(open_flags)} unresolved)", "This week", "Fiona's checklist",
+tabs = st.tabs(["VAT boxes", "Stripe payouts", "Flags", "This week", "Fiona's checklist",
                 "Bank lines", "Markets & invoices"])
 
 # ------------------------------------------------------------------ boxes
@@ -195,7 +204,7 @@ with tabs[2]:
     order = {"high": 0, "medium": 1, "low": 2}
     shown = [f for f in sorted(D["flags"], key=lambda f: (f["status"] not in UNRESOLVED, order[f["severity"]], -(abs(f["amount"] or 0))))
              if f["severity"] in sev and (not who or f["ask"] in who) and (not status or f["status"] in status)]
-    st.caption(f"{len(shown)} of {len(D['flags'])} flags shown. Decisions are saved to out/decisions.json.")
+    st.caption(f"{len(open_flags)} unresolved. {len(shown)} of {len(D['flags'])} flags shown. " + ("Decisions are kept for this browser tab only." if PUBLIC else "Decisions are saved to out/decisions.json."))
     for f in shown:
         head = f"{SEV[f['severity']]} {f['title']} · {money(f['amount'])} · {f['date'] or ''} · **{f['status']}**"
         with st.expander(head):

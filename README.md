@@ -5,23 +5,32 @@ Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). 
 It reads the client's raw files, explains every bank line, builds the nine VAT boxes, traces each figure to a
 source row or PDF page, and flags what it cannot explain with one question for Fiona or Maya.
 
-## Run the website (no data pack needed)
+## Live website
+
+Hosted on Streamlit Community Cloud, straight from the `main` branch of this repo: anyone with the link can open it,
+and it redeploys automatically when `main` changes. To set it up (once): sign in at https://share.streamlit.io with
+GitHub, click **Create app**, choose repo `StealthOperation/Piggy_AI`, branch `main`, main file `app.py`, then **Deploy**.
+
+The live site shows the results committed in `out/`. To update the numbers, re-run `make worked` and `make open`
+then commit `out/2026-*` and push.
+
+## Run the website
 
 The results for both quarters are already in `out/`, so the review screen works straight from a clone:
 
 ```
 pip install -r requirements.txt
-make ui            # or: python3 -m streamlit run app.py --server.address 127.0.0.1
+make ui            # or: LARKHALL_SAVE_DECISIONS=1 python3 -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 Then open http://localhost:8501. Use the sidebar to switch between the worked quarter and the open quarter.
-Without the data pack you see every figure, record, flag and source reference; the "show the original row / PDF /
-photo" previews need the pack in `data/`.
+The Keane & Keith data pack (synthetic hackathon data) is included in `data/`, so the "show the original row / PDF /
+photo" previews work too. `data/` is never modified by the code.
 
-## Re-run the numbers (needs the data pack)
+## Re-run the numbers
 
 ```
-# unzip the Keane & Keith pack into ./data (never modified by the code); install the tesseract-ocr system package
+# needs the tesseract-ocr system package for receipt photos
 make test      # 13 tests against Tom's worked quarter
 make worked    # Jun-Aug 2026: every box equals Tom's working papers
 make open      # Sep-Nov 2026 draft, taking in the client emails and the this-week folder

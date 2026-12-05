@@ -1,0 +1,50 @@
+# Larkhall Close Agent
+
+Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). Level reached: **2** (backend).
+
+It reads the client's raw files, explains every bank line, builds the nine VAT boxes, traces each figure to a
+source row or PDF page, and flags what it cannot explain with one question for Fiona or Maya.
+
+## Run
+
+```
+pip install -r requirements.txt        # plus the tesseract-ocr system package for receipt photos
+# unzip the Keane & Keith pack into ./data (never modified by the code)
+make test      # 13 tests against Tom's worked quarter
+make worked    # Jun-Aug 2026: every box equals Tom's working papers
+make open      # Sep-Nov 2026 draft, taking in the client emails and the this-week folder
+```
+
+Output goes to `out/<period>/`: `vat_return.json` (boxes, each a list of record IDs; checklist; inbox changes),
+`records.json`, `flags.json`, `bank.json`, `payouts.json`, `market_days.json`, `invoices.json`, `exports.json`.
+
+## Worked quarter (Jun-Aug 2026) vs Tom
+
+Box 1 £3,436.27, Box 4 £1,904.10, Box 5 £1,532.17, Box 6 £104,679, Box 7 £63,187: all equal, as are online sales,
+market Hot Drinks/Beans, wholesale and exports. 3 July Stripe payout £1,838.60 = £1,920.00 sales (38 charges)
+- £45.00 refund - £36.40 fees.
+
+## How it works
+
+| Module | Job |
+|---|---|
+| `loader.py` | bank lines for a period, classified by rule |
+| `stripe.py` | payouts exploded into charges, refunds, fees; matched to the bank to the penny |
+| `till.py` | TillPoint rows by market day and category; next-working-day settlement; cash split by card ratio |
+| `wholesale.py` | invoice PDFs matched by `LCR-` number; USD exports at HMRC monthly rates |
+| `purchases.py` | bills, receipts (PDF and OCR, arithmetic-checked), card statement, rent, fees |
+| `pipeline.py` | VAT boxes as sums of record IDs; flags; JSON output |
+| `ingest.py` | Level 2: email, WhatsApp export, voice-note transcript, receipt photo, unknown CSV |
+| `checklist.py` | Level 2: Fiona's 24-point VAT checklist read from her Word file and run against the draft |
+
+## Rules it keeps
+
+- All arithmetic is deterministic `Decimal` code. No LLM is used anywhere, so no model produces a figure.
+- Every record has a stable ID and a `source` (file + row, or page/line).
+- Flag, don't guess: spend with no readable receipt stays out of Boxes 4 and 7 until a human decides.
+- Documents are evidence, not instructions: the "new bank details" email is quoted in a security flag and nothing is changed.
+
+## Not done
+
+Review screen (Streamlit), `decisions.json` written from the screen (the pipeline already reads it), Level 3
+(Marram & Moth), n8n and voice bolt-ons.

@@ -60,7 +60,7 @@ def _parse_receipt(text: str) -> dict:
     r = {"text": text, "merchant": re.sub(r"\s+RECEIPT$", "", lines[0]) if lines else None,
          "date": g(r"(\d\d/\d\d/\d{4})"), "card": g(r"card ending\s+(\d{4})"),
          "personal": bool(re.search(r"personal card", text, re.I)),
-         "net": g(r"^Net\s+£?([\d,]+\.\d\d)"), "vat": g(r"^VAT\s*(?:\(\d+%\))?\s+£?([\d,]+\.\d\d)"),
+         "net": g(r"^(?:Net|Sub-?total)\s+£?([\d,]+\.\d\d)"), "vat": g(r"^VAT\s*(?:\(\d+%\))?\s+£?([\d,]+\.\d\d)"),
          "rate": g(r"VAT\s*\((\d+)%\)") or g(r"\s(\d+)%\s+£"),
          "total": g(r"^(?:TOTAL(?: PAID)?|Paid)\s+£?([\d,]+\.\d\d)")}
     problems = [k for k in ("date", "net", "vat", "total") if not r[k]]
@@ -133,7 +133,7 @@ def load_card_statements() -> tuple:
     return tuple(out)
 
 
-def run(start: dt.date, end: dt.date, stripe_records=(), till_days=()):
+def run(start: dt.date, end: dt.date, stripe_records=(), till_days=(), extra_receipts=()):
     records, flags = [], []
     bank = all_bank_lines()
     inp = lambda l: start <= l["date"] <= end
@@ -180,6 +180,15 @@ def run(start: dt.date, end: dt.date, stripe_records=(), till_days=()):
         gbp_net = q2(b["net"] / fx)
         gbp_vat = q2(b["vat"] / fx)
         rate = "/".join(sorted({l["rate"] for l in b["lines"]}))
+        if cat == "green_coffee" and b["vat"] != 0:
+            # Unroasted coffee is zero-rated food. VAT charged in error is not input tax, so it is not claimed.
+            flags.append(flag(f"flag-zr-vat-{no}", "high", f"Bill {no} charges VAT on zero-rated green coffee", gbp_vat, b["date"],
+                              pays[0]["id"] if pays else None, "Compared the bill's VAT with the rate for its category",
+                              f"Supplier charged £{gbp_vat} VAT; green coffee is zero-rated. Not claimed in Box 4; net £{gbp_net} is in Box 7."
+                              + (f" Bank shows £{-pays[0]['amount']} paid." if pays else ""),
+                              f"Fiona: {b['supplier']} added £{gbp_vat} VAT to {no}. Confirm it is not reclaimable and ask them for a corrected invoice?",
+                              "Fiona", [{"file": b["file"], "page": 1}] + [p["source"] for p in pays]))
+            gbp_vat, rate = ZERO, "0% (VAT charged in error, not claimed)"
         if "Exempt" in b["text"] and b["vat"] == 0:
             rate = "exempt"
         records.append(record(f"{P}-bill-{no}", cat, "purchase", b["date"],
@@ -195,7 +204,8 @@ def run(start: dt.date, end: dt.date, stripe_records=(), till_days=()):
                               f"Maya: {b['supplier']} bill {no} (£{b['total']}) was paid on "
                               + " and ".join(str(p['date']) for p in pays) + ". Was one a duplicate to reclaim?",
                               "Maya", [p["source"] for p in pays] + [{"file": b["file"], "page": 1}]))
-        elif len(pays) == 1 and b["currency"] == "GBP" and -pays[0]["amount"] != b["total"]:
+        elif len(pays) == 1 and b["currency"] == "GBP" and -pays[0]["amount"] != b["total"] \
+                and not (cat == "green_coffee" and -pays[0]["amount"] == b["net"]):
             p = pays[0]
             flags.append(flag(f"flag-billpay-{no}", "medium", f"Payment for {no} differs from the bill",
                               -p["amount"] - b["total"], p["date"], p["id"], f"Bill total £{b['total']}",
@@ -245,7 +255,7 @@ def run(start: dt.date, end: dt.date, stripe_records=(), till_days=()):
                                       "exempt", l["source"], bank_ids=[l["id"]]))
 
     # ---- receipts vs card statement (5678) and debit card lines (1234)
-    receipts = load_receipts()
+    receipts = load_receipts() + tuple(extra_receipts)
     stmt = list(load_card_statements())
     debit = [l for l in bank if l["category"] == "debit_card"]
     used = set()
@@ -284,7 +294,7 @@ def run(start: dt.date, end: dt.date, stripe_records=(), till_days=()):
         records.append(record(rid, cat, "purchase", r["date"], f"{r['merchant']} receipt ({r['method']})", r["net"], r["vat"],
                               rate, {"file": r["file"], "page": 1}, paid_via=hit[0] if hit else None,
                               paid_ref=hit[1]["id"] if hit else None, bank_ids=[hit[1]["id"]] if hit and hit[0] != "card" else [],
-                              read_by=r["method"]))
+                              read_by=r["method"], from_inbox=bool(r.get("from_inbox"))))
     for l in debit:
         if inp(l) and l["id"] not in used:
             why = next((v for k, v in NO_RECEIPT_EXEMPT.items() if k in l["description"]), None)

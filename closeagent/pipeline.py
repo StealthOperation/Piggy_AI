@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse, json, datetime as dt
 from decimal import Decimal, ROUND_DOWN, ROUND_UP
 from pathlib import Path
-from . import loader, stripe, till, wholesale, purchases
+from . import loader, stripe, till, wholesale, purchases, ingest as ingest_mod, checklist
 from .common import D, ZERO, DATA, parse_period, to_jsonable, flag, q2
 
 OUT = DATA.parent / "out"
@@ -27,14 +27,19 @@ def _sum(recs, field):
     return sum((r[field] for r in recs), ZERO)
 
 
-def run(period: str, decisions: dict | None = None) -> dict:
+def run(period: str, decisions: dict | None = None, inbox: tuple = ()) -> dict:
     start, end = parse_period(period)
     decisions = decisions or {}
     st_r, st_f, payouts = stripe.run(start, end)
     tl_r, tl_f, days = till.run(start, end)
     wh_r, wh_f, invoices = wholesale.run(start, end)
     ex_r, ex_f, exports = wholesale.run_exports(start, end)
-    pu_r, pu_f = purchases.run(start, end, st_r, days)
+    ing = {"messages": [], "receipt_images": [], "csv": [], "skipped": []}
+    for path in inbox:
+        for k, v in ingest_mod.ingest(path).items():
+            ing[k] += v
+    extra = ingest_mod.inbox_receipts(ing, start, end)
+    pu_r, pu_f = purchases.run(start, end, st_r, days, extra)
     sales = wh_r + ex_r + st_r + tl_r
     flags = st_f + tl_f + wh_f + ex_f + pu_f
 
@@ -79,6 +84,12 @@ def run(period: str, decisions: dict | None = None) -> dict:
             ex = [{"text": "FLAG: not explained", "flag": fid}]
         bank_out.append({**l, "explained_by": ex, "status": "flagged" if any("flag" in e for e in ex) else "explained"})
 
+    changes = ingest_mod.apply(ing, flags, start)
+    for r in pu_r:
+        if r.get("from_inbox"):
+            changes.append({"flag": None, "title": r["description"], "amount": r["gross"],
+                            "change": f"receipt arrived: £{r['net']} net and £{r['vat']} VAT now included; 'no receipt' flag cleared",
+                            "because": r["source"], "record": r["id"]})
     for f in flags:
         if f["id"] in decisions:
             f["status"] = decisions[f["id"]].get("decision", "open")
@@ -128,7 +139,7 @@ def run(period: str, decisions: dict | None = None) -> dict:
         checks = [{"item": k, "expected": D(v), "actual": got[k], "difference": got[k] - D(v), "match": got[k] == D(v)}
                   for k, v in key.items()]
     open_flags = [f for f in flags if f["status"] == "open"]
-    return {
+    result = {
         "client": "Larkhall Coffee Roasters Ltd", "vrn": "GB901234511", "period": period,
         "period_start": start, "period_end": end, "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "status": "DRAFT - needs review" if open_flags else "DRAFT - no open flags",
@@ -141,7 +152,11 @@ def run(period: str, decisions: dict | None = None) -> dict:
         "flag_counts": {s: sum(1 for f in open_flags if f["severity"] == s) for s in ("high", "medium", "low")},
         "records": sales + pu_r, "flags": flags, "payouts": payouts, "market_days": days,
         "invoices": invoices, "exports": exports, "bank": bank_out,
+        "inbox": {"paths": [str(p) for p in inbox], "messages": len(ing["messages"]), "changes": changes,
+                  "csv": ing["csv"], "skipped": ing["skipped"]},
     }
+    result["checklist"] = checklist.run(result)
+    return result
 
 
 def write(result: dict) -> Path:
@@ -150,7 +165,7 @@ def write(result: dict) -> Path:
     dump = lambda name, obj: (d / name).write_text(json.dumps(obj, default=to_jsonable, indent=1))
     dump("vat_return.json", {k: result[k] for k in ("client", "vrn", "period", "period_start", "period_end", "generated_at",
                                                      "status", "boxes", "sales_summary", "purchase_summary",
-                                                     "answer_key_checks", "assumptions", "flag_counts")})
+                                                     "answer_key_checks", "assumptions", "flag_counts", "inbox", "checklist")})
     for k in ("records", "flags", "payouts", "market_days", "invoices", "exports", "bank"):
         dump(f"{k}.json", result[k])
     return d
@@ -159,9 +174,10 @@ def write(result: dict) -> Path:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--period", default="2026-06..2026-08")
+    ap.add_argument("--inbox", action="append", default=[], help="folder or file of new arrivals, e.g. this-week/larkhall")
     a = ap.parse_args()
     dec_file = OUT / "decisions.json"
-    res = run(a.period, json.loads(dec_file.read_text()) if dec_file.exists() else None)
+    res = run(a.period, json.loads(dec_file.read_text()) if dec_file.exists() else None, tuple(a.inbox))
     d = write(res)
     print(f"{res['client']}  {a.period}  {res['status']}")
     for b, v in res["boxes"].items():
@@ -171,6 +187,12 @@ def main():
             print(f"  {'OK  ' if c['match'] else 'DIFF'} {c['item']}: {c['actual']} vs Tom {c['expected']}")
     ex = sum(1 for b in res["bank"] if b["status"] == "explained")
     print(f"  bank lines: {ex}/{len(res['bank'])} explained; open flags: {res['flag_counts']}")
+    for c in res["inbox"]["changes"]:
+        print(f"  INBOX {c.get('title') or c['flag']}: {c['change']}")
+    tally = {}
+    for c in res["checklist"]:
+        tally[c["result"]] = tally.get(c["result"], 0) + 1
+    print(f"  Fiona's checklist: {tally}")
     print(f"  written to {d}")
 
 

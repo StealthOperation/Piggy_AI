@@ -1,0 +1,6 @@
+pdfplumber
+openpyxl
+python-docx
+pytesseract
+Pillow
+pytest

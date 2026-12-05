@@ -107,3 +107,24 @@ def test_open_quarter_runs_and_flags():
     assert res["boxes"]["box5"]["value"] == res["boxes"]["box1"]["value"] - res["boxes"]["box4"]["value"]
     assert any(f["bank_id"] and f["amount"] == 300 for f in res["flags"])
     assert all(b["explained_by"] for b in res["bank"])
+
+
+def test_level2_this_week_updates_flags():
+    from closeagent import pipeline
+    base = pipeline.run("2026-09..2026-11")
+    res = pipeline.run("2026-09..2026-11", inbox=("clients/larkhall/email", "this-week/larkhall"))
+    atm = next(f for f in res["flags"] if f["amount"] == 300 and f["bank_id"])
+    assert atm["status"] == "answered" and "float" in atm["proposed_treatment"].lower()
+    assert any("transcripts" in e["file"] for e in atm["evidence"])
+    # the two receipt photos Maya sent add exactly their own VAT, nothing else moves
+    assert res["boxes"]["box4"]["value"] - base["boxes"]["box4"]["value"] == D("32.40")
+    assert res["boxes"]["box1"]["value"] == base["boxes"]["box1"]["value"]
+    # the bank-details email is flagged and quoted, never acted on
+    assert any(f.get("category") == "security" and "bank details" in f["title"] for f in res["flags"])
+    assert len(res["checklist"]) == 24 and all(c["result"] in ("pass", "fail", "needs review", "n/a") for c in res["checklist"])
+
+
+def test_spoken_amounts():
+    from closeagent.ingest import spoken_amounts
+    assert spoken_amounts("the three hundred quid in cash") == [D(300)]
+    assert spoken_amounts("one thousand two hundred and fifty pounds") == [D(1250)]

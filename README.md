@@ -12,9 +12,9 @@ and it redeploys automatically when `main` changes. To set it up (once): sign in
 GitHub, click **Create app**, choose repo `StealthOperation/Piggy_AI`, branch `main`, main file `app.py`, then **Deploy**.
 
 The live site shows the results committed in `out/`. To update the numbers, re-run `make worked` and `make open`
-with the data pack, then commit `out/2026-*` and push.
+then commit `out/2026-*` and push.
 
-## Run the website (no data pack needed)
+## Run the website
 
 The results for both quarters are already in `out/`, so the review screen works straight from a clone:
 
@@ -24,13 +24,13 @@ make ui            # or: LARKHALL_SAVE_DECISIONS=1 python3 -m streamlit run app.
 ```
 
 Then open http://localhost:8501. Use the sidebar to switch between the worked quarter and the open quarter.
-Without the data pack you see every figure, record, flag and source reference; the "show the original row / PDF /
-photo" previews need the pack in `data/`.
+The Keane & Keith data pack (synthetic hackathon data) is included in `data/`, so the "show the original row / PDF /
+photo" previews work too. `data/` is never modified by the code.
 
-## Re-run the numbers (needs the data pack)
+## Re-run the numbers
 
 ```
-# unzip the Keane & Keith pack into ./data (never modified by the code); install the tesseract-ocr system package
+# needs the tesseract-ocr system package for receipt photos
 make test      # 13 tests against Tom's worked quarter
 make worked    # Jun-Aug 2026: every box equals Tom's working papers
 make open      # Sep-Nov 2026 draft, taking in the client emails and the this-week folder

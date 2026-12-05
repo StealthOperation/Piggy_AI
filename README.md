@@ -7,12 +7,11 @@ source row or PDF page, and flags what it cannot explain with one question for F
 
 ## Live website
 
-Hosted on Streamlit Community Cloud, straight from the `main` branch of this repo: anyone with the link can open it,
-and it redeploys automatically when `main` changes. To set it up (once): sign in at https://share.streamlit.io with
-GitHub, click **Create app**, choose repo `StealthOperation/Piggy_AI`, branch `main`, main file `app.py`, then **Deploy**.
+**https://larkhall-vat.streamlit.app**: open it in any browser, nothing to install.
 
-The live site shows the results committed in `out/`. To update the numbers, re-run `make worked` and `make open`
-then commit `out/2026-*` and push.
+It is hosted on Streamlit Community Cloud straight from the `main` branch and redeploys by itself when `main`
+changes. It shows the results committed in `out/`; to update them, run `make worked` and `make open`, commit
+`out/2026-*` and push. Flag decisions made on the live site stay in the visitor's own browser tab and are not saved.
 
 ## Run the website
 
@@ -34,18 +33,37 @@ photo" previews work too. `data/` is never modified by the code.
 make test      # 13 tests against Tom's worked quarter
 make worked    # Jun-Aug 2026: every box equals Tom's working papers
 make open      # Sep-Nov 2026 draft, taking in the client emails and the this-week folder
-make demo      # all of the above, then the website
+make verify    # independent re-calculation from the raw files, compared with out/
+make demo      # worked + open, then the website
 ```
 
 Output goes to `out/<period>/`: `vat_return.json` (boxes, each a list of record IDs; checklist; inbox changes),
 `records.json`, `flags.json`, `bank.json`, `payouts.json`, `market_days.json`, `invoices.json`, `exports.json`.
-Flag decisions made on the website are saved to `out/decisions.json`.
+Flag decisions made on a local `make ui` site are saved to `out/decisions.json`; the next `make open` applies them.
 
-## Worked quarter (Jun-Aug 2026) vs Tom
+## Results
 
-Box 1 £3,436.27, Box 4 £1,904.10, Box 5 £1,532.17, Box 6 £104,679, Box 7 £63,187: all equal, as are online sales,
-market Hot Drinks/Beans, wholesale and exports. 3 July Stripe payout £1,838.60 = £1,920.00 sales (38 charges)
-- £45.00 refund - £36.40 fees.
+| Box | Worked Jun-Aug 2026 | Tom's answer | Open Sep-Nov 2026 (draft) |
+|---|---:|---|---:|
+| 1 VAT on sales | £3,436.27 | equal | £2,521.93 |
+| 4 VAT reclaimed | £1,904.10 | equal | £3,401.60 |
+| 5 Net VAT | £1,532.17 | equal | -£879.67 (repayment) |
+| 6 Sales ex VAT | £104,679 | equal | £111,019 |
+| 7 Purchases ex VAT | £63,187 | equal | £83,612 |
+
+Worked quarter: online sales, market Hot Drinks/Beans, wholesale and exports also equal Tom's figures. 3 July Stripe
+payout £1,838.60 = £1,920.00 sales (38 charges) - £45.00 refund - £36.40 fees. 16 low flags, mostly pre-quarter invoices.
+
+Open quarter: 26 flags for Fiona or Maya (6 high, 20 medium), including the £400 "D OKONJO" payment, the £42 Stripe
+dispute, the £720 VAT charged on zero-rated green coffee (BCI-5512, kept out of Box 4), no cash banked for 28 November,
+and the "new bank details" email. Fiona's checklist: 12 pass, 8 need review, 4 n/a.
+
+## How the numbers are checked
+
+- `make test`: 13 tests against Tom's worked quarter.
+- `make verify`: a separate script that does not use the pipeline code re-reads the raw Stripe, till, bank, invoice
+  and bill files and recomputes online, market, wholesale and export totals for both quarters, checks each box
+  equals the sum of the records listed under it, and compares every supplier bill PDF with what was booked.
 
 ## How it works
 
@@ -69,5 +87,4 @@ market Hot Drinks/Beans, wholesale and exports. 3 July Stripe payout £1,838.60 
 
 ## Not done
 
-Level 3
-(Marram & Moth), n8n and voice bolt-ons.
+Level 3 (Marram & Moth), n8n and voice bolt-ons.

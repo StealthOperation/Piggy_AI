@@ -9,6 +9,9 @@ worked:
 open:
 	cd data && PYTHONPATH=.. $(PY) -m closeagent.pipeline --period 2026-09..2026-11 --inbox clients/larkhall/email --inbox this-week/larkhall
 
+verify:
+	$(PY) tools/independent_check.py .
+
 demo: worked open ui
 
 ui:

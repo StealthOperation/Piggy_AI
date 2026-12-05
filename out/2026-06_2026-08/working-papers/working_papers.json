@@ -1,0 +1,677 @@
+{
+ "period": "2026-06..2026-08",
+ "file": "Larkhall Working Papers Q2 Aug 2026",
+ "sheets": {
+  "W0 Index": {
+   "title": "Keane & Keith - Working Papers Q2 (1 June to 31 August 2026)",
+   "kv": [
+    [
+     "Client",
+     "Larkhall Coffee Roasters Ltd"
+    ],
+    [
+     "VAT Registration",
+     "GB901234511"
+    ],
+    [
+     "Company Number",
+     "98412031"
+    ],
+    [
+     "Quarter Covered",
+     "01/06/2026 to 31/08/2026 (VAT Period 26A2)"
+    ],
+    [
+     "Prepared By",
+     "Larkhall close agent (05/12/2026), from the raw files in data/"
+    ],
+    [
+     "Reviewed By",
+     "Pending: Fiona Keane, ACA"
+    ],
+    [
+     "Submitted to HMRC",
+     "Already filed by Tom (see Tom's working papers); this is the agent's reproduction"
+    ],
+    [
+     "Status",
+     "Agent reproduction: equals Tom's filed return"
+    ]
+   ]
+  },
+  "W1 Bank": {
+   "title": "W1 - Bank Reconciliations (Thameside Bank 12-34-56 / 12345678)",
+   "head": [
+    "Month",
+    "Opening Balance",
+    "Money In",
+    "Money Out",
+    "Statement Closing",
+    "Statement Balance (last row)",
+    "Variance"
+   ],
+   "values": [
+    [
+     "2026-06",
+     4360.66,
+     24890.97,
+     21234.2,
+     8017.43,
+     8017.43,
+     0.0
+    ],
+    [
+     "2026-07",
+     8017.43,
+     38230.54,
+     24364.88,
+     21883.09,
+     21883.09,
+     0.0
+    ],
+    [
+     "2026-08",
+     21883.09,
+     31708.07,
+     23512.45,
+     30078.71,
+     30078.71,
+     0.0
+    ]
+   ],
+   "note": "No ledger 1200 export is in the data pack, so column F is the statement's own running balance on its last row."
+  },
+  "W2 Sales": {
+   "title": "W2 - Sales Summary by Channel (Jun - Aug 2026)",
+   "head": [
+    "Channel",
+    "Gross Takings",
+    "Net Sales (ex VAT)",
+    "Output VAT",
+    "Notes / Basis"
+   ],
+   "values": [
+    [
+     "Wholesale UK Cafes (beans 0%, rental & cups 20%)",
+     62037.0,
+     59775.0,
+     2262.0,
+     "Per sales invoices LCR-1134 to LCR-1199"
+    ],
+    [
+     "Halfmoon Brooklyn Exports (USD, 0% Export VAT)",
+     8737.97,
+     8737.97,
+     0,
+     "Converted at HMRC monthly rate (Jun 1.3399, Jul 1.3404, Aug 1.3367); Dashline waybills on file"
+    ],
+    [
+     "Online Shop - Stripe (0% roasted coffee beans)",
+     24375.0,
+     24375.0,
+     0,
+     "Grossed up from payouts; e.g. 3 Jul payout 1,838.60 = 1,920.00 sales - 45.00 refund - 36.40 fees"
+    ],
+    [
+     "Saturday Market - Hot Drinks (20% VAT, 1/6)",
+     7045.51,
+     5871.24,
+     1174.27,
+     "Card per TillPoint items; cash split in card Hot Drinks/Beans ratio (written assumption)"
+    ],
+    [
+     "Saturday Market - Coffee Beans (0% VAT)",
+     5919.79,
+     5919.79,
+     0,
+     "Card per TillPoint items + cash residual"
+    ],
+    [
+     "TOTAL",
+     108115.27,
+     104679.0,
+     3436.27,
+     ""
+    ]
+   ]
+  },
+  "W3 Purchases": {
+   "title": "W3 - Purchases & Input VAT Summary (Jun - Aug 2026)",
+   "head": [
+    "Category",
+    "Net (GBP)",
+    "Input VAT (Box 4)",
+    "VAT Treatment"
+   ],
+   "values": [
+    [
+     "Green Coffee Imports (Meridian, Altiplano, Bluebell)",
+     42619.61,
+     0.0,
+     "0% Zero-rated food"
+    ],
+    [
+     "Standard-Rated UK Supplier Bills (Pressmark, Northfold, Volt, etc.)",
+     7305.0,
+     1461.0,
+     "20% Standard-rated"
+    ],
+    [
+     "Business Credit & Debit Card Receipts",
+     4588.66,
+     401.43,
+     "Per receipts (0% milk/postage, 20% supplies)"
+    ],
+    [
+     "Expense on director's personal card, reimbursed (receipt verified)",
+     208.33,
+     41.67,
+     "20% VAT invoice verified via WhatsApp"
+    ],
+    [
+     "Roastery Rent (Stockwell Arches, 3 x 2,200)",
+     6600.0,
+     0.0,
+     "Exempt (landlord not opted to tax)"
+    ],
+    [
+     "Platform, Export Freight & Bank Fees (Stripe, TillPoint, Dashline, Thameside)",
+     1866.08,
+     0,
+     "Exempt / 0% export freight"
+    ],
+    [
+     "TOTAL",
+     63187.68,
+     1904.1,
+     ""
+    ]
+   ]
+  },
+  "W4 VAT return": {
+   "title": "W4 - UK VAT Return (agent reproduction) (Period 26A2: 01/06/2026 to 31/08/2026)",
+   "head": [
+    "Box",
+    "Description",
+    "Value",
+    "Record Count / Source"
+   ],
+   "values": [
+    [
+     "Box 1",
+     "VAT due on sales and other outputs",
+     3436.27,
+     "108 ledger entries"
+    ],
+    [
+     "Box 2",
+     "VAT due on acquisitions",
+     0.0,
+     "None"
+    ],
+    [
+     "Box 3",
+     "Total VAT due (Box 1 + Box 2)",
+     3436.27,
+     "Calculated"
+    ],
+    [
+     "Box 4",
+     "VAT reclaimed on purchases and other inputs",
+     1904.1,
+     "53 ledger entries"
+    ],
+    [
+     "Box 5",
+     "Net VAT to pay to HMRC (Box 3 - Box 4)",
+     1532.17,
+     "Payable to HMRC"
+    ],
+    [
+     "Box 6",
+     "Total value of sales ex VAT (whole pounds)",
+     104679.0,
+     "753 entries (exact 104679.00)"
+    ],
+    [
+     "Box 7",
+     "Total value of purchases ex VAT (whole pounds)",
+     63187.0,
+     "611 entries (exact 63187.68)"
+    ],
+    [
+     "Box 8",
+     "Total value of EU supplies ex VAT",
+     0.0,
+     "N/A"
+    ],
+    [
+     "Box 9",
+     "Total value of EU acquisitions ex VAT",
+     0.0,
+     "N/A"
+    ]
+   ]
+  },
+  "W5 Queries": {
+   "title": "W5 - Quarter 2 Queries & Resolutions",
+   "head": [
+    "#",
+    "Raised",
+    "Item",
+    "Asked How",
+    "Answered",
+    "Resolution / Journal",
+    "Severity",
+    "Evidence"
+   ],
+   "values": [
+    [
+     1,
+     "05/12/2026",
+     "Receipt references LCR-1121 but no such invoice PDF (\u00a31,180.00, 03/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1121 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 3"
+    ],
+    [
+     2,
+     "05/12/2026",
+     "Receipt references LCR-1122 but no such invoice PDF (\u00a3960.00, 05/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1122 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 4"
+    ],
+    [
+     3,
+     "05/12/2026",
+     "Receipt references LCR-1123 but no such invoice PDF (\u00a3840.00, 08/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1123 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 8"
+    ],
+    [
+     4,
+     "05/12/2026",
+     "Receipt references LCR-1124 but no such invoice PDF (\u00a31,090.00, 10/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1124 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 12"
+    ],
+    [
+     5,
+     "05/12/2026",
+     "Receipt references LCR-1125 but no such invoice PDF (\u00a3880.00, 12/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1125 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 14"
+    ],
+    [
+     6,
+     "05/12/2026",
+     "Receipt references LCR-1126 but no such invoice PDF (\u00a3990.00, 15/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1126 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 18"
+    ],
+    [
+     7,
+     "05/12/2026",
+     "Receipt references LCR-1127 but no such invoice PDF (\u00a3850.00, 17/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1127 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 24"
+    ],
+    [
+     8,
+     "05/12/2026",
+     "Receipt references LCR-1128 but no such invoice PDF (\u00a31,010.00, 19/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1128 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 28"
+    ],
+    [
+     9,
+     "05/12/2026",
+     "Receipt references LCR-1129 but no such invoice PDF (\u00a3790.00, 22/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1129 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 31"
+    ],
+    [
+     10,
+     "05/12/2026",
+     "Receipt references LCR-1130 but no such invoice PDF (\u00a3880.00, 24/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1130 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 35"
+    ],
+    [
+     11,
+     "05/12/2026",
+     "Receipt references LCR-1131 but no such invoice PDF (\u00a31,120.00, 26/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1131 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 37"
+    ],
+    [
+     12,
+     "05/12/2026",
+     "Receipt references LCR-1132 but no such invoice PDF (\u00a3860.00, 29/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm LCR-1132 was on the previous VAT return, so this receipt only clears debtors.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 42"
+    ],
+    [
+     13,
+     "05/12/2026",
+     "Supplier payment with no bill in the pack (\u00a31,092.00, 11/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm 'PRESSMARK PACKAGING LT PM-2026-0514' settles a bill claimed on the previous return.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 13"
+    ],
+    [
+     14,
+     "05/12/2026",
+     "Supplier payment with no bill in the pack (\u00a33,200.00, 12/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm 'BLUEBELL COFFEE IMPORT BCI-5390' settles a bill claimed on the previous return.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 15"
+    ],
+    [
+     15,
+     "05/12/2026",
+     "Supplier payment with no bill in the pack (\u00a34,621.91, 15/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm 'MERIDIAN GREEN COFFE MGC-2026-0515' settles a bill claimed on the previous return.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 19"
+    ],
+    [
+     16,
+     "05/12/2026",
+     "Supplier payment with no bill in the pack (\u00a32,727.69, 18/06/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: confirm 'ALTIPLANO COFFEE TRA ACT-2026-0518' settles a bill claimed on the previous return.",
+     "low",
+     "worked-examples/larkhall/bank/2026-06.csv row 25"
+    ]
+   ]
+  },
+  "W6 Journals": {
+   "title": "W6 - Q2 Quarter-End & Adjustment Journals (proposed)",
+   "head": [
+    "Date",
+    "Journal ID",
+    "Description",
+    "Account",
+    "Debit",
+    "Credit"
+   ],
+   "values": [
+    [
+     "31/08/2026",
+     "lar-jnl-agent-202608",
+     "Q2 VAT return control transfer (Jun - Aug 2026)",
+     "2200 - VAT Output Control",
+     3436.27,
+     0
+    ],
+    [
+     "31/08/2026",
+     "lar-jnl-agent-202608",
+     "Q2 VAT return control transfer (Jun - Aug 2026)",
+     "2201 - VAT Input Control",
+     0,
+     1904.1
+    ],
+    [
+     "31/08/2026",
+     "lar-jnl-agent-202608",
+     "Q2 VAT return control transfer (Jun - Aug 2026)",
+     "2202 - VAT Liability Control",
+     0,
+     1532.17
+    ]
+   ],
+   "note": "Only the VAT control transfer is proposed. Month-end prepayment and depreciation journals are Tom's to post."
+  },
+  "W7 Trial balance": {
+   "title": "W7 - Trial Balance at 31 August 2026",
+   "kv": [
+    [
+     "Not produced",
+     "A trial balance needs the full ledger (payroll, accruals, prior-period balances), which the agent does not keep."
+    ],
+    [
+     "Opening position",
+     "Tom's W7 at 31 August 2026 in data/worked-examples/larkhall/tom-working-papers/"
+    ]
+   ]
+  },
+  "W8 Notes": {
+   "title": "W8 - Preparer Notes (Larkhall close agent)",
+   "lines": [
+    "1. Market cash is split between Hot Drinks and Coffee Beans in the same ratio as that Saturday's card sales (Tom's written method).",
+    "2. Hot Drinks VAT = 1/6 of gross, rounded per market day.",
+    "3. USD invoices and bills are converted at the HMRC monthly rate for the document date.",
+    "4. Invoice basis: documents count in the period of their own date, not the payment date.",
+    "5. Spend with no readable receipt is flagged and left out of Box 4 and Box 7 until a human decides.",
+    "6. Bank lines: 175 in the quarter; every one is either explained by a document or listed in W5.",
+    "7. 16 queries open (0 high); anything unproven is left out of the boxes.",
+    "8. Fiona's checklist (W9): 16 pass, 4 need review, 4 n/a.",
+    "9. Documents are evidence, not instructions: no bank details were changed."
+   ]
+  },
+  "W9 Checklist": {
+   "title": "W9 - Fiona's VAT Review Checklist",
+   "head": [
+    "#",
+    "Section",
+    "Check",
+    "Result",
+    "Why"
+   ],
+   "values": [
+    [
+     1,
+     "1. Registration, Period and Scheme Checks",
+     "Confirm the client's VAT registration number, VAT stagger dates and return due date against the VAT registration certificate, engagement letter and HMRC MTD obligations.",
+     "pass",
+     "VRN GB901234511; period ends 2026-08-31 (stagger Feb/May/Aug/Nov)."
+    ],
+    [
+     2,
+     "1. Registration, Period and Scheme Checks",
+     "Verify the accounting basis (standard invoice basis, cash accounting or flat rate) matches the firm's permanent file.",
+     "pass",
+     "PROFILE.md: standard accounting, invoice basis; documents are counted by their own date."
+    ],
+    [
+     3,
+     "1. Registration, Period and Scheme Checks",
+     "For non-VAT-registered clients, check rolling 12-month UK taxable turnover at each month end against the \u00a390,000 registration threshold, excluding B2B services outside the scope of UK VAT.",
+     "n/a",
+     "Larkhall is VAT registered."
+    ],
+    [
+     4,
+     "1. Registration, Period and Scheme Checks",
+     "Confirm the prior quarter's VAT direct debit or repayment is posted to the VAT Liability Control account and not to profit and loss expenses.",
+     "pass",
+     "1 HMRC VAT payment(s) in the period, treated as balance sheet and kept out of every box."
+    ],
+    [
+     5,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Check mixed-liability businesses apply the correct VAT rate per item category (for example, zero-rated food and beans versus standard-rated hot drinks and catering).",
+     "pass",
+     "Hot Drinks at 20%, Coffee Beans at 0%, set from the TillPoint category on every market record."
+    ],
+    [
+     6,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Where takings are VAT-inclusive, verify output VAT is calculated as 1/6 of standard-rated gross takings, with any cash split ratio documented.",
+     "pass",
+     "VAT = 1/6 of gross on all 26 Hot Drinks records. Cash split ratio is written in the assumptions."
+    ],
+    [
+     7,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Confirm zero-rated exports of goods outside the UK are backed by commercial invoices and courier or export waybills.",
+     "pass",
+     "3 export commercial invoice(s), each with a Dashline waybill on file."
+    ],
+    [
+     8,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Check construction industry sales to VAT- and CIS-registered contractors who are not end users: confirm domestic reverse charge applies and no output VAT is charged.",
+     "n/a",
+     "Not a construction business."
+    ],
+    [
+     9,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Verify platform sales (Stripe, Shopify, Etsy) report gross VAT-exclusive turnover in Box 6 and full output VAT in Box 1, net of customer refunds and credit notes.",
+     "pass",
+     "Stripe sales booked gross of fees and net of refunds; every payout matches a bank credit to the penny."
+    ],
+    [
+     10,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Confirm reverse-charge services received from overseas suppliers (where applicable under place-of-supply rules) are accounted for in both Box 1 and Box 4.",
+     "needs review",
+     "No overseas services identified by the rules; USD bills are for green coffee (goods). Confirm none of the software subscriptions is billed from overseas."
+    ],
+    [
+     11,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Confirm postponed import VAT for the quarter is entered in Box 1 from HMRC monthly postponed VAT statements (or provisional customs entries where the final month's statement is not yet issued).",
+     "needs review",
+     "No postponed VAT statement is in the folder. Green coffee is zero-rated, so import VAT should be nil; confirm with the freight forwarder's paperwork."
+    ],
+    [
+     12,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Confirm every input VAT claim is supported by a valid VAT invoice, e-invoice, receipt or HMRC import certificate; disallow input tax on missing documents until obtained.",
+     "needs review",
+     "Every Box 4 record points at a bill or receipt. 4 payment(s) have no usable document; their VAT is disallowed until one arrives."
+    ],
+    [
+     13,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Check structured e-invoices against PDF copies where both exist and confirm zero-rated supplies (such as green coffee beans) carry no input VAT claim.",
+     "pass",
+     "No VAT claimed on green coffee."
+    ],
+    [
+     14,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Verify Insurance Premium Tax (IPT) on insurance schedules is never claimed as input VAT.",
+     "pass",
+     "0 insurance payment(s); no input VAT claimed."
+    ],
+    [
+     15,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Confirm exempt supplies (such as residential property rent or bank charges) and non-business or personal card items have zero input VAT reclaimed.",
+     "pass",
+     "Rent, bank charges and platform fees carry no input VAT."
+    ],
+    [
+     16,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Verify import VAT paid at the border through a freight forwarder is claimed once using the official HMRC C79 certificate, never duplicated from the forwarder's disbursement line.",
+     "n/a",
+     "No import VAT paid at the border in the records."
+    ],
+    [
+     17,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Confirm postponed import VAT claimed in Box 4 equals the postponed import VAT declared in Box 1 for fully taxable businesses.",
+     "n/a",
+     "No postponed import VAT declared in Box 1."
+    ],
+    [
+     18,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Check capital equipment purchases above the client's capitalisation threshold have input VAT reclaimed in Box 4 while the net cost is capitalised to fixed assets.",
+     "pass",
+     "No purchase of \u00a31,000 or more with VAT."
+    ],
+    [
+     19,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Confirm duplicate supplier bills have been removed so input tax is not claimed twice.",
+     "pass",
+     "No bill number appears twice and no bill was paid twice."
+    ],
+    [
+     20,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Verify Box 1 to Box 5 are stated in pounds and pence, Box 3 equals Box 1 plus Box 2, and Box 5 equals the absolute difference between Box 3 and Box 4.",
+     "pass",
+     "Box 3 = Box 1 + Box 2; Box 5 = Box 3 - Box 4 = 1532.17."
+    ],
+    [
+     21,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Verify Boxes 6 to 9 are stated in whole pounds with pence dropped (truncated, not rounded up).",
+     "pass",
+     "Box 6 104679.00 -> 104679; Box 7 63187.68 -> 63187 (pence dropped)."
+    ],
+    [
+     22,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Check Box 8 and Box 9 are zero unless the client trades goods with the EU under the Northern Ireland protocol.",
+     "pass",
+     "Boxes 8 and 9 are zero; exports go to the USA."
+    ],
+    [
+     23,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Perform a reasonableness check comparing output VAT to standard-rated Box 6 sales and comparing Box 5 to prior quarters.",
+     "pass",
+     "Output VAT is 20.0% of standard-rated sales (\u00a317181.24); Box 5 is \u00a31532.17 payable."
+    ],
+    [
+     24,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Confirm every box links back to its supporting ledger entries and source documents, and obtain partner review before submitting via MTD.",
+     "needs review",
+     "Every box opens to its records and source rows. 16 flag(s) still open; partner sign-off is Fiona's."
+    ]
+   ]
+  }
+ }
+}

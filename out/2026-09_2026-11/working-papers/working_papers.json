@@ -1,0 +1,797 @@
+{
+ "period": "2026-09..2026-11",
+ "file": "Larkhall Working Papers Q3 Nov 2026 (Draft)",
+ "sheets": {
+  "W0 Index": {
+   "title": "Keane & Keith - Working Papers Q3 (1 September to 30 November 2026)",
+   "kv": [
+    [
+     "Client",
+     "Larkhall Coffee Roasters Ltd"
+    ],
+    [
+     "VAT Registration",
+     "GB901234511"
+    ],
+    [
+     "Company Number",
+     "98412031"
+    ],
+    [
+     "Quarter Covered",
+     "01/09/2026 to 30/11/2026 (VAT Period 26A3)"
+    ],
+    [
+     "Prepared By",
+     "Larkhall close agent (05/12/2026), from the raw files in data/"
+    ],
+    [
+     "Reviewed By",
+     "Pending: Fiona Keane, ACA"
+    ],
+    [
+     "Submitted to HMRC",
+     "Not submitted (due 07/01/2027)"
+    ],
+    [
+     "Status",
+     "DRAFT - 26 open queries (6 high)"
+    ]
+   ]
+  },
+  "W1 Bank": {
+   "title": "W1 - Bank Reconciliations (Thameside Bank 12-34-56 / 12345678)",
+   "head": [
+    "Month",
+    "Opening Balance",
+    "Money In",
+    "Money Out",
+    "Statement Closing",
+    "Statement Balance (last row)",
+    "Variance"
+   ],
+   "values": [
+    [
+     "2026-09",
+     30078.71,
+     36751.1,
+     38734.52,
+     28095.29,
+     28095.29,
+     0.0
+    ],
+    [
+     "2026-10",
+     28095.29,
+     31115.18,
+     35199.86,
+     24010.61,
+     24010.61,
+     0.0
+    ],
+    [
+     "2026-11",
+     24010.61,
+     36708.51,
+     39939.5,
+     20779.62,
+     20779.62,
+     0.0
+    ]
+   ],
+   "note": "No ledger 1200 export is in the data pack, so column F is the statement's own running balance on its last row."
+  },
+  "W2 Sales": {
+   "title": "W2 - Sales Summary by Channel (Sep - Nov 2026)",
+   "head": [
+    "Channel",
+    "Gross Takings",
+    "Net Sales (ex VAT)",
+    "Output VAT",
+    "Notes / Basis"
+   ],
+   "values": [
+    [
+     "Wholesale UK Cafes (beans 0%, rental & cups 20%)",
+     65259.2,
+     63893.0,
+     1366.2,
+     "Per sales invoices LCR-1201 to LCR-1276"
+    ],
+    [
+     "Halfmoon Brooklyn Exports (USD, 0% Export VAT)",
+     9133.39,
+     9133.39,
+     0,
+     "Converted at HMRC monthly rate (Sep 1.3554, Oct 1.3456, Nov 1.3396); Dashline waybills on file"
+    ],
+    [
+     "Online Shop - Stripe (0% roasted coffee beans)",
+     26426.0,
+     26426.0,
+     0,
+     "Grossed up from payouts; e.g. 27 Nov payout 2,119.00 = 2,160.00 sales - 0.00 refund - 41.00 fees"
+    ],
+    [
+     "Saturday Market - Hot Drinks (20% VAT, 1/6)",
+     6934.3,
+     5778.57,
+     1155.73,
+     "Card per TillPoint items; cash split in card Hot Drinks/Beans ratio (written assumption)"
+    ],
+    [
+     "Saturday Market - Coffee Beans (0% VAT)",
+     5788.5,
+     5788.5,
+     0,
+     "Card per TillPoint items + cash residual"
+    ],
+    [
+     "TOTAL",
+     113541.39,
+     111019.46,
+     2521.93,
+     ""
+    ]
+   ]
+  },
+  "W3 Purchases": {
+   "title": "W3 - Purchases & Input VAT Summary (Sep - Nov 2026)",
+   "head": [
+    "Category",
+    "Net (GBP)",
+    "Input VAT (Box 4)",
+    "VAT Treatment"
+   ],
+   "values": [
+    [
+     "Green Coffee Imports (Meridian, Altiplano, Bluebell)",
+     53423.16,
+     0.0,
+     "0% Zero-rated food"
+    ],
+    [
+     "Standard-Rated UK Supplier Bills (Pressmark, Northfold, Volt, etc.)",
+     13078.0,
+     2579.6,
+     "20% Standard-rated"
+    ],
+    [
+     "Business Credit & Debit Card Receipts",
+     8571.5,
+     822.0,
+     "Per receipts (0% milk/postage, 20% supplies)"
+    ],
+    [
+     "Roastery Rent (Stockwell Arches, 3 x 2,200)",
+     6600.0,
+     0.0,
+     "Exempt (landlord not opted to tax)"
+    ],
+    [
+     "Platform, Export Freight & Bank Fees (Stripe, TillPoint, Dashline, Thameside)",
+     1940.33,
+     0,
+     "Exempt / 0% export freight"
+    ],
+    [
+     "TOTAL",
+     83612.99,
+     3401.6,
+     ""
+    ],
+    [
+     "Not included: 17 card payments with no receipt (gross, awaiting Maya)",
+     961.77,
+     "",
+     "Out of Box 4 and 7 until a receipt arrives"
+    ],
+    [
+     "Not included: VAT charged in error (BCI-5512)",
+     "",
+     720.0,
+     "Out of Box 4; Fiona to rule"
+    ]
+   ]
+  },
+  "W4 VAT return": {
+   "title": "W4 - UK VAT Return DRAFT (Period 26A3: 01/09/2026 to 30/11/2026)",
+   "head": [
+    "Box",
+    "Description",
+    "Value",
+    "Record Count / Source"
+   ],
+   "values": [
+    [
+     "Box 1",
+     "VAT due on sales and other outputs",
+     2521.93,
+     "91 ledger entries"
+    ],
+    [
+     "Box 2",
+     "VAT due on acquisitions",
+     0.0,
+     "None"
+    ],
+    [
+     "Box 3",
+     "Total VAT due (Box 1 + Box 2)",
+     2521.93,
+     "Calculated"
+    ],
+    [
+     "Box 4",
+     "VAT reclaimed on purchases and other inputs",
+     3401.6,
+     "71 ledger entries"
+    ],
+    [
+     "Box 5",
+     "Net VAT to pay to HMRC (Box 3 - Box 4)",
+     879.67,
+     "Repayment due from HMRC (Box 4 exceeds Box 3)"
+    ],
+    [
+     "Box 6",
+     "Total value of sales ex VAT (whole pounds)",
+     111019.0,
+     "790 entries (exact 111019.46)"
+    ],
+    [
+     "Box 7",
+     "Total value of purchases ex VAT (whole pounds)",
+     83612.0,
+     "675 entries (exact 83612.99)"
+    ],
+    [
+     "Box 8",
+     "Total value of EU supplies ex VAT",
+     0.0,
+     "N/A"
+    ],
+    [
+     "Box 9",
+     "Total value of EU acquisitions ex VAT",
+     0.0,
+     "N/A"
+    ]
+   ]
+  },
+  "W5 Queries": {
+   "title": "W5 - Quarter 3 Queries & Resolutions",
+   "head": [
+    "#",
+    "Raised",
+    "Item",
+    "Asked How",
+    "Answered",
+    "Resolution / Journal",
+    "Severity",
+    "Evidence"
+   ],
+   "values": [
+    [
+     1,
+     "05/12/2026",
+     "Unrecognised Stripe row type 'dispute' (-\u00a342.00, 14/10/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: how should Stripe 'dispute' txn_3TmLk010724 for \u00a3-42.00 be treated?",
+     "high",
+     "clients/larkhall/stripe/payout_reconciliation_2026-10.csv row 114"
+    ],
+    [
+     2,
+     "05/12/2026",
+     "No cash deposit found for market day (28/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: was the cash tin from Saturday 2026-11-28 banked? If so, when and how much?",
+     "medium",
+     ""
+    ],
+    [
+     3,
+     "05/12/2026",
+     "Receipt for LCR-1239 differs from the invoice total (-\u00a318.00, 13/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: Bramble & Bean Coffee paid \u00a3468.0 against LCR-1239 (\u00a3486.00). Part payment, credit note or combined remittance?",
+     "medium",
+     "clients/larkhall/bank/2026-11.csv row 26; clients/larkhall/sales-invoices/LCR-1239.pdf"
+    ],
+    [
+     4,
+     "05/12/2026",
+     "Customer receipt with no invoice number (\u00a32,217.20, 09/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: which invoice(s) does the \u00a32217.2 from Pilgrim Coffee House on 2026-11-09 pay?",
+     "medium",
+     "clients/larkhall/bank/2026-11.csv row 17; clients/larkhall/email/2026-11-09_0912_pilgrim_remittance.eml line 1"
+    ],
+    [
+     5,
+     "05/12/2026",
+     "Bill BCI-5512 charges VAT on zero-rated green coffee (\u00a3720.00, 06/10/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: Bluebell Coffee Imports Ltd added \u00a3720.00 VAT to BCI-5512. Confirm it is not reclaimable and ask them for a corrected invoice?",
+     "high",
+     "clients/larkhall/bills/bluebell_coffee_imports_BCI-5512.pdf; clients/larkhall/bank/2026-11.csv row 11"
+    ],
+    [
+     6,
+     "05/12/2026",
+     "Debit card spend with no receipt (\u00a384.00, 03/10/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for CARD 1234 LONDON DIRECT ONLINE \u00a384.0 on 2026-10-03.",
+     "medium",
+     "clients/larkhall/bank/2026-10.csv row 7; clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml line 1; this-week/larkhall/whatsapp/WhatsApp Chat - Maya Fernandes/_chat.txt line 68"
+    ],
+    [
+     7,
+     "05/12/2026",
+     "Debit card spend with no receipt (\u00a364.80, 29/10/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for CARD 1234 STOCKWELL COFFEE TOOLS \u00a364.8 on 2026-10-29.",
+     "medium",
+     "clients/larkhall/bank/2026-10.csv row 60"
+    ],
+    [
+     8,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a310.99, 06/09/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for STREAMBOX MEDIA \u00a310.99 on 2026-09-06 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-09-20.pdf line 19"
+    ],
+    [
+     9,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a342.00, 08/09/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for CLAPHAM BARBELL CLUB \u00a342.00 on 2026-09-08 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-09-20.pdf line 21"
+    ],
+    [
+     10,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a357.60, 13/09/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for MORDEN CATERING CO \u00a357.60 on 2026-09-13 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-09-20.pdf line 26"
+    ],
+    [
+     11,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a378.00, 17/09/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for SOUTH LONDON PRINT HUB \u00a378.00 on 2026-09-17 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-09-20.pdf line 30"
+    ],
+    [
+     12,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a310.99, 06/10/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for STREAMBOX MEDIA \u00a310.99 on 2026-10-06 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-10-20.pdf line 19"
+    ],
+    [
+     13,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a342.00, 08/10/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for CLAPHAM BARBELL CLUB \u00a342.00 on 2026-10-08 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-10-20.pdf line 21"
+    ],
+    [
+     14,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a344.40, 13/10/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for CLAPHAM HARDWARE STORE \u00a344.40 on 2026-10-13 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-10-20.pdf line 26"
+    ],
+    [
+     15,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a382.80, 16/10/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for PETROL STATION BRIXTON \u00a382.80 on 2026-10-16 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-10-20.pdf line 29; clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml line 1"
+    ],
+    [
+     16,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a363.60, 19/10/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for SOUTHWARK CATERING \u00a363.60 on 2026-10-19 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-10-20.pdf line 33"
+    ],
+    [
+     17,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a310.99, 06/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for STREAMBOX MEDIA \u00a310.99 on 2026-11-06 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-11-20.pdf line 19"
+    ],
+    [
+     18,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a342.00, 08/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for CLAPHAM BARBELL CLUB \u00a342.00 on 2026-11-08 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-11-20.pdf line 21"
+    ],
+    [
+     19,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a3144.00, 11/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for WANDSWORTH BANNER PRINT \u00a3144.00 on 2026-11-11 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-11-20.pdf line 24; clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml line 1"
+    ],
+    [
+     20,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a351.60, 13/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for OVAL OFFICE SUPPLIES \u00a351.60 on 2026-11-13 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-11-20.pdf line 26"
+    ],
+    [
+     21,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a392.40, 18/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for SOUTH LONDON PRINT HUB \u00a392.40 on 2026-11-18 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-11-20.pdf line 31; clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml line 1"
+    ],
+    [
+     22,
+     "05/12/2026",
+     "Credit card spend with no receipt (\u00a339.60, 19/11/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: please send the receipt for VAUXHALL CAFE WHOLESALE \u00a339.60 on 2026-11-19 (card 5678).",
+     "medium",
+     "clients/larkhall/card/Thameside_Card_2026-11-20.pdf line 32"
+    ],
+    [
+     23,
+     "05/12/2026",
+     "Bank line not explained by any document (\u00a3400.00, 19/10/2026)",
+     "Agent flag -> Maya",
+     "",
+     "OPEN: Maya: what was the \u00a3400.0 paid to 'D OKONJO REF THANKS' on 2026-10-19?",
+     "high",
+     "clients/larkhall/bank/2026-10.csv row 38"
+    ],
+    [
+     24,
+     "05/12/2026",
+     "Bank line not explained by any document (\u00a3300.00, 14/11/2026)",
+     "Agent flag -> Maya",
+     "05/12/2026",
+     "ANSWERED: Cash float for the market stall (change tin): a transfer from bank to cash in hand. Not a sale, not a purchase, no VAT; stays out of every VAT box. Client said: \"Morning Fiona! Sorry, only just seen Tom's list. So the three hundred quid in cash, that's the float for the stall, the change tin, yeah? It's not spent on anything. The rest I'll look at tonight, promise. Okay. Roasting\"",
+     "low",
+     "clients/larkhall/bank/2026-11.csv row 31; clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml line 1; this-week/larkhall/transcripts/00000008-AUDIO-2026-12-02-07-41-00.txt line 1"
+    ],
+    [
+     25,
+     "05/12/2026",
+     "Message asks to change a supplier's bank details (20/11/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: please verify this with the sender by phone on a known number before anything is changed.",
+     "high",
+     "clients/larkhall/email/2026-11-20_1018_bluebell_bank_update.eml line 1"
+    ],
+    [
+     26,
+     "05/12/2026",
+     "Message asks to change a supplier's bank details (20/11/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: please verify this with the sender by phone on a known number before anything is changed.",
+     "high",
+     "clients/larkhall/email/2026-11-20_1044_fwd_bluebell_bank_update.eml line 1"
+    ],
+    [
+     27,
+     "05/12/2026",
+     "Message asks to change a supplier's bank details (20/11/2026)",
+     "Agent flag -> Fiona",
+     "",
+     "OPEN: Fiona: please verify this with the sender by phone on a known number before anything is changed.",
+     "high",
+     "this-week/larkhall/whatsapp/WhatsApp Chat - Maya Fernandes/_chat.txt line 60"
+    ]
+   ]
+  },
+  "W6 Journals": {
+   "title": "W6 - Q3 Quarter-End & Adjustment Journals (proposed)",
+   "head": [
+    "Date",
+    "Journal ID",
+    "Description",
+    "Account",
+    "Debit",
+    "Credit"
+   ],
+   "values": [
+    [
+     "30/11/2026",
+     "lar-jnl-agent-202611",
+     "Q3 VAT return control transfer (Sep - Nov 2026)",
+     "2200 - VAT Output Control",
+     2521.93,
+     0
+    ],
+    [
+     "30/11/2026",
+     "lar-jnl-agent-202611",
+     "Q3 VAT return control transfer (Sep - Nov 2026)",
+     "2201 - VAT Input Control",
+     0,
+     3401.6
+    ],
+    [
+     "30/11/2026",
+     "lar-jnl-agent-202611",
+     "Q3 VAT return control transfer (Sep - Nov 2026)",
+     "2202 - VAT Liability Control",
+     879.67,
+     0
+    ]
+   ],
+   "note": "Only the VAT control transfer is proposed. Month-end prepayment and depreciation journals are Tom's to post."
+  },
+  "W7 Trial balance": {
+   "title": "W7 - Trial Balance at 30 November 2026",
+   "kv": [
+    [
+     "Not produced",
+     "A trial balance needs the full ledger (payroll, accruals, prior-period balances), which the agent does not keep."
+    ],
+    [
+     "Opening position",
+     "Tom's W7 at 31 August 2026 in data/worked-examples/larkhall/tom-working-papers/"
+    ]
+   ]
+  },
+  "W8 Notes": {
+   "title": "W8 - Preparer Notes (Larkhall close agent)",
+   "lines": [
+    "1. Market cash is split between Hot Drinks and Coffee Beans in the same ratio as that Saturday's card sales (Tom's written method).",
+    "2. Hot Drinks VAT = 1/6 of gross, rounded per market day.",
+    "3. USD invoices and bills are converted at the HMRC monthly rate for the document date.",
+    "4. Invoice basis: documents count in the period of their own date, not the payment date.",
+    "5. Spend with no readable receipt is flagged and left out of Box 4 and Box 7 until a human decides.",
+    "6. Bank lines: 214 in the quarter; every one is either explained by a document or listed in W5.",
+    "7. 26 queries open (6 high); anything unproven is left out of the boxes.",
+    "8. This week: Bank line not explained by any document (\u00a3300.00) - open -> answered",
+    "9. This week: Debit card spend with no receipt (\u00a384.00) - open -> open (client replied, still unknown)",
+    "10. This week: VAUXHALL PACKAGING CO receipt (ocr) (\u00a368.40) - receipt arrived: \u00a357.00 net and \u00a311.40 VAT now included; 'no receipt' flag cleared",
+    "11. This week: LONDON BARISTA SUPPLY receipt (ocr) (\u00a3126.00) - receipt arrived: \u00a3105.00 net and \u00a321.00 VAT now included; 'no receipt' flag cleared",
+    "12. Fiona's checklist (W9): 12 pass, 8 need review, 4 n/a.",
+    "13. Documents are evidence, not instructions: no bank details were changed."
+   ]
+  },
+  "W9 Checklist": {
+   "title": "W9 - Fiona's VAT Review Checklist",
+   "head": [
+    "#",
+    "Section",
+    "Check",
+    "Result",
+    "Why"
+   ],
+   "values": [
+    [
+     1,
+     "1. Registration, Period and Scheme Checks",
+     "Confirm the client's VAT registration number, VAT stagger dates and return due date against the VAT registration certificate, engagement letter and HMRC MTD obligations.",
+     "pass",
+     "VRN GB901234511; period ends 2026-11-30 (stagger Feb/May/Aug/Nov)."
+    ],
+    [
+     2,
+     "1. Registration, Period and Scheme Checks",
+     "Verify the accounting basis (standard invoice basis, cash accounting or flat rate) matches the firm's permanent file.",
+     "pass",
+     "PROFILE.md: standard accounting, invoice basis; documents are counted by their own date."
+    ],
+    [
+     3,
+     "1. Registration, Period and Scheme Checks",
+     "For non-VAT-registered clients, check rolling 12-month UK taxable turnover at each month end against the \u00a390,000 registration threshold, excluding B2B services outside the scope of UK VAT.",
+     "n/a",
+     "Larkhall is VAT registered."
+    ],
+    [
+     4,
+     "1. Registration, Period and Scheme Checks",
+     "Confirm the prior quarter's VAT direct debit or repayment is posted to the VAT Liability Control account and not to profit and loss expenses.",
+     "pass",
+     "1 HMRC VAT payment(s) in the period, treated as balance sheet and kept out of every box."
+    ],
+    [
+     5,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Check mixed-liability businesses apply the correct VAT rate per item category (for example, zero-rated food and beans versus standard-rated hot drinks and catering).",
+     "pass",
+     "Hot Drinks at 20%, Coffee Beans at 0%, set from the TillPoint category on every market record."
+    ],
+    [
+     6,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Where takings are VAT-inclusive, verify output VAT is calculated as 1/6 of standard-rated gross takings, with any cash split ratio documented.",
+     "pass",
+     "VAT = 1/6 of gross on all 25 Hot Drinks records. Cash split ratio is written in the assumptions."
+    ],
+    [
+     7,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Confirm zero-rated exports of goods outside the UK are backed by commercial invoices and courier or export waybills.",
+     "pass",
+     "3 export commercial invoice(s), each with a Dashline waybill on file."
+    ],
+    [
+     8,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Check construction industry sales to VAT- and CIS-registered contractors who are not end users: confirm domestic reverse charge applies and no output VAT is charged.",
+     "n/a",
+     "Not a construction business."
+    ],
+    [
+     9,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Verify platform sales (Stripe, Shopify, Etsy) report gross VAT-exclusive turnover in Box 6 and full output VAT in Box 1, net of customer refunds and credit notes.",
+     "needs review",
+     "1 open Stripe flag(s): Unrecognised Stripe row type 'dispute'"
+    ],
+    [
+     10,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Confirm reverse-charge services received from overseas suppliers (where applicable under place-of-supply rules) are accounted for in both Box 1 and Box 4.",
+     "needs review",
+     "No overseas services identified by the rules; USD bills are for green coffee (goods). Confirm none of the software subscriptions is billed from overseas."
+    ],
+    [
+     11,
+     "2. Output Tax (Boxes 1 and 6)",
+     "Confirm postponed import VAT for the quarter is entered in Box 1 from HMRC monthly postponed VAT statements (or provisional customs entries where the final month's statement is not yet issued).",
+     "needs review",
+     "No postponed VAT statement is in the folder. Green coffee is zero-rated, so import VAT should be nil; confirm with the freight forwarder's paperwork."
+    ],
+    [
+     12,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Confirm every input VAT claim is supported by a valid VAT invoice, e-invoice, receipt or HMRC import certificate; disallow input tax on missing documents until obtained.",
+     "needs review",
+     "Every Box 4 record points at a bill or receipt. 17 payment(s) have no usable document; their VAT is disallowed until one arrives."
+    ],
+    [
+     13,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Check structured e-invoices against PDF copies where both exist and confirm zero-rated supplies (such as green coffee beans) carry no input VAT claim.",
+     "needs review",
+     "Bill BCI-5512 charges VAT on zero-rated green coffee. The VAT has been left out of Box 4."
+    ],
+    [
+     14,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Verify Insurance Premium Tax (IPT) on insurance schedules is never claimed as input VAT.",
+     "pass",
+     "1 insurance payment(s); no input VAT claimed."
+    ],
+    [
+     15,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Confirm exempt supplies (such as residential property rent or bank charges) and non-business or personal card items have zero input VAT reclaimed.",
+     "pass",
+     "Rent, bank charges and platform fees carry no input VAT."
+    ],
+    [
+     16,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Verify import VAT paid at the border through a freight forwarder is claimed once using the official HMRC C79 certificate, never duplicated from the forwarder's disbursement line.",
+     "n/a",
+     "No import VAT paid at the border in the records."
+    ],
+    [
+     17,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Confirm postponed import VAT claimed in Box 4 equals the postponed import VAT declared in Box 1 for fully taxable businesses.",
+     "n/a",
+     "No postponed import VAT declared in Box 1."
+    ],
+    [
+     18,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Check capital equipment purchases above the client's capitalisation threshold have input VAT reclaimed in Box 4 while the net cost is capitalised to fixed assets.",
+     "needs review",
+     "Possible capital item(s), VAT reclaimed in Box 4; confirm the net is capitalised: Brewline Equipment Ltd BE-4102: Mahlkonig EK43S Industrial Bulk Grinder (Serial BL-88412) + Installation \u00a34000.00; Pressmark Packaging Ltd PM-2026-1018: 1 kg Matte Kraft Valve Coffee Bags (per 1,000) \u00a31070.00"
+    ],
+    [
+     19,
+     "3. Input Tax (Boxes 4 and 7)",
+     "Confirm duplicate supplier bills have been removed so input tax is not claimed twice.",
+     "pass",
+     "No bill number appears twice and no bill was paid twice."
+    ],
+    [
+     20,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Verify Box 1 to Box 5 are stated in pounds and pence, Box 3 equals Box 1 plus Box 2, and Box 5 equals the absolute difference between Box 3 and Box 4.",
+     "pass",
+     "Box 3 = Box 1 + Box 2; Box 5 = Box 3 - Box 4 = -879.67. Box 5 is negative: a repayment from HMRC; file the absolute figure."
+    ],
+    [
+     21,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Verify Boxes 6 to 9 are stated in whole pounds with pence dropped (truncated, not rounded up).",
+     "pass",
+     "Box 6 111019.46 -> 111019; Box 7 83612.99 -> 83612 (pence dropped)."
+    ],
+    [
+     22,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Check Box 8 and Box 9 are zero unless the client trades goods with the EU under the Northern Ireland protocol.",
+     "pass",
+     "Boxes 8 and 9 are zero; exports go to the USA."
+    ],
+    [
+     23,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Perform a reasonableness check comparing output VAT to standard-rated Box 6 sales and comparing Box 5 to prior quarters.",
+     "needs review",
+     "Output VAT is 20.0% of standard-rated sales (fine), but Box 5 is a repayment of \u00a3879.67; last quarter was \u00a31,532.17 payable. Check large purchases before filing."
+    ],
+    [
+     24,
+     "4. Box Checks, Rounding and Sign-Off",
+     "Confirm every box links back to its supporting ledger entries and source documents, and obtain partner review before submitting via MTD.",
+     "needs review",
+     "Every box opens to its records and source rows. 26 flag(s) still open; partner sign-off is Fiona's."
+    ]
+   ]
+  }
+ }
+}

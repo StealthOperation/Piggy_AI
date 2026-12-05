@@ -5,9 +5,15 @@ test:
 
 worked:
 	cd data && PYTHONPATH=.. $(PY) -m closeagent.pipeline --period 2026-06..2026-08
+	$(PY) -m closeagent.papers --period 2026-06..2026-08
 
 open:
 	cd data && PYTHONPATH=.. $(PY) -m closeagent.pipeline --period 2026-09..2026-11 --inbox clients/larkhall/email --inbox this-week/larkhall
+	$(PY) -m closeagent.papers --period 2026-09..2026-11
+
+papers:
+	$(PY) -m closeagent.papers --period 2026-06..2026-08
+	$(PY) -m closeagent.papers --period 2026-09..2026-11
 
 verify:
 	$(PY) tools/independent_check.py .

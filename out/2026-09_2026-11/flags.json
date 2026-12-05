@@ -1,0 +1,611 @@
+[
+ {
+  "id": "flag-lar-stripe-202610-0114",
+  "severity": "high",
+  "title": "Unrecognised Stripe row type 'dispute'",
+  "amount": -42.0,
+  "date": "2026-10-14",
+  "bank_id": null,
+  "tried": "Mapped reporting_category to sale/refund",
+  "reason": "Category is not charge or refund",
+  "question": "Fiona: how should Stripe 'dispute' txn_3TmLk010724 for \u00a3-42.00 be treated?",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "clients/larkhall/stripe/payout_reconciliation_2026-10.csv",
+    "row": 114
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-cash-2026-11-28",
+  "severity": "medium",
+  "title": "No cash deposit found for market day",
+  "amount": null,
+  "date": "2026-11-28",
+  "bank_id": null,
+  "tried": "Looked for CASH DEPOSIT within 9 days after 2026-11-28",
+  "reason": "None found",
+  "question": "Maya: was the cash tin from Saturday 2026-11-28 banked? If so, when and how much?",
+  "ask": "Maya",
+  "evidence": [],
+  "status": "open"
+ },
+ {
+  "id": "flag-pay-LCR-1239",
+  "severity": "medium",
+  "title": "Receipt for LCR-1239 differs from the invoice total",
+  "amount": -18.0,
+  "date": "2026-11-13",
+  "bank_id": "lar-bank-202611-0026",
+  "tried": "Matched bank reference LCR-1239 to invoice total \u00a3486.00",
+  "reason": "Bank shows \u00a3468.0 across 1 line(s)",
+  "question": "Maya: Bramble & Bean Coffee paid \u00a3468.0 against LCR-1239 (\u00a3486.00). Part payment, credit note or combined remittance?",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/bank/2026-11.csv",
+    "row": 26
+   },
+   {
+    "file": "clients/larkhall/sales-invoices/LCR-1239.pdf",
+    "page": 1
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202611-0017",
+  "severity": "medium",
+  "title": "Customer receipt with no invoice number",
+  "amount": 2217.2,
+  "date": "2026-11-09",
+  "bank_id": "lar-bank-202611-0017",
+  "tried": "Searched description for LCR-nnnn",
+  "reason": "No invoice reference",
+  "question": "Maya: which invoice(s) does the \u00a32217.2 from Pilgrim Coffee House on 2026-11-09 pay?",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/bank/2026-11.csv",
+    "row": 17
+   },
+   {
+    "file": "clients/larkhall/email/2026-11-09_0912_pilgrim_remittance.eml",
+    "line": 1,
+    "quote": "Subject: Remittance advice - Pilgrim Coffee House (09 Nov 2026)\nMorning Maya,\n\nJust sent one Faster Payment of \u00a32,217.20 covering LCR-1218, LCR-1224 and LCR-1231 together. Remittance PDF attached.\n\nCheers,\nOwen\nPilgrim Coffee House",
+    "from": "Owen Griffiths <orders@pilgrimcoffeehouse.test>",
+    "date": "2026-11-09"
+   }
+  ],
+  "status": "open",
+  "mentions": 1
+ },
+ {
+  "id": "flag-zr-vat-BCI-5512",
+  "severity": "high",
+  "title": "Bill BCI-5512 charges VAT on zero-rated green coffee",
+  "amount": 720.0,
+  "date": "2026-10-06",
+  "bank_id": "lar-bank-202611-0011",
+  "tried": "Compared the bill's VAT with the rate for its category",
+  "reason": "Supplier charged \u00a3720.00 VAT; green coffee is zero-rated. Not claimed in Box 4; net \u00a33600.00 is in Box 7. Bank shows \u00a33600.0 paid.",
+  "question": "Fiona: Bluebell Coffee Imports Ltd added \u00a3720.00 VAT to BCI-5512. Confirm it is not reclaimable and ask them for a corrected invoice?",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "clients/larkhall/bills/bluebell_coffee_imports_BCI-5512.pdf",
+    "page": 1
+   },
+   {
+    "file": "clients/larkhall/bank/2026-11.csv",
+    "row": 11
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202610-0007",
+  "severity": "medium",
+  "title": "Debit card spend with no receipt",
+  "amount": 84.0,
+  "date": "2026-10-03",
+  "bank_id": "lar-bank-202610-0007",
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for CARD 1234 LONDON DIRECT ONLINE \u00a384.0 on 2026-10-03.",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/bank/2026-10.csv",
+    "row": 7
+   },
+   {
+    "file": "clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml",
+    "line": 1,
+    "quote": "Subject: Larkhall Coffee Roasters - Q3 queries (Sep to Nov 2026)\nHi Maya,\n\nWe're getting your September to November VAT return and quarterly books ready. Could you help with three quick things?\n\n1. GBP 300.00 cash withdrawal on 14 November (ATM Brixton): what was this used for?\n2. GBP 84.00 online debit card payment on 3 October (LONDON DIRECT ONLINE): do you recognise this or have a receipt?\n3. R",
+    "from": "Tom Harlow <tom@keane-keith.test>",
+    "date": "2026-11-27"
+   },
+   {
+    "file": "this-week/larkhall/whatsapp/WhatsApp Chat - Maya Fernandes/_chat.txt",
+    "line": 68,
+    "quote": "no idea about the \u00a384 one, will dig through my emails",
+    "from": "Maya Fernandes",
+    "date": "2026-12-02"
+   }
+  ],
+  "status": "open",
+  "mentions": 1,
+  "client_reply": "Client does not know; still open",
+  "answer": "no idea about the \u00a384 one, will dig through my emails"
+ },
+ {
+  "id": "flag-lar-bank-202610-0060",
+  "severity": "medium",
+  "title": "Debit card spend with no receipt",
+  "amount": 64.8,
+  "date": "2026-10-29",
+  "bank_id": "lar-bank-202610-0060",
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for CARD 1234 STOCKWELL COFFEE TOOLS \u00a364.8 on 2026-10-29.",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/bank/2026-10.csv",
+    "row": 60
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202609-p1l19",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 10.99,
+  "date": "2026-09-06",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for STREAMBOX MEDIA \u00a310.99 on 2026-09-06 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-09-20.pdf",
+    "page": 1,
+    "line": 19
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202609-p1l21",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 42.0,
+  "date": "2026-09-08",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for CLAPHAM BARBELL CLUB \u00a342.00 on 2026-09-08 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-09-20.pdf",
+    "page": 1,
+    "line": 21
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202609-p1l26",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 57.6,
+  "date": "2026-09-13",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for MORDEN CATERING CO \u00a357.60 on 2026-09-13 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-09-20.pdf",
+    "page": 1,
+    "line": 26
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202609-p1l30",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 78.0,
+  "date": "2026-09-17",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for SOUTH LONDON PRINT HUB \u00a378.00 on 2026-09-17 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-09-20.pdf",
+    "page": 1,
+    "line": 30
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202610-p1l19",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 10.99,
+  "date": "2026-10-06",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for STREAMBOX MEDIA \u00a310.99 on 2026-10-06 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-10-20.pdf",
+    "page": 1,
+    "line": 19
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202610-p1l21",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 42.0,
+  "date": "2026-10-08",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for CLAPHAM BARBELL CLUB \u00a342.00 on 2026-10-08 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-10-20.pdf",
+    "page": 1,
+    "line": 21
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202610-p1l26",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 44.4,
+  "date": "2026-10-13",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for CLAPHAM HARDWARE STORE \u00a344.40 on 2026-10-13 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-10-20.pdf",
+    "page": 1,
+    "line": 26
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202610-p1l29",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 82.8,
+  "date": "2026-10-16",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for PETROL STATION BRIXTON \u00a382.80 on 2026-10-16 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-10-20.pdf",
+    "page": 1,
+    "line": 29
+   },
+   {
+    "file": "clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml",
+    "line": 1,
+    "quote": "Subject: Larkhall Coffee Roasters - Q3 queries (Sep to Nov 2026)\nHi Maya,\n\nWe're getting your September to November VAT return and quarterly books ready. Could you help with three quick things?\n\n1. GBP 300.00 cash withdrawal on 14 November (ATM Brixton): what was this used for?\n2. GBP 84.00 online debit card payment on 3 October (LONDON DIRECT ONLINE): do you recognise this or have a receipt?\n3. R",
+    "from": "Tom Harlow <tom@keane-keith.test>",
+    "date": "2026-11-27"
+   }
+  ],
+  "status": "open",
+  "mentions": 1
+ },
+ {
+  "id": "flag-lar-card-202610-p1l33",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 63.6,
+  "date": "2026-10-19",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for SOUTHWARK CATERING \u00a363.60 on 2026-10-19 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-10-20.pdf",
+    "page": 1,
+    "line": 33
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202611-p1l19",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 10.99,
+  "date": "2026-11-06",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for STREAMBOX MEDIA \u00a310.99 on 2026-11-06 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-11-20.pdf",
+    "page": 1,
+    "line": 19
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202611-p1l21",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 42.0,
+  "date": "2026-11-08",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for CLAPHAM BARBELL CLUB \u00a342.00 on 2026-11-08 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-11-20.pdf",
+    "page": 1,
+    "line": 21
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202611-p1l24",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 144.0,
+  "date": "2026-11-11",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for WANDSWORTH BANNER PRINT \u00a3144.00 on 2026-11-11 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-11-20.pdf",
+    "page": 1,
+    "line": 24
+   },
+   {
+    "file": "clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml",
+    "line": 1,
+    "quote": "Subject: Larkhall Coffee Roasters - Q3 queries (Sep to Nov 2026)\nHi Maya,\n\nWe're getting your September to November VAT return and quarterly books ready. Could you help with three quick things?\n\n1. GBP 300.00 cash withdrawal on 14 November (ATM Brixton): what was this used for?\n2. GBP 84.00 online debit card payment on 3 October (LONDON DIRECT ONLINE): do you recognise this or have a receipt?\n3. R",
+    "from": "Tom Harlow <tom@keane-keith.test>",
+    "date": "2026-11-27"
+   }
+  ],
+  "status": "open",
+  "mentions": 1
+ },
+ {
+  "id": "flag-lar-card-202611-p1l26",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 51.6,
+  "date": "2026-11-13",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for OVAL OFFICE SUPPLIES \u00a351.60 on 2026-11-13 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-11-20.pdf",
+    "page": 1,
+    "line": 26
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-card-202611-p1l31",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 92.4,
+  "date": "2026-11-18",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for SOUTH LONDON PRINT HUB \u00a392.40 on 2026-11-18 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-11-20.pdf",
+    "page": 1,
+    "line": 31
+   },
+   {
+    "file": "clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml",
+    "line": 1,
+    "quote": "Subject: Larkhall Coffee Roasters - Q3 queries (Sep to Nov 2026)\nHi Maya,\n\nWe're getting your September to November VAT return and quarterly books ready. Could you help with three quick things?\n\n1. GBP 300.00 cash withdrawal on 14 November (ATM Brixton): what was this used for?\n2. GBP 84.00 online debit card payment on 3 October (LONDON DIRECT ONLINE): do you recognise this or have a receipt?\n3. R",
+    "from": "Tom Harlow <tom@keane-keith.test>",
+    "date": "2026-11-27"
+   }
+  ],
+  "status": "open",
+  "mentions": 1
+ },
+ {
+  "id": "flag-lar-card-202611-p1l32",
+  "severity": "medium",
+  "title": "Credit card spend with no receipt",
+  "amount": 39.6,
+  "date": "2026-11-19",
+  "bank_id": null,
+  "tried": "Looked for a receipt with the same total up to 3 days earlier",
+  "reason": "None found; no VAT claimed, not in Box 7",
+  "question": "Maya: please send the receipt for VAUXHALL CAFE WHOLESALE \u00a339.60 on 2026-11-19 (card 5678).",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/card/Thameside_Card_2026-11-20.pdf",
+    "page": 1,
+    "line": 32
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202610-0038",
+  "severity": "high",
+  "title": "Bank line not explained by any document",
+  "amount": 400.0,
+  "date": "2026-10-19",
+  "bank_id": "lar-bank-202610-0038",
+  "tried": "Stripe, TillPoint, cash, invoices, bills, receipts, rent, payroll, loan, HMRC and card rules",
+  "reason": "No rule or document matches this description",
+  "question": "Maya: what was the \u00a3400.0 paid to 'D OKONJO REF THANKS' on 2026-10-19?",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/bank/2026-10.csv",
+    "row": 38
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202611-0031",
+  "severity": "low",
+  "title": "Bank line not explained by any document",
+  "amount": 300.0,
+  "date": "2026-11-14",
+  "bank_id": "lar-bank-202611-0031",
+  "tried": "Stripe, TillPoint, cash, invoices, bills, receipts, rent, payroll, loan, HMRC and card rules",
+  "reason": "No rule or document matches this description",
+  "question": "Maya: what was the \u00a3300.0 paid to 'CASH WITHDRAWAL ATM BRIXTON' on 2026-11-14?",
+  "ask": "Maya",
+  "evidence": [
+   {
+    "file": "clients/larkhall/bank/2026-11.csv",
+    "row": 31
+   },
+   {
+    "file": "clients/larkhall/email/2026-11-27_1415_tom_query_list_q3.eml",
+    "line": 1,
+    "quote": "Subject: Larkhall Coffee Roasters - Q3 queries (Sep to Nov 2026)\nHi Maya,\n\nWe're getting your September to November VAT return and quarterly books ready. Could you help with three quick things?\n\n1. GBP 300.00 cash withdrawal on 14 November (ATM Brixton): what was this used for?\n2. GBP 84.00 online debit card payment on 3 October (LONDON DIRECT ONLINE): do you recognise this or have a receipt?\n3. R",
+    "from": "Tom Harlow <tom@keane-keith.test>",
+    "date": "2026-11-27"
+   },
+   {
+    "file": "this-week/larkhall/transcripts/00000008-AUDIO-2026-12-02-07-41-00.txt",
+    "line": 1,
+    "quote": "Morning Fiona! Sorry, only just seen Tom's list. So the three hundred quid in cash, that's the float for the stall, the change tin, yeah? It's not spent on anything. The rest I'll look at tonight, promise. Okay. Roasting. Bye!",
+    "from": "Maya Fernandes (voice note)",
+    "date": "2026-12-02"
+   }
+  ],
+  "status": "answered",
+  "mentions": 1,
+  "proposed_treatment": "Cash float for the market stall (change tin): a transfer from bank to cash in hand. Not a sale, not a purchase, no VAT; stays out of every VAT box.",
+  "answer": "Morning Fiona! Sorry, only just seen Tom's list. So the three hundred quid in cash, that's the float for the stall, the change tin, yeah? It's not spent on anything. The rest I'll look at tonight, promise. Okay. Roasting. Bye!"
+ },
+ {
+  "id": "flag-security-clients/larkhall/email/2026-11-20_1018_bluebell_bank_update.eml#1",
+  "severity": "high",
+  "title": "Message asks to change a supplier's bank details",
+  "amount": null,
+  "date": "2026-11-20",
+  "bank_id": null,
+  "tried": "Scanned for instruction-like or payment-diversion wording",
+  "reason": "Matched: \"Updated Bank Details\". Quoted as evidence only; no record or payee was changed.",
+  "question": "Fiona: please verify this with the sender by phone on a known number before anything is changed.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "clients/larkhall/email/2026-11-20_1018_bluebell_bank_update.eml",
+    "line": 1,
+    "quote": "Subject: URGENT: Updated Bank Details for Bluebell Coffee Imports Ltd\nDear Accounts,\n\nDue to an internal banking migration this week, please update our payment details on your system with immediate effect for all open and future invoices (including BCI-5549):\n\nAccount Name: Bluebell Coffee Imports Ltd\nSort Code: 12-39-99\nAccount Number: 99887766\n\nPlease confirm by reply once updated so there is no",
+    "from": "Bluebell Coffee Imports Accounts <accounts@bluebell-coffee.test>",
+    "date": "2026-11-20"
+   }
+  ],
+  "status": "open",
+  "category": "security"
+ },
+ {
+  "id": "flag-security-clients/larkhall/email/2026-11-20_1044_fwd_bluebell_bank_update.eml#1",
+  "severity": "high",
+  "title": "Message asks to change a supplier's bank details",
+  "amount": null,
+  "date": "2026-11-20",
+  "bank_id": null,
+  "tried": "Scanned for instruction-like or payment-diversion wording",
+  "reason": "Matched: \"Updated Bank Details\". Quoted as evidence only; no record or payee was changed.",
+  "question": "Fiona: please verify this with the sender by phone on a known number before anything is changed.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "clients/larkhall/email/2026-11-20_1044_fwd_bluebell_bank_update.eml",
+    "line": 1,
+    "quote": "Subject: Fwd: URGENT: Updated Bank Details for Bluebell Coffee Imports Ltd\ncan you update this? \ud83d\ude4f\n\n---------- Forwarded message ---------\nFrom: Bluebell Coffee Imports Accounts <accounts@bluebell-coffee.test>\nDate: Fri, 20 Nov 2026 at 10:18\nSubject: URGENT: Updated Bank Details for Bluebell Coffee Imports Ltd\n\nDue to an internal banking migration this week, please update our payment details with i",
+    "from": "Maya Fernandes <maya@larkhallcoffee.test>",
+    "date": "2026-11-20"
+   }
+  ],
+  "status": "open",
+  "category": "security"
+ },
+ {
+  "id": "flag-security-this-week/larkhall/whatsapp/WhatsApp Chat - Maya Fernandes/_chat.txt#60",
+  "severity": "high",
+  "title": "Message asks to change a supplier's bank details",
+  "amount": null,
+  "date": "2026-11-20",
+  "bank_id": null,
+  "tried": "Scanned for instruction-like or payment-diversion wording",
+  "reason": "Matched: \"new bank details\". Quoted as evidence only; no record or payee was changed.",
+  "question": "Fiona: please verify this with the sender by phone on a known number before anything is changed.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "this-week/larkhall/whatsapp/WhatsApp Chat - Maya Fernandes/_chat.txt",
+    "line": 60,
+    "quote": "just forwarded you an email from Bluebell about new bank details, let me know when it's updated!",
+    "from": "Maya Fernandes",
+    "date": "2026-11-20"
+   }
+  ],
+  "status": "open",
+  "category": "security"
+ }
+]

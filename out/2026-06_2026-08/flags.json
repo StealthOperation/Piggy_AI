@@ -1,0 +1,306 @@
+[
+ {
+  "id": "flag-lar-bank-202606-0003",
+  "severity": "low",
+  "title": "Receipt references LCR-1121 but no such invoice PDF",
+  "amount": 1180.0,
+  "date": "2026-06-03",
+  "bank_id": "lar-bank-202606-0003",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1121 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 3
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0004",
+  "severity": "low",
+  "title": "Receipt references LCR-1122 but no such invoice PDF",
+  "amount": 960.0,
+  "date": "2026-06-05",
+  "bank_id": "lar-bank-202606-0004",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1122 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 4
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0008",
+  "severity": "low",
+  "title": "Receipt references LCR-1123 but no such invoice PDF",
+  "amount": 840.0,
+  "date": "2026-06-08",
+  "bank_id": "lar-bank-202606-0008",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1123 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 8
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0012",
+  "severity": "low",
+  "title": "Receipt references LCR-1124 but no such invoice PDF",
+  "amount": 1090.0,
+  "date": "2026-06-10",
+  "bank_id": "lar-bank-202606-0012",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1124 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 12
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0014",
+  "severity": "low",
+  "title": "Receipt references LCR-1125 but no such invoice PDF",
+  "amount": 880.0,
+  "date": "2026-06-12",
+  "bank_id": "lar-bank-202606-0014",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1125 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 14
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0018",
+  "severity": "low",
+  "title": "Receipt references LCR-1126 but no such invoice PDF",
+  "amount": 990.0,
+  "date": "2026-06-15",
+  "bank_id": "lar-bank-202606-0018",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1126 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 18
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0024",
+  "severity": "low",
+  "title": "Receipt references LCR-1127 but no such invoice PDF",
+  "amount": 850.0,
+  "date": "2026-06-17",
+  "bank_id": "lar-bank-202606-0024",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1127 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 24
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0028",
+  "severity": "low",
+  "title": "Receipt references LCR-1128 but no such invoice PDF",
+  "amount": 1010.0,
+  "date": "2026-06-19",
+  "bank_id": "lar-bank-202606-0028",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1128 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 28
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0031",
+  "severity": "low",
+  "title": "Receipt references LCR-1129 but no such invoice PDF",
+  "amount": 790.0,
+  "date": "2026-06-22",
+  "bank_id": "lar-bank-202606-0031",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1129 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 31
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0035",
+  "severity": "low",
+  "title": "Receipt references LCR-1130 but no such invoice PDF",
+  "amount": 880.0,
+  "date": "2026-06-24",
+  "bank_id": "lar-bank-202606-0035",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1130 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 35
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0037",
+  "severity": "low",
+  "title": "Receipt references LCR-1131 but no such invoice PDF",
+  "amount": 1120.0,
+  "date": "2026-06-26",
+  "bank_id": "lar-bank-202606-0037",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1131 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 37
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0042",
+  "severity": "low",
+  "title": "Receipt references LCR-1132 but no such invoice PDF",
+  "amount": 860.0,
+  "date": "2026-06-29",
+  "bank_id": "lar-bank-202606-0042",
+  "tried": "Looked for the PDF in sales-invoices/",
+  "reason": "Not in the pack (likely a prior-quarter invoice already on a previous return)",
+  "question": "Fiona: confirm LCR-1132 was on the previous VAT return, so this receipt only clears debtors.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 42
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0013",
+  "severity": "low",
+  "title": "Supplier payment with no bill in the pack",
+  "amount": 1092.0,
+  "date": "2026-06-11",
+  "bank_id": "lar-bank-202606-0013",
+  "tried": "Searched bills/ for the reference in the bank description",
+  "reason": "No bill PDF with that number (likely a prior-quarter bill already claimed)",
+  "question": "Fiona: confirm 'PRESSMARK PACKAGING LT PM-2026-0514' settles a bill claimed on the previous return.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 13
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0015",
+  "severity": "low",
+  "title": "Supplier payment with no bill in the pack",
+  "amount": 3200.0,
+  "date": "2026-06-12",
+  "bank_id": "lar-bank-202606-0015",
+  "tried": "Searched bills/ for the reference in the bank description",
+  "reason": "No bill PDF with that number (likely a prior-quarter bill already claimed)",
+  "question": "Fiona: confirm 'BLUEBELL COFFEE IMPORT BCI-5390' settles a bill claimed on the previous return.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 15
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0019",
+  "severity": "low",
+  "title": "Supplier payment with no bill in the pack",
+  "amount": 4621.91,
+  "date": "2026-06-15",
+  "bank_id": "lar-bank-202606-0019",
+  "tried": "Searched bills/ for the reference in the bank description",
+  "reason": "No bill PDF with that number (likely a prior-quarter bill already claimed)",
+  "question": "Fiona: confirm 'MERIDIAN GREEN COFFE MGC-2026-0515' settles a bill claimed on the previous return.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 19
+   }
+  ],
+  "status": "open"
+ },
+ {
+  "id": "flag-lar-bank-202606-0025",
+  "severity": "low",
+  "title": "Supplier payment with no bill in the pack",
+  "amount": 2727.69,
+  "date": "2026-06-18",
+  "bank_id": "lar-bank-202606-0025",
+  "tried": "Searched bills/ for the reference in the bank description",
+  "reason": "No bill PDF with that number (likely a prior-quarter bill already claimed)",
+  "question": "Fiona: confirm 'ALTIPLANO COFFEE TRA ACT-2026-0518' settles a bill claimed on the previous return.",
+  "ask": "Fiona",
+  "evidence": [
+   {
+    "file": "worked-examples/larkhall/bank/2026-06.csv",
+    "row": 25
+   }
+  ],
+  "status": "open"
+ }
+]

@@ -84,7 +84,7 @@ the period (`make open`).
 | File | What it is |
 |---|---|
 | `Larkhall Working Papers Q3 Nov 2026 (Draft).xlsx` | Sheets W0 Index, W1 Bank, W2 Sales, W3 Purchases, W4 VAT return, W5 Queries, W6 Journals, W7 Trial balance, W8 Notes, W9 Checklist |
-| `Larkhall Working Papers Q3 Nov 2026 (Draft).pdf` | Two pages in Tom's PDF layout: W1, W4, W5 queries and W8 notes; then W2, W3 and a W7 note |
+| `Larkhall Working Papers Q3 Nov 2026 (Draft).pdf` | Two pages in Tom's PDF layout, in sheet order: W1, W2, W3, W4; then W5 queries, W8 notes and a W7 note |
 | `working_papers.json` | The same sheets as data for a website: `sheets["W2 Sales"]["head"]` and `["values"]`, `["kv"]` for W0/W7, `["lines"]` for W8 |
 
 The Q2 Aug 2026 set is the agent's reproduction of Tom's quarter; W2, W3 and W4 carry the same figures as his workbook

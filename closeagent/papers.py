@@ -396,7 +396,11 @@ def query_lines(flags, gen):
         else:
             amts = [f"{gbp(x['amount'])} {d(x['date']):%d/%m}" for x in fs if x.get("amount") is not None]
             item = f"{len(fs)} x {title}" + (f" ({', '.join(amts)})" if amts else "")
-        if f["status"] == "answered":
+        if f["status"] == "included":
+            res = f"INCLUDED: {f.get('decision_note') or 'Added to the VAT return by reviewer'}"
+        elif f["status"] in ("accepted", "rejected"):
+            res = f"{f['status'].upper()}: {f.get('decision_note') or 'Reviewer decision'}"
+        elif f["status"] == "answered":
             quote = next((e.get("quote") for e in reversed(f.get("evidence", [])) if e.get("quote")), "") or ""
             res = f"ANSWERED: {f.get('proposed_treatment') or ''}" + (f" ({f.get('ask', 'Client')}: \"{quote[:110].strip()}...\")" if quote else "")
         elif len({x["question"] for x in fs}) == 1:

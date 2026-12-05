@@ -8,6 +8,7 @@ pipeline. Additive only: existing files are never overwritten.
     python -m closeagent.upload --client larkhall
 
 Files we cannot identify go to data/clients/<client>/unsorted/ and are reported, never dropped.
+Exit status 3 means one or more files were saved under unsorted/; an unhandled error exits 1.
 """
 from __future__ import annotations
 import argparse, hashlib, json, re, shutil, sys, tempfile, threading, datetime as dt
@@ -296,7 +297,10 @@ def incoming() -> Path:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Sort client-uploaded files into the client's data folders.")
+    ap = argparse.ArgumentParser(
+        description="Sort client-uploaded files into the client's data folders.",
+        epilog="Exit status 3 means one or more files were saved under unsorted/; unexpected errors exit 1.",
+    )
     ap.add_argument("files", nargs="*", help="files to sort (default: everything in data/incoming/)")
     ap.add_argument("--client", default="larkhall")
     ap.add_argument("--copy", action="store_true", help="copy instead of move (keeps the originals)")
@@ -325,7 +329,7 @@ def main(argv=None) -> int:
     bad = [r for r in results if r["status"] == "unsorted"]
     if bad:
         print(f"\n{len(bad)} file(s) unsorted: they are kept under unsorted/ and nothing was guessed.")
-    return 1 if bad else 0
+    return 3 if bad else 0
 
 
 if __name__ == "__main__":

@@ -48,7 +48,23 @@ jobs:
         run: |
           incoming="$(find data/incoming -type f ! -name .gitkeep -print -quit)"
           if [[ -n "$incoming" ]]; then
-            make upload || echo "::warning::Some uploads could not be identified; they are under data/clients/larkhall/unsorted/"
+            if (cd data && PYTHONPATH=.. python -m closeagent.upload); then
+              upload_rc=0
+            else
+              upload_rc=$?
+            fi
+            case "$upload_rc" in
+              0)
+                echo "Incoming documents filed"
+                ;;
+              3)
+                echo "::warning::Some uploads could not be identified; they are under data/clients/larkhall/unsorted/"
+                ;;
+              *)
+                echo "::error::Upload failed with exit code $upload_rc"
+                exit 1
+                ;;
+            esac
             remaining="$(find data/incoming -type f ! -name .gitkeep -print -quit)"
             if [[ -n "$remaining" ]]; then
               echo "::error::Upload left a file in data/incoming: $remaining"

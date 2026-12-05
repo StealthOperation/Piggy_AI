@@ -157,6 +157,15 @@ def test_upload_command_leaves_gitkeep_in_incoming(scratch, capsys):
     assert "nothing to upload" in capsys.readouterr().out
 
 
+def test_upload_command_returns_three_for_unsorted_files(scratch):
+    incoming = scratch / "incoming"
+    incoming.mkdir()
+    (incoming / "mystery.csv").write_text("foo,bar\n1,2\n")
+
+    assert upload.main([]) == 3
+    assert (scratch / "clients" / "larkhall" / "unsorted" / "mystery.csv").is_file()
+
+
 def test_loader_includes_uploaded_lines():
     """The pipeline loader must expose lines the upload feature registered (whichever exist)."""
     from closeagent import loader

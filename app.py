@@ -135,7 +135,7 @@ for col, k in zip(cols, ("box1", "box4", "box5", "box6", "box7")):
 if b["box5"]["value"] < 0:
     st.caption("Box 5 is negative: HMRC owes Larkhall a repayment.")
 
-tabs = st.tabs(["VAT boxes", "Stripe payouts", f"Flags ({len(open_flags)} unresolved)", "This week", "Fiona's checklist",
+tabs = st.tabs(["VAT boxes", "Stripe payouts", "Flags", "This week", "Fiona's checklist",
                 "Bank lines", "Markets & invoices"])
 
 # ------------------------------------------------------------------ boxes
@@ -198,7 +198,7 @@ with tabs[2]:
     order = {"high": 0, "medium": 1, "low": 2}
     shown = [f for f in sorted(D["flags"], key=lambda f: (f["status"] not in UNRESOLVED, order[f["severity"]], -(abs(f["amount"] or 0))))
              if f["severity"] in sev and (not who or f["ask"] in who) and (not status or f["status"] in status)]
-    st.caption(f"{len(shown)} of {len(D['flags'])} flags shown. Decisions are saved to out/decisions.json.")
+    st.caption(f"{len(open_flags)} unresolved. {len(shown)} of {len(D['flags'])} flags shown. Decisions are saved to out/decisions.json.")
     for f in shown:
         head = f"{SEV[f['severity']]} {f['title']} · {money(f['amount'])} · {f['date'] or ''} · **{f['status']}**"
         with st.expander(head):

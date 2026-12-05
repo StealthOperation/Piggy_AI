@@ -408,12 +408,12 @@ async function openViewer(s, blob){
   const gh = blob ? '' : `<a class="pill" target="_blank" rel="noopener" href="${GH}/blob/${CONFIG.BRANCH}/data/${s.file.split('/').map(encodeURIComponent).join('/')}">GitHub</a>`;
   const where = s && ('row' in s ? `row ${s.row}` : 'page' in s ? `page ${s.page}${'line' in s ? `, line ${s.line}` : ''}` : 'line' in s ? `line ${s.line}` : '');
   viewer.innerHTML = `<div class="vhead"><h3>${esc(name)} <span class="hint">${esc(where || (blob ? 'your upload' : ''))}</span></h3>
-    <a class="pill" href="${url}" download="${esc(name)}">Download</a>${gh}<button class="pill" data-closeviewer>✕</button></div><div id="vbody"><p class="hint">Opening…</p></div>`;
+    <a class="pill" href="${esc(url)}" download="${esc(name)}">Download</a>${gh}<button class="pill" data-closeviewer>✕</button></div><div id="vbody"><p class="hint">Opening…</p></div>`;
   viewer.classList.add('open');
   const body = $('#vbody');
   try {
-    if (ext === 'pdf') body.innerHTML = `<iframe src="${url}#page=${s?.page || 1}&view=FitH" title="${esc(name)}"></iframe>`;
-    else if (/^(png|jpe?g|gif|webp)$/.test(ext)) body.innerHTML = `<img src="${url}" alt="${esc(name)}">`;
+    if (ext === 'pdf') body.innerHTML = `<iframe src="${esc(url)}#page=${+s?.page || 1}&view=FitH" title="${esc(name)}"></iframe>`;
+    else if (/^(png|jpe?g|gif|webp)$/.test(ext)) body.innerHTML = `<img src="${esc(url)}" alt="${esc(name)}">`;
     else if (/^(csv|txt|eml|md|json|xml)$/.test(ext)) {
       const buf = await (blob || await (async () => { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r; })()).arrayBuffer();
       let text = new TextDecoder('utf-8').decode(buf); if (text.includes('\uFFFD')) text = new TextDecoder('windows-1252').decode(buf);

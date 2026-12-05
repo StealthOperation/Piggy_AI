@@ -250,11 +250,13 @@ function computeHealth(){
   const open = D.flags.filter(f => f.status === 'open' && !decisions[f.id]);
   const pen = open.reduce((s,f) => s + ({high:3, medium:1, low:.25}[f.severity] || 1), 0);
   D.health = Math.max(0, Math.round(pct - pen)); D.openFlags = open; liveBoxes(); renderAlerts();
+  if (typeof live !== 'undefined' && live) live.sendContextualUpdate('The close data changed on screen. Use these figures from now on: ' + JSON.stringify(summary()));
   if (/draft/i.test(D.vat.status || '')) $('#statusTag').textContent = open.length ? `DRAFT · ${open.length} open flags` : 'Ready for Fiona to sign off';
   baseMood = D.health >= 85 ? 'happy' : D.health >= 65 ? 'ok' : 'sad';
   setMood(baseMood);
   $('#healthLine').innerHTML = `Invoice health <b>${D.health}%</b><br>${explained}/${D.bank.length} bank lines explained · ${open.length} open flags${newLines ? ` · ${newLines} new uploaded lines` : ''}`;
 }
+let shownQ = null;
 async function switchQuarter(q){
   Q = q; document.querySelectorAll('#quarters button').forEach(b => b.classList.toggle('on', b.dataset.q === q));
   $('#view').innerHTML = '<p class="hint">Loading the close…</p>'; setThink(true);
@@ -265,7 +267,7 @@ async function switchQuarter(q){
   $('#meta').textContent = `VAT ${v.vrn} · ${v.period_start} to ${v.period_end} · generated ${v.generated_at.replace('T',' ')}`;
   const closed = !/draft/i.test(v.status || '') && q.startsWith('2026-06');
   $('#statusTag').className = 'status ' + (/draft/i.test(v.status) ? 'draft' : 'closed'); $('#statusTag').textContent = v.status;
-  computeHealth(); renderBoxes(); render();
+  computeHealth(); renderBoxes(); render(); shownQ = q;
 }
 document.querySelectorAll('#quarters button').forEach(b => b.addEventListener('click', () => switchQuarter(b.dataset.q)));
 
@@ -608,7 +610,7 @@ const kindOf = n => { n = n.toLowerCase();
   if (/card_|thameside_card/.test(n)) return 'card statement'; if (/\.eml$/.test(n)) return 'email'; if (/_chat\.txt|whatsapp/.test(n)) return 'WhatsApp';
   if (/\.(opus|txt)$/.test(n) && /audio|ptt/.test(n)) return 'voice note'; if (/\.(jpe?g|png|heic)$/.test(n)) return 'photo or receipt';
   if (/\.(pdf|xml)$/.test(n)) return 'bill'; if (/\.xlsx?$/.test(n)) return 'spreadsheet'; return 'other'; };
-function showDash(){ $('#landing').hidden = true; $('#dash').hidden = false; scrollTo(0,0); if (!D) switchQuarter(Q); }
+function showDash(){ $('#landing').hidden = true; $('#dash').hidden = false; scrollTo(0,0); if (shownQ !== Q) switchQuarter(Q); }
 function showLanding(){ $('#dash').hidden = true; $('#landing').hidden = false; scrollTo(0,0); setMood('ok'); }
 /* Bank Format A CSVs are read here with the same rules as closeagent/bankcsv.py, and compared line by line with the close. */
 const BANK_HEADER = 'Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance';

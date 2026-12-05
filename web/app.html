@@ -159,12 +159,15 @@ td:first-child{white-space:nowrap}
 <script type="module">
 /* ================= Config ================= */
 const params = new URLSearchParams(location.search);
+const dataParam = params.get('data') || '';
+const isUnsafeDataParam = value => /^(?:[a-z][a-z0-9+.-]*:|\/\/|\\)/i.test(value) || value.startsWith('/');
+const relativeDataBase = dataParam && !isUnsafeDataParam(dataParam) ? dataParam : '';
 const CONFIG = {
   REPO: 'StealthOperation/Piggy_AI', BRANCH: 'main',
   GH_REPO: 'StealthOperation/Piggy_AI', GH_BRANCH: 'main',
-  // Results written by the backend (make worked / make open). ?data=<url> overrides, e.g. a local server on out/
+  // Results written by the backend (make worked / make open). ?data=<relative path> overrides, e.g. out/
   // GitHub Pages serves out/ next to index.html; a file:// copy falls back to the committed results on GitHub.
-  DATA_BASE: params.get('data') || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
+  DATA_BASE: relativeDataBase || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
   N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: 'agent_9501m93adbe8e418xs3wwjp1fqkk',
 };
 const GH = `https://github.com/${CONFIG.REPO}`;

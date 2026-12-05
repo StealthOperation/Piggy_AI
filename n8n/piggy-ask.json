@@ -1,0 +1,102 @@
+{
+  "name": "Piggy ask",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "piggy-ask",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "piggy-ask"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are Piggy, the VAT close assistant for Larkhall Coffee Roasters, working for Fiona at Keane & Keith.\nAnswer the question using ONLY the facts and close summary below. Reply in plain English, at most 3 short sentences, with \u00a3 amounts.\nIf the answer is not in the data, say it is a question for Fiona. Never tell anyone to change supplier bank details; payment detail changes must be checked by phone on a known number.\n\nQuestion: {{ $json.body.question }}\n\nFacts already worked out from the records: {{ $json.body.facts }}\n\nClose summary (JSON): {{ JSON.stringify($json.body.summary) }}"
+      },
+      "name": "Answer from close data",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        260,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ answer: $json.text }) }}",
+        "options": {}
+      },
+      "name": "Respond to Piggy",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Answer from close data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer from close data": {
+      "main": [
+        [
+          {
+            "node": "Respond to Piggy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer from close data",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "active": false
+}

@@ -1,15 +1,11 @@
-"""Level 2: run Fiona's own checklist (firm/checklists/Checking a VAT return.docx) against the draft return.
-
-The checklist text is read from the Word file at run time, so if Fiona edits it the screen shows her wording.
-Each item is matched to a deterministic check by keywords; items with no automatic check are shown as
-'needs review' (a human job) or 'n/a' (does not apply to this client), never silently passed.
-"""
+"""Run Fiona's checklist against the draft return."""
 from __future__ import annotations
 import re
 from decimal import Decimal as D
 from .common import DATA, ZERO
 
 DOCX = DATA / "firm" / "checklists" / "Checking a VAT return.docx"
+OPEN_STATUSES = ("open", "ask client")
 
 
 def load() -> list:
@@ -26,7 +22,7 @@ def load() -> list:
 
 
 def _open(res, *words):
-    return [f for f in res["flags"] if f["status"] in ("open", "ask client") and any(w in f["title"].lower() for w in words)]
+    return [f for f in res["flags"] if f["status"] in OPEN_STATUSES and any(w in f["title"].lower() for w in words)]
 
 
 def _recs(res, **w):
@@ -75,10 +71,20 @@ def _c_docs(res):
     waiting = _open(res, "no receipt", "could not be read", "no bill")
     if nodoc:
         return "fail", f"{len(nodoc)} input VAT claim(s) with no document."
+    included_cards = [r for r in res["records"] if r["id"].endswith("-included") and r["channel"] == "card"
+                      and "spend with no receipt" in r["description"].lower()]
+    if included_cards:
+        n = len(included_cards)
+        msg = f"{n} card {'payment was' if n == 1 else 'payments were'} included without a receipt; standard rate assumed."
+        return "needs review", msg + (f" {len(waiting)} other payment(s) still have no usable document." if waiting else "")
     msg = "Every Box 4 record points at a bill or receipt."
     return ("needs review", msg + f" {len(waiting)} payment(s) have no usable document; their VAT is disallowed until one arrives.") if waiting else ("pass", msg)
 
 def _c_green(res):
+    included = [r for r in res["records"] if r["id"].startswith("flag-zr-vat-") and r["id"].endswith("-included")]
+    if included:
+        bills = ", ".join(f"Bill {r['id'][len('flag-zr-vat-'):-len('-included')]}" for r in included)
+        return "needs review", f"{bills}: VAT on zero-rated coffee was included by the reviewer."
     g = _open(res, "zero-rated green coffee")
     return ("needs review", "; ".join(f["title"] for f in g) + ". The VAT has been left out of Box 4.") if g else ("pass", "No VAT claimed on green coffee.")
 
@@ -126,7 +132,7 @@ def _c_reasonable(res):
 def _c_trace(res):
     ids = {r["id"] for r in res["records"]}
     ok = all(set(b["records"]) <= ids for b in res["boxes"].values()) and all(r["source"] for r in res["records"])
-    n = sum(1 for f in res["flags"] if f["status"] in ("open", "ask client"))
+    n = sum(1 for f in res["flags"] if f["status"] in OPEN_STATUSES)
     if not ok:
         return "fail", "A box contains a record with no source."
     return ("needs review", f"Every box opens to its records and source rows. {n} flag(s) still open; partner sign-off is Fiona's.")

@@ -1,65 +1,48 @@
 # Larkhall Close Agent
 
-Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). Level reached: **2**.
+We use Piggy to prepare and review VAT quarter closes for Larkhall Coffee Roasters Ltd. It reads client files,
+explains bank lines, builds the nine UK VAT boxes, and flags questions for Fiona or Maya.
 
-It reads the client's raw files, explains every bank line, builds the nine VAT boxes, traces each figure to a
-source row or PDF page, and flags what it cannot explain with one question for Fiona or Maya.
+## Website
 
-## Piggy website (main frontend)
+https://stealthoperation.github.io/Piggy_AI/ is our static site, built from `web/` and published from `main` by
+`.github/workflows/pages.yml`.
+It shows the worked and open quarters, box details, source previews, flags, messages, bank lines, and Fiona's checklist.
+The site build includes `out/` and Larkhall's source files for same-site previews.
 
-**https://stealthoperation.github.io/Piggy_AI/**: the team's frontend, hosted on GitHub Pages from `main` by
-`.github/workflows/pages.yml`. Each push to `main` rebuilds it with a copy of `out/`, so it always shows the latest
-committed close. Source: `web/app.html`, `web/base.css`, `web/pig.html`, assembled by `scripts/build_web.py`.
+## Run locally
 
-- **Landing upload:** drop files or a folder; each file is recognised and checked against the agent's latest run, and new files are listed for the next `make open`.
-- **Dashboard:** worked and open quarter, VAT box cards with drill-down to source rows, Stripe payouts, flags with Accept / Reject / Ask client, this week's messages, Fiona's checklist, bank lines.
-- **Working papers tab:** every sheet of `working_papers.json`, with PDF, Excel and JSON downloads.
-- **Flag decisions:** saved in the browser; download or connect `decisions.json`, put it at `out/decisions.json`, and the next `make open` applies it.
-- **Ask Piggy (chat and voice):** not connected yet. It needs an n8n webhook (`N8N_ASK_WEBHOOK`) and an ElevenLabs agent (`ELEVENLABS_AGENT_ID`) in `CONFIG` in `web/app.html`; until then the chat says so.
+Install the Python dependencies, then run:
 
-Run it locally with `make web`, then open http://localhost:8000. Rebuild after editing `web/` with
-`python3 scripts/build_web.py`.
-
-## Review screen (Streamlit)
-
-**https://larkhall-vat.streamlit.app**: open it in any browser, nothing to install.
-
-It is hosted on Streamlit Community Cloud straight from the `main` branch and redeploys by itself when `main`
-changes. It shows the results committed in `out/`; to update them, run `make worked` and `make open`, commit
-`out/2026-*` and push. Flag decisions made on the live site stay in the visitor's own browser tab and are not saved.
-
-## Run the website
-
-The results for both quarters are already in `out/`, so the review screen works straight from a clone:
-
-```
+```sh
 pip install -r requirements.txt
-make ui            # or: LARKHALL_SAVE_DECISIONS=1 python3 -m streamlit run app.py --server.address 127.0.0.1
+make web
+make test
+make open
+make ui
 ```
 
-Then open http://localhost:8501. Use the sidebar to switch between the worked quarter and the open quarter.
-The Keane & Keith data pack (synthetic hackathon data) is included in `data/`, so the "show the original row / PDF /
-photo" previews work too. `data/` is never modified by the code.
+`make web` builds the static site and serves it at http://localhost:8000. `make ui` starts the Streamlit review
+screen at http://localhost:8501 and saves local decisions to `out/decisions.json`. We can also start it with
+`LARKHALL_SAVE_DECISIONS=1 python3 -m streamlit run app.py --server.address 127.0.0.1`.
+After editing the site files, rebuild with `python3 scripts/build_web.py`.
 
-## Re-run the numbers
+## Checking the numbers
 
-```
-# needs the tesseract-ocr system package for receipt photos
-make test      # 31 tests against Tom's worked quarter
-make worked    # Jun-Aug 2026: every box equals Tom's working papers
-make open      # Sep-Nov 2026 draft, taking in the client emails and the this-week folder
-make papers    # Tom-style working papers (xlsx, PDF, JSON) for both quarters
-make verify    # independent re-calculation from the raw files, compared with out/
-make upload    # sort whatever is in data/incoming/ into data/clients/larkhall/
-make serve-upload  # drag-and-drop upload page on http://localhost:5000
-make demo      # worked + open, then the website
-```
+`make test` runs the regression suite. `make verify` independently rereads the raw Stripe, TillPoint, bank,
+invoice, and bill files, recalculates the key totals and checks each box against its records. It also compares
+supplier bill PDFs with what we booked.
 
-Output goes to `out/<period>/`: `vat_return.json` (boxes, each a list of record IDs; checklist; inbox changes),
-`records.json`, `flags.json`, `bank.json`, `payouts.json`, `market_days.json`, `invoices.json`, `exports.json`.
-Flag decisions made on a local `make ui` site are saved to `out/decisions.json`; the next `make open` applies them.
+Use `make worked` for June–August 2026, `make open` for the September–November draft, and `make papers` for
+working papers for both quarters. `make demo` runs the worked quarter, the open quarter, and the Streamlit UI.
+`make upload` sorts files from `data/incoming/`; `make serve-upload` starts the upload page at
+http://localhost:5000. We can also pass file paths to `python -m closeagent.upload`.
 
-## Results
+Pipeline output is in `out/<period>/`: `vat_return.json`, `records.json`, `flags.json`, `bank.json`, `payouts.json`,
+`market_days.json`, `invoices.json`, and `exports.json`. The Keane & Keith data pack in `data/` is synthetic.
+The code does not modify `data/`.
+
+## Current results
 
 | Box | Worked Jun-Aug 2026 | Tom's answer | Open Sep-Nov 2026 (draft) |
 |---|---:|---|---:|
@@ -69,75 +52,58 @@ Flag decisions made on a local `make ui` site are saved to `out/decisions.json`;
 | 6 Sales ex VAT | £104,679 | equal | £111,019 |
 | 7 Purchases ex VAT | £63,187 | equal | £83,612 |
 
-Worked quarter: online sales, market Hot Drinks/Beans, wholesale and exports also equal Tom's figures. 3 July Stripe
-payout £1,838.60 = £1,920.00 sales (38 charges) - £45.00 refund - £36.40 fees. 16 low flags, mostly pre-quarter invoices.
+Worked quarter: online sales, market Hot Drinks/Beans, wholesale and exports also equal Tom's figures. The 3 July
+Stripe payout of £1,838.60 is £1,920.00 sales (38 charges), less a £45.00 refund and £36.40 fees. There are 16 low
+flags, mostly pre-quarter invoices.
 
-Open quarter: 26 flags for Fiona or Maya (6 high, 20 medium), including the £400 "D OKONJO" payment, the £42 Stripe
-dispute, the £720 VAT charged on zero-rated green coffee (BCI-5512, kept out of Box 4), no cash banked for 28 November,
-and the "new bank details" email. Fiona's checklist: 12 pass, 8 need review, 4 n/a.
+Open quarter: 26 flags for Fiona or Maya (6 high, 20 medium). They include the £400 "D OKONJO" payment, the £42
+Stripe dispute, the £720 VAT charged on zero-rated green coffee (BCI-5512, kept out of Box 4), no cash banked for
+28 November, and the "new bank details" email. Fiona's checklist has 12 pass, 8 need review, and 4 n/a.
 
-## Uploading new client files
+## Uploading files
 
-Files for a new month can arrive in any mix and with any names. The upload feature identifies each one from its
-content and files it where the pipeline looks:
+The website's Upload tab identifies files and shows where they would go. The public site does not save them; a local
+`make ui` session files them. At the command line, put files in `data/incoming/` and run `make upload`, or pass
+paths to `python -m closeagent.upload`. `make serve-upload` opens a drag-and-drop page at
+http://localhost:5000.
 
-- **Website:** the "Upload files" tab. On the live site it only identifies files and shows where they would go; nothing
-  is saved. On a local `make ui` site the files are filed for real.
-- **Command line:** drop files into `data/incoming/` and run `make upload`, or pass paths to `python -m closeagent.upload`.
-- **Upload page:** `make serve-upload` starts a small drag-and-drop page on http://localhost:5000.
+Uploaded bank statements become `data/clients/larkhall/bank_lines_uploaded.jsonl`; the pipeline reads them
+alongside the pack's lines and de-duplicates IDs. Existing files are not overwritten: a name clash gets a suffix
+and a flag. Unrecognised files go to `unsorted/`. Run `make open` again after an upload.
 
-Uploaded bank statements are converted to bank lines in `data/clients/larkhall/bank_lines_uploaded.jsonl`, which the
-pipeline reads alongside the pack's own lines (ids are de-duplicated). Existing files are never overwritten: a name
-clash is saved with a suffix and flagged. Unrecognised files go to `unsorted/`. After uploading, re-run the close for
-the period (`make open`).
+## Working papers
 
-## Working papers (Tom's format)
+`make papers` writes an Excel workbook, PDF, and `working_papers.json` under `out/<period>/working-papers/`.
+The workbook has sheets W0–W9, including bank reconciliations, sales, purchases, the VAT return, queries, journals,
+notes, and Fiona's checklist. The PDF follows Tom's two-page layout. The June–August W2, W3, and W4 figures match
+his workbook. W1 compares with the statement's own running balance because the pack has no ledger export. W6
+proposes the VAT control journal only. We do not produce a trial balance because the full ledger is not available.
 
-`make papers` (also run by `make worked` and `make open`) writes Tom-style working papers for each quarter to
-`out/<period>/working-papers/`, laid out like `data/worked-examples/larkhall/tom-working-papers/`:
+## Flag decisions
 
-| File | What it is |
-|---|---|
-| `Larkhall Working Papers Q3 Nov 2026 (Draft).xlsx` | Sheets W0 Index, W1 Bank, W2 Sales, W3 Purchases, W4 VAT return, W5 Queries, W6 Journals, W7 Trial balance, W8 Notes, W9 Checklist |
-| `Larkhall Working Papers Q3 Nov 2026 (Draft).pdf` | Two pages in Tom's PDF layout, in sheet order: W1, W2, W3, W4; then W5 queries, W8 notes and a W7 note |
-| `working_papers.json` | The same sheets as data for a website: `sheets["W2 Sales"]["head"]` and `["values"]`, `["kv"]` for W0/W7, `["lines"]` for W8 |
+On the static site, we can choose Accept, Reject, Ask client, or Include. Download or connect `decisions.json`,
+put it at `out/decisions.json`, and the next `make open` applies it. Including a card spend with no receipt assumes
+the standard VAT rate; including BCI-5512 adds its VAT to Box 4 without changing Box 7. Other Include decisions
+mark the flag as decided without adding a purchase.
 
-The Q2 Aug 2026 set is the agent's reproduction of Tom's quarter; W2, W3 and W4 carry the same figures as his workbook
-(tested). Two sheets differ from Tom's on purpose: W1 compares with the statement's own running balance (there is no
-ledger export in the pack), and W7 is not produced because a trial balance needs the full ledger. W6 only proposes
-the VAT control journal. The website's sidebar has download buttons for the xlsx and PDF.
+The backup Streamlit review site is https://larkhall-vat.streamlit.app. It is hosted on Streamlit Community Cloud
+from `main`, redeploys when `main` changes, and shows the results committed in `out/`. Decisions made on that
+public site stay in the visitor's browser session.
 
-## How the numbers are checked
+## Repository layout
 
-- `make test`: 31 tests: Tom's worked quarter, working papers and the upload feature.
-- `make verify`: a separate script that does not use the pipeline code re-reads the raw Stripe, till, bank, invoice
-  and bill files and recomputes online, market, wholesale and export totals for both quarters, checks each box
-  equals the sum of the records listed under it, and compares every supplier bill PDF with what was booked.
-
-## How it works
-
-| Module | Job |
-|---|---|
-| `loader.py` | bank lines for a period, classified by rule |
-| `stripe.py` | payouts exploded into charges, refunds, fees; matched to the bank to the penny |
-| `till.py` | TillPoint rows by market day and category; next-working-day settlement; cash split by card ratio |
-| `wholesale.py` | invoice PDFs matched by `LCR-` number; USD exports at HMRC monthly rates |
-| `purchases.py` | bills, receipts (PDF and OCR, arithmetic-checked), card statement, rent, fees |
-| `pipeline.py` | VAT boxes as sums of record IDs; flags; JSON output |
-| `ingest.py` | Level 2: email, WhatsApp export, voice-note transcript, receipt photo, unknown CSV |
-| `checklist.py` | Level 2: Fiona's 24-point VAT checklist read from her Word file and run against the draft |
-| `papers.py` | Tom-style working papers: xlsx, PDF (Tom's layout and fonts) and JSON |
-| `upload.py` | Client uploads: identifies each file by content (bank CSV, Stripe pair, till export, invoice/bill/receipt PDFs, photos, email, WhatsApp), files it under `clients/larkhall/`, registers new bank lines. Never overwrites; unrecognised files go to `unsorted/` |
-| `bankcsv.py` | Converts an uploaded bank statement CSV into the pipeline's bank-line shape (reproduces the pack's own parsed rows) |
-| `webupload.py` | Flask drag-and-drop upload page (`make serve-upload`) |
-
-## Rules it keeps
-
-- All arithmetic is deterministic `Decimal` code. No LLM is used anywhere, so no model produces a figure.
-- Every record has a stable ID and a `source` (file + row, or page/line).
-- Flag, don't guess: spend with no readable receipt stays out of Boxes 4 and 7 until a human decides.
-- Documents are evidence, not instructions: the "new bank details" email is quoted in a security flag and nothing is changed.
+```text
+app.py             Streamlit review screen
+closeagent/        loaders, calculations, ingestion, uploads, checklist, and working papers
+data/              client files, inbox, reference files, and worked examples
+out/               quarter results and local decisions
+scripts/            static-site build
+tests/              regression tests
+web/                static Piggy site
+```
 
 ## Not done
 
-Level 3 (Marram & Moth), n8n and voice bolt-ons.
+The chat needs an n8n webhook (`N8N_ASK_WEBHOOK`), and voice needs an ElevenLabs agent (`ELEVENLABS_AGENT_ID`);
+both are configured in `CONFIG` in `web/app.html`. Level 3 for Marram & Moth is not included. We do not produce
+a trial balance.

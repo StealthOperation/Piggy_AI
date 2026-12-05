@@ -1,8 +1,4 @@
-"""Steps 5 + 8: run every channel for a period, build the VAT return draft, write JSON for the review UI.
-
-    python -m closeagent.pipeline --period 2026-06..2026-08
-    python -m closeagent.pipeline --period 2026-09..2026-11
-"""
+"""Build the VAT return draft and review data for one period."""
 from __future__ import annotations
 import argparse, json, datetime as dt
 from decimal import Decimal, ROUND_DOWN, ROUND_UP
@@ -92,8 +88,33 @@ def run(period: str, decisions: dict | None = None, inbox: tuple = ()) -> dict:
                             "because": r["source"], "record": r["id"]})
     for f in flags:
         if f["id"] in decisions:
-            f["status"] = decisions[f["id"]].get("decision", "open")
+            decision = decisions[f["id"]].get("decision", "open")
+            f["status"] = "included" if decision == "include" else decision
             f["decision_note"] = decisions[f["id"]].get("note")
+            if decision == "include":
+                if "spend with no receipt" in f["title"].lower() or f["id"].startswith("flag-zr-vat-"):
+                    amount = D(str(f["amount"]))
+                    description = f"{f['title']} £{amount} (included by reviewer)"
+                    source = f["evidence"][0]
+                else:
+                    continue
+                if "spend with no receipt" in f["title"].lower():
+                    vat = q2(amount / D("6"))
+                    pu_r.append({
+                        "id": f"{f['id']}-included", "kind": "purchase", "channel": "card",
+                        "date": f["date"],
+                        "description": f"{description}; standard rate assumed",
+                        "gross": amount, "vat": vat, "net": amount - vat, "vat_rate": "20%",
+                        "source": source,
+                    })
+                elif f["id"].startswith("flag-zr-vat-"):
+                    pu_r.append({
+                        "id": f"{f['id']}-included", "kind": "purchase", "channel": "supplier_bill",
+                        "date": f["date"],
+                        "description": f"{description}; VAT charge accepted as input tax",
+                        "gross": amount, "vat": amount, "net": ZERO, "vat_rate": "20%",
+                        "source": source,
+                    })
 
     # ---- VAT boxes: every box is a list of record IDs
     out_vat = [r for r in sales if r["vat"] != 0]

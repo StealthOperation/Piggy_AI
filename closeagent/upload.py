@@ -10,7 +10,7 @@ pipeline. Additive only: existing files are never overwritten.
 Files we cannot identify go to data/clients/<client>/unsorted/ and are reported, never dropped.
 """
 from __future__ import annotations
-import argparse, json, re, shutil, sys, tempfile, threading, datetime as dt
+import argparse, hashlib, json, re, shutil, sys, tempfile, threading, datetime as dt
 from pathlib import Path
 
 from .common import DATA
@@ -137,6 +137,29 @@ def place_unique(target: Path, src: Path) -> tuple[Path, str]:
     return target, ""
 
 
+def sha256_file(path: Path) -> bytes:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.digest()
+
+
+def find_duplicate(src: Path, client: str) -> Path | None:
+    digest = sha256_file(src)
+    source = src.resolve()
+    roots = (client_dir(client), DATA / "this-week")
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for existing in sorted(root.rglob("*")):
+            if not existing.is_file() or existing.is_symlink() or existing.resolve() == source:
+                continue
+            if sha256_file(existing) == digest:
+                return existing
+    return None
+
+
 def merge_bank_lines(records: list[dict], client: str) -> dict:
     """Append new bank lines to the client's uploaded-lines jsonl, deduped by id.
     The original pack files are never touched."""
@@ -159,11 +182,21 @@ def merge_bank_lines(records: list[dict], client: str) -> dict:
 def sort_file(src: Path, client: str) -> dict:
     """Identify and file one uploaded document. src is moved, not copied."""
     src = Path(src)
-    info = sniff(src)
-    kind = info["kind"]
     cdir = client_dir(client)
     rel = lambda p: str(Path(p).resolve().relative_to(DATA))
-    result = {"file": src.name, "kind": kind, "client": client}
+    result = {"file": src.name, "client": client}
+
+    duplicate = find_duplicate(src, client)
+    if duplicate:
+        path = rel(duplicate)
+        src.unlink()
+        result.update(kind="duplicate", placed=path, status="duplicate",
+                      note=f"already in the close as {path}")
+        return result
+
+    info = sniff(src)
+    kind = info["kind"]
+    result["kind"] = kind
 
     if kind == "unknown":
         target, note = place_unique(cdir / "unsorted" / src.name, src)

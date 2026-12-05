@@ -369,12 +369,15 @@ td:first-child{white-space:nowrap}
 <script type="module">
 /* ================= Config ================= */
 const params = new URLSearchParams(location.search);
+const dataParam = params.get('data') || '';
+const isUnsafeDataParam = value => /^[a-z][a-z0-9+.-]*:|^\/\/|\\/i.test(value) || value.startsWith('/');
+const relativeDataBase = dataParam && !isUnsafeDataParam(dataParam) ? dataParam : '';
 const CONFIG = {
   REPO: 'StealthOperation/Piggy_AI', BRANCH: 'main',
   GH_REPO: 'StealthOperation/Piggy_AI', GH_BRANCH: 'main',
-  // Results written by the backend (make worked / make open). ?data=<url> overrides, e.g. a local server on out/
+  // Results written by the backend (make worked / make open). ?data=<relative path> overrides, e.g. out/
   // GitHub Pages serves out/ next to index.html; a file:// copy falls back to the committed results on GitHub.
-  DATA_BASE: params.get('data') || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
+  DATA_BASE: relativeDataBase || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
   N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: 'agent_9501m93adbe8e418xs3wwjp1fqkk',
 };
 const GH = `https://github.com/${CONFIG.REPO}`;
@@ -423,6 +426,9 @@ function toBase64(value){
   return btoa(binary);
 }
 const utf8Base64 = text => toBase64(new TextEncoder().encode(text));
+const fromBase64 = value => new TextDecoder().decode(
+  Uint8Array.from(atob(value.replace(/\s/g, '')), character => character.charCodeAt(0))
+);
 
 /* source → readable label + link to the original file in the backend repo */
 function srcLink(s){
@@ -918,7 +924,7 @@ async function readBankCSV(file){
     out.push({ row: i + 2, date: `${yy}-${mm}-${dd}`, description: o['Transaction Description'], counterparty: cp, type, amount: amt }); });
   return out; }
 const quarterOf = d => d >= '2026-06' && d < '2026-09' ? '2026-06_2026-08' : d >= '2026-09' && d < '2026-12' ? '2026-09_2026-11' : null;
-let uploads = [];
+let uploads = [], uploadsAlreadyInRun = new Set();
 
 function uploadActionsMarkup(){
   return ghToken
@@ -949,8 +955,13 @@ async function sendUploadsToGitHub(button){
   let sent = 0;
   for (const file of uploads) {
     const row = document.createElement('div');
-    row.textContent = `${file.name}: sending…`;
     results.append(row);
+    if (uploadsAlreadyInRun.has(file.name)) {
+      row.textContent = `${file.name}: already in the close, not sent`;
+      row.className = 'hint';
+      continue;
+    }
+    row.textContent = `${file.name}: sending…`;
     try {
       const name = safeUploadName(file.name);
       const content = toBase64(await file.arrayBuffer());
@@ -983,13 +994,21 @@ async function saveDecisionsToGitHub(button){
   render();
   try {
     const existing = await ghRequest('/contents/out/decisions.json');
-    let sha;
-    if (existing.status === 200) sha = (await existing.json()).sha;
-    else if (existing.status !== 404) throw new Error(`GitHub returned HTTP ${existing.status}`);
-    const body = {message:'Reviewer decisions from Piggy', content:utf8Base64(JSON.stringify(decisions, null, 1)), branch:CONFIG.GH_BRANCH};
+    let sha, remote = {};
+    if (existing.status === 200) {
+      const file = await existing.json();
+      sha = file.sha;
+      remote = JSON.parse(fromBase64(file.content));
+      if (!remote || typeof remote !== 'object' || Array.isArray(remote))
+        throw new Error('GitHub decisions must be an object');
+    } else if (existing.status !== 404) throw new Error(`GitHub returned HTTP ${existing.status}`);
+    const merged = {...remote, ...decisions};
+    const body = {message:'Reviewer decisions from Piggy', content:utf8Base64(JSON.stringify(merged, null, 1)), branch:CONFIG.GH_BRANCH};
     if (sha) body.sha = sha;
     const saved = await ghRequest('/contents/out/decisions.json', {method:'PUT', body:JSON.stringify(body)});
     if (!saved.ok) throw new Error(`GitHub returned HTTP ${saved.status}`);
+    decisions = merged;
+    await persist();
     saveState = 'Saved to GitHub; waiting for the close run…';
     render();
     startRunPolling(startedAt);
@@ -1026,7 +1045,7 @@ async function handleUpload(list){
   $('#statusCard').innerHTML = `<div class="empty"><div id="workPig" style="width:130px;margin:0 auto"></div><h3>Reading your files…</h3><ul class="steps">${steps.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
   mountPig($('#workPig')); setThink(true);
   const li = [...document.querySelectorAll('.steps li')], tick = async i => { await new Promise(r=>setTimeout(r,300)); li[i].classList.add('done'); };
-  uploads = files;
+  uploads = files; uploadsAlreadyInRun = new Set();
   await tick(0); const kinds = {}; files.forEach(f => (kinds[kindOf(f.name)] ??= []).push(f.name));
   const bankFiles = []; for (const f of files) { if (!/\.csv$/i.test(f.name)) continue; const lines = await readBankCSV(f).catch(() => null); if (lines) bankFiles.push({ f, lines }); }
   bankFiles.forEach(({ f }) => { for (const k in kinds) kinds[k] = kinds[k].filter(n => n !== f.name); (kinds['bank export'] ??= []).push(f.name); });
@@ -1043,6 +1062,7 @@ async function handleUpload(list){
   await tick(2); setThink(false);
   if (err) { setMood('alarmed'); $('#statusCard').insertAdjacentHTML('beforeend', `<div class="err">Could not reach the close agent's results: ${esc(err.message)}</div>`); return; }
   const isBank = f => bankFiles.some(b => b.f === f), inRun = files.filter(f => !isBank(f) && known.has(f.name)), fresh = files.filter(f => !isBank(f) && !known.has(f.name));
+  uploadsAlreadyInRun = new Set(inRun.map(f => f.name));
   const key = b => `${b.date}|${b.description}|${(+b.amount).toFixed(2)}`, have = new Set(D.bank.map(key));
   let same = 0, added = [], other = 0;
   for (const { f, lines } of bankFiles) for (const l of lines) {

@@ -81,8 +81,29 @@ def test_sort_bank_csv_registers_lines(scratch, tmp_path):
     src2 = tmp_path / "again.csv"
     shutil.copy(CLIENT_SEP / "bank" / "2026-10.csv", src2)
     [r2] = upload.sort_many([src2], "larkhall")
-    assert "duplicate" in r2["note"]
+    assert r2["status"] == "duplicate"
+    assert r2["note"].startswith("already in the close as ")
     assert len((scratch / "clients" / "larkhall" / "bank_lines_uploaded.jsonl").read_text().splitlines()) == len(lines)
+
+
+def test_duplicate_receipt_is_removed_from_incoming(scratch):
+    receipt = sorted((CLIENT_SEP / "receipts").glob("*.jpg"))[0]
+    filed = scratch / "clients" / "larkhall" / "receipts" / receipt.name
+    filed.parent.mkdir(parents=True)
+    shutil.copyfile(receipt, filed)
+
+    incoming = scratch / "incoming"
+    incoming.mkdir()
+    duplicate = incoming / receipt.name
+    shutil.copyfile(receipt, duplicate)
+
+    [result] = upload.sort_many([duplicate], "larkhall")
+
+    assert result["status"] == "duplicate"
+    assert result["placed"] == f"clients/larkhall/receipts/{receipt.name}"
+    assert result["note"] == f"already in the close as clients/larkhall/receipts/{receipt.name}"
+    assert not duplicate.exists()
+    assert [path for path in filed.parent.iterdir() if path.is_file()] == [filed]
 
 
 def test_sort_unknown_goes_to_unsorted(scratch, tmp_path):

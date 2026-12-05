@@ -88,3 +88,22 @@ def test_exports():
     assert tot(recs, "net") == D("8737.97")
     assert [str(s["rate"]) for s in summ] == ["1.3399", "1.3404", "1.3367"]
     assert flags == []
+
+
+def test_vat_return_matches_tom():
+    from closeagent import pipeline
+    res = pipeline.run("2026-06..2026-08")
+    assert all(c["match"] for c in res["answer_key_checks"]), [c for c in res["answer_key_checks"] if not c["match"]]
+    ids = {r["id"] for r in res["records"]}
+    assert len(ids) == len(res["records"])
+    for b in res["boxes"].values():
+        assert set(b["records"]) <= ids
+    assert all(r["source"] for r in res["records"])
+
+
+def test_open_quarter_runs_and_flags():
+    from closeagent import pipeline
+    res = pipeline.run("2026-09..2026-11")
+    assert res["boxes"]["box5"]["value"] == res["boxes"]["box1"]["value"] - res["boxes"]["box4"]["value"]
+    assert any(f["bank_id"] and f["amount"] == 300 for f in res["flags"])
+    assert all(b["explained_by"] for b in res["bank"])

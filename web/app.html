@@ -495,8 +495,10 @@ function localAnswer(q){
 }
 async function ask(q){
   if (!q.trim()) return; say(q, 'me'); $('#q').value = '';
-  if (!CONFIG.N8N_ASK_WEBHOOK) { if (!D) D = await load(Q).catch(() => null); if (!D) { say("I can't reach the close results right now.", 'sys'); return; }
-    if (!D.boxes) computeHealth();
+  if (!D) D = await load(Q).catch(() => null);
+  if (!D) { say("I can't reach the close results right now.", 'sys'); return; }
+  if (!D.boxes) computeHealth();
+  if (!CONFIG.N8N_ASK_WEBHOOK) {
     const a = localAnswer(q); setTalk('anim'); say(a.answer); status('Answered from the close data');
     setTimeout(() => setTalk(null), Math.min(5000, 45 * a.answer.length));
     if ((a.open_box || a.tab) && $('#dash').hidden) { $('#landing').hidden = true; $('#dash').hidden = false; await switchQuarter(Q); }

@@ -24,6 +24,10 @@ upload:
 serve-upload:
 	cd data && PYTHONPATH=.. $(PY) -m closeagent.webupload
 
+web:
+	$(PY) scripts/build_web.py --site
+	cd _site && $(PY) -m http.server 8000 --bind 127.0.0.1
+
 demo: worked open ui
 
 ui:

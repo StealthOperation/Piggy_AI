@@ -7,3 +7,4 @@ out/*.log
 out/*.txt
 out/decisions.json
 data/incoming/
+_site/

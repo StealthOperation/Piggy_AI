@@ -31,6 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name != 'pull_request' && 'main' || '' }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -59,7 +60,7 @@ jobs:
       - name: Rebuild reports
         run: make worked open
       - name: Commit updated data and reports
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -38,6 +38,7 @@ jobs:
           python-version: "3.10"
       - name: Install Tesseract and Python dependencies
         run: |
+          sudo apt-get update
           sudo apt-get install -y tesseract-ocr
           python -m pip install -r requirements.txt
       - name: File incoming documents

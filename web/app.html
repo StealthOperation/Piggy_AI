@@ -216,6 +216,9 @@ function toBase64(value){
   return btoa(binary);
 }
 const utf8Base64 = text => toBase64(new TextEncoder().encode(text));
+const fromBase64 = value => new TextDecoder().decode(
+  Uint8Array.from(atob(value.replace(/\s/g, '')), character => character.charCodeAt(0))
+);
 
 /* source → readable label + link to the original file in the backend repo */
 function srcLink(s){
@@ -776,13 +779,21 @@ async function saveDecisionsToGitHub(button){
   render();
   try {
     const existing = await ghRequest('/contents/out/decisions.json');
-    let sha;
-    if (existing.status === 200) sha = (await existing.json()).sha;
-    else if (existing.status !== 404) throw new Error(`GitHub returned HTTP ${existing.status}`);
-    const body = {message:'Reviewer decisions from Piggy', content:utf8Base64(JSON.stringify(decisions, null, 1)), branch:CONFIG.GH_BRANCH};
+    let sha, remote = {};
+    if (existing.status === 200) {
+      const file = await existing.json();
+      sha = file.sha;
+      remote = JSON.parse(fromBase64(file.content));
+      if (!remote || typeof remote !== 'object' || Array.isArray(remote))
+        throw new Error('GitHub decisions must be an object');
+    } else if (existing.status !== 404) throw new Error(`GitHub returned HTTP ${existing.status}`);
+    const merged = {...remote, ...decisions};
+    const body = {message:'Reviewer decisions from Piggy', content:utf8Base64(JSON.stringify(merged, null, 1)), branch:CONFIG.GH_BRANCH};
     if (sha) body.sha = sha;
     const saved = await ghRequest('/contents/out/decisions.json', {method:'PUT', body:JSON.stringify(body)});
     if (!saved.ok) throw new Error(`GitHub returned HTTP ${saved.status}`);
+    decisions = merged;
+    await persist();
     saveState = 'Saved to GitHub; waiting for the close run…';
     render();
     startRunPolling(startedAt);

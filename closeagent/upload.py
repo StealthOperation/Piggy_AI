@@ -148,12 +148,14 @@ def sha256_file(path: Path) -> bytes:
 def find_duplicate(src: Path, client: str) -> Path | None:
     digest = sha256_file(src)
     source = src.resolve()
-    roots = (client_dir(client), DATA / "this-week")
+    client_root = client_dir(client)
+    unsorted = client_root / "unsorted"
+    roots = (client_root, DATA / "this-week")
     for root in roots:
         if not root.is_dir():
             continue
         for existing in sorted(root.rglob("*")):
-            if not existing.is_file() or existing.is_symlink() or existing.resolve() == source:
+            if existing.is_relative_to(unsorted) or not existing.is_file() or existing.is_symlink() or existing.resolve() == source:
                 continue
             if sha256_file(existing) == digest:
                 return existing

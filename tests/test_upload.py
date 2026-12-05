@@ -106,6 +106,25 @@ def test_duplicate_receipt_is_removed_from_incoming(scratch):
     assert [path for path in filed.parent.iterdir() if path.is_file()] == [filed]
 
 
+def test_unsorted_copy_does_not_suppress_corrected_upload(scratch):
+    statement = CLIENT_SEP / "bank" / "2026-09.csv"
+    unsorted = scratch / "clients" / "larkhall" / "unsorted" / statement.name
+    unsorted.parent.mkdir(parents=True)
+    shutil.copyfile(statement, unsorted)
+
+    incoming = scratch / "incoming"
+    incoming.mkdir()
+    corrected = incoming / statement.name
+    shutil.copyfile(statement, corrected)
+
+    [result] = upload.sort_many([corrected], "larkhall")
+
+    assert result["status"] == "filed"
+    assert result["placed"] == "clients/larkhall/bank/2026-09.csv"
+    assert (scratch / result["placed"]).is_file()
+    assert unsorted.is_file()
+
+
 def test_sort_unknown_goes_to_unsorted(scratch, tmp_path):
     weird = tmp_path / "mystery.csv"
     weird.write_text("foo,bar\n1,2\n")

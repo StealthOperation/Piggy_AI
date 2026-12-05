@@ -370,7 +370,7 @@ const CONFIG = {
   // Results written by the backend (make worked / make open). ?data=<url> overrides, e.g. a local server on out/
   // GitHub Pages serves out/ next to index.html; a file:// copy falls back to the committed results on GitHub.
   DATA_BASE: params.get('data') || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
-  N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: '',
+  N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: 'agent_1901m934rw9rfy2tf8w5bczc9r4z',
 };
 const GH = `https://github.com/${CONFIG.REPO}`;
 document.getElementById('ghLink').href = GH; document.getElementById('ghFoot').href = GH;
@@ -654,8 +654,8 @@ document.addEventListener('click', async e => {
   else if ('connect' in t.dataset) { try { fileHandle = await showSaveFilePicker({suggestedName:'decisions.json', types:[{description:'JSON', accept:{'application/json':['.json']}}]}); await persist(); render(); } catch {} }
   else if ('more' in t.dataset) { limit = 1e9; render(); }
   else if (t.dataset.gotoflag) { tab = 'flags'; render(); }
-  else if (t.id === 'closeChat') { $('#chat').classList.remove('open'); $('#fab').style.display = ''; }
-  else if (t.hasAttribute('data-openchat')) { e.preventDefault(); $('#chat').classList.add('open'); $('#fab').style.display = 'none'; }
+  else if (t.id === 'closeChat') { $('#chat').classList.remove('open'); $('#fab').style.display = ''; if (live) live.endSession(); }
+  else if (t.hasAttribute('data-openchat')) { e.preventDefault(); $('#chat').classList.add('open'); $('#fab').style.display = 'none'; startVoice(); }
 });
 document.addEventListener('input', e => { if (e.target.matches('[data-filter]')) { filter = e.target.value; const pos = e.target.selectionStart; render(); const i = $('[data-filter]'); i.focus(); i.setSelectionRange(pos, pos); } });
 document.addEventListener('change', e => { if (e.target.matches('[data-onlyflagged]')) { bankOnlyFlagged = e.target.checked; render(); } });
@@ -724,11 +724,13 @@ async function ask(q){
   } catch (err) { setThink(false); const a = localAnswer(q); say(a.answer); say('n8n did not answer (' + err.message + '), so this came straight from the close data.', 'sys'); status('Answered from the close data'); }
 }
 $('#composer').addEventListener('submit', e => { e.preventDefault(); ask($('#q').value); });
-let live = null;
-$('#mic').addEventListener('click', async () => {
-  if (live) { await live.endSession(); return; }
+let live = null, voiceStarting = false;
+async function startVoice(){
+  if (live || voiceStarting) return;
   if (!CONFIG.ELEVENLABS_AGENT_ID) { say('Voice is not connected yet. Set ELEVENLABS_AGENT_ID in CONFIG.', 'sys'); return; }
-  try { await navigator.mediaDevices.getUserMedia({audio:true});
+  voiceStarting = true;
+  try { const mic = await navigator.mediaDevices.getUserMedia({audio:true});
+    mic.getTracks().forEach(t => t.stop());
     const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm');
     live = await Conversation.startSession({ agentId: CONFIG.ELEVENLABS_AGENT_ID,
       clientTools: { get_close_summary: () => JSON.stringify(summary()), open_box: ({box}) => { if (!D.boxes[box]) return 'unknown box'; selBox = box; tab = 'boxes'; render(); return 'opened'; },
@@ -739,6 +741,11 @@ $('#mic').addEventListener('click', async () => {
       onMessage: ({message, source}) => say(message, source === 'user' ? 'me' : 'pig'),
       onError: err => { say('Voice error: ' + err, 'sys'); setMood('alarmed', 1800); } });
   } catch (err) { say('Could not start voice: ' + err.message, 'sys'); setMood('alarmed', 1800); }
+  finally { voiceStarting = false; }
+}
+$('#mic').addEventListener('click', async () => {
+  if (live) { await live.endSession(); return; }
+  await startVoice();
 });
 
 /* ================= Landing → upload → close ================= */

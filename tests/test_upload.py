@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from closeagent import bankcsv, upload
+from closeagent import bankcsv, loader, upload
 from closeagent.common import DATA
 
 CLIENT_SEP = DATA / "clients" / "larkhall"
@@ -59,6 +59,7 @@ def test_sniff_receipt_photo_and_unknown():
 def scratch(tmp_path, monkeypatch):
     """A throwaway data tree: upload.DATA redirected so nothing real is touched."""
     monkeypatch.setattr(upload, "DATA", tmp_path)
+    monkeypatch.setattr(loader, "DATA", tmp_path)
     (tmp_path / "clients" / "larkhall").mkdir(parents=True)
     return tmp_path
 
@@ -84,6 +85,113 @@ def test_sort_bank_csv_registers_lines(scratch, tmp_path):
     assert r2["status"] == "duplicate"
     assert r2["note"].startswith("already in the close as ")
     assert len((scratch / "clients" / "larkhall" / "bank_lines_uploaded.jsonl").read_text().splitlines()) == len(lines)
+
+
+def test_upload_dedupes_bank_lines_by_content(scratch, tmp_path, monkeypatch):
+    pack_lines = scratch / "starter" / "data" / "bank_lines.jsonl"
+    pack_lines.parent.mkdir(parents=True)
+    shutil.copyfile(DATA / "starter" / "data" / "bank_lines.jsonl", pack_lines)
+    bank_dir = scratch / "clients" / "larkhall" / "bank"
+    bank_dir.mkdir(parents=True)
+    pack_csv = CLIENT_SEP / "bank" / "2026-11.csv"
+    shutil.copyfile(pack_csv, bank_dir / pack_csv.name)
+
+    pack_rows = pack_csv.read_text(encoding="cp1252").splitlines()
+    demo_rows = [
+        "27/11/2026,FPI,12-34-56,12345678,HERNE HILL DELI LCR-1240,,540.00,21319.62",
+        "28/11/2026,DEB,12-34-56,12345678,ROASTMASTER SUPPLIES,186.00,,21133.62",
+        "29/11/2026,FPI,12-34-56,12345678,TRANSFER REF 88231,,250.00,21383.62",
+    ]
+    rows = [pack_rows[0], *demo_rows, pack_rows[1]]
+    contents = "\n".join(rows)
+    upload_path = tmp_path / "larkhall-bank-late-november-2026-11-2.csv"
+    upload_path.write_text(contents + "\n", encoding="cp1252")
+
+    merges = []
+    merge_bank_lines = upload.merge_bank_lines
+
+    def capture_merge(records, client):
+        result = merge_bank_lines(records, client)
+        merges.append(result)
+        return result
+
+    monkeypatch.setattr(upload, "merge_bank_lines", capture_merge)
+    [result] = upload.sort_many([upload_path], "larkhall")
+
+    assert result["status"] == "filed"
+    assert result["placed"] == "clients/larkhall/bank/2026-11-2.csv"
+    assert merges == [{"added": 3, "duplicates": 1}]
+    assert "3 bank lines registered, 1 already known" in result["note"]
+
+    uploaded_lines = scratch / "clients" / "larkhall" / "bank_lines_uploaded.jsonl"
+    uploaded = [json.loads(line) for line in uploaded_lines.read_text().splitlines()]
+    assert {line["description"] for line in uploaded} == {row.split(",")[4] for row in demo_rows}
+    assert len({line["id"] for line in uploaded}) == 3
+    assert all(line["id"].startswith("lar-bank-202611s2-") for line in uploaded)
+
+    loader.all_bank_lines.cache_clear()
+    all_lines = loader.all_bank_lines()
+    added = [line for line in all_lines if line["description"] in {row.split(",")[4] for row in demo_rows}]
+    assert len(added) == 3
+    assert len({line["id"] for line in added}) == 3
+    loader.all_bank_lines.cache_clear()
+
+    reupload = tmp_path / "late-november-reupload-2026-11.csv"
+    reupload.write_text(contents, encoding="cp1252")
+    [reupload_result] = upload.sort_many([reupload], "larkhall")
+    assert reupload_result["status"] == "filed"
+    assert merges[-1] == {"added": 0, "duplicates": 4}
+    assert len(uploaded_lines.read_text().splitlines()) == 3
+
+
+def test_other_client_bank_line_does_not_match_larkhall_upload(scratch):
+    pack_lines = scratch / "starter" / "data" / "bank_lines.jsonl"
+    pack_lines.parent.mkdir(parents=True)
+    other = {
+        "id": "other-bank-line-1",
+        "client": "other-client",
+        "date": "2026-11-28",
+        "description": "ROASTMASTER SUPPLIES",
+        "amount": -186.0,
+    }
+    pack_lines.write_text(json.dumps(other) + "\n")
+
+    incoming = {
+        "id": "lar-bank-202611s2-0003",
+        "client": "larkhall",
+        "date": "2026-11-28",
+        "description": "ROASTMASTER SUPPLIES",
+        "amount": -186.0,
+    }
+
+    assert upload.merge_bank_lines([incoming], "larkhall") == {"added": 1, "duplicates": 0}
+
+
+def test_duplicate_uploaded_id_does_not_hide_new_bank_content(scratch):
+    pack_lines = scratch / "starter" / "data" / "bank_lines.jsonl"
+    pack_lines.parent.mkdir(parents=True)
+    pack_id = "lar-bank-202611-0002"
+    pack = next(
+        json.loads(line)
+        for line in (DATA / "starter" / "data" / "bank_lines.jsonl").read_text().splitlines()
+        if json.loads(line)["id"] == pack_id
+    )
+    pack_lines.write_text(json.dumps(pack) + "\n")
+
+    stale_upload = {
+        **pack,
+        "date": "2026-11-28",
+        "description": "ROASTMASTER SUPPLIES",
+        "amount": -186.0,
+    }
+    uploaded_lines = scratch / "clients" / "larkhall" / "bank_lines_uploaded.jsonl"
+    uploaded_lines.write_text(json.dumps(stale_upload) + "\n")
+    incoming = {
+        **stale_upload,
+        "id": "lar-bank-202611s2-0003",
+    }
+
+    assert upload.merge_bank_lines([incoming], "larkhall") == {"added": 1, "duplicates": 0}
 
 
 def test_duplicate_receipt_is_removed_from_incoming(scratch):

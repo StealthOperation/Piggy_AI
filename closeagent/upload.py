@@ -12,10 +12,12 @@ Exit status 3 means one or more files were saved under unsorted/; an unhandled e
 """
 from __future__ import annotations
 import argparse, hashlib, json, re, shutil, sys, tempfile, threading, datetime as dt
+from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 from .common import DATA
-from . import bankcsv
+from . import bankcsv, loader
 
 WA_LINE = re.compile(r"^‎?\[\d\d/\d\d/\d{4}, \d\d:\d\d:\d\d\] [^:]+: ")
 IMG_EXT = (".jpg", ".jpeg", ".png")
@@ -164,22 +166,40 @@ def find_duplicate(src: Path, client: str) -> Path | None:
 
 
 def merge_bank_lines(records: list[dict], client: str) -> dict:
-    """Append new bank lines to the client's uploaded-lines jsonl, deduped by id.
+    """Append new bank lines to the client's uploaded-lines jsonl, deduped by content and id.
     The original pack files are never touched."""
     extra = client_dir(client) / "bank_lines_uploaded.jsonl"
-    existing, seen = [], set()
-    if extra.exists():
-        for line in extra.read_text().splitlines():
-            if line.strip():
-                rec = json.loads(line)
-                existing.append(rec)
-                seen.add(rec["id"])
-    new = [r for r in records if r["id"] not in seen]
+    seen = set()
+    content_counts = Counter()
+    for path in loader.bank_line_files():
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            existing = json.loads(line)
+            if existing.get("client") != client or existing["id"] in seen:
+                continue
+            seen.add(existing["id"])
+            key = (existing["date"], existing["description"].strip(), Decimal(str(existing["amount"])))
+            content_counts[key] += 1
+
+    new, duplicates = [], 0
+    for record in records:
+        key = (record["date"], record["description"].strip(), Decimal(str(record["amount"])))
+        if content_counts[key] > 0:
+            content_counts[key] -= 1
+            duplicates += 1
+        elif record["id"] in seen:
+            duplicates += 1
+        else:
+            new.append(record)
+            seen.add(record["id"])
     if new:
         with open(extra, "a", encoding="utf-8") as f:
             for r in new:
                 f.write(json.dumps(r) + "\n")
-    return {"added": len(new), "duplicates": len(records) - len(new)}
+    return {"added": len(new), "duplicates": duplicates}
 
 
 def sort_file(src: Path, client: str) -> dict:

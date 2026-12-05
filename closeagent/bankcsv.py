@@ -81,8 +81,12 @@ def infer_counterparty_and_type(description: str, tx_type: str, amount: Decimal)
 def parse_bank_csv(csv_path: Path, client: str, rel_source: str) -> list[dict]:
     """Parse a Format A CSV into common-shape bank records, one per row (header = row 1)."""
     prefix = CLIENT_PREFIX.get(client, client[:3])
-    m = re.search(r"(\d{4})-(\d{2})", csv_path.stem)
-    file_key = f"{m.group(1)}{m.group(2)}" if m else re.sub(r"[^a-z0-9]+", "", csv_path.stem.lower())
+    m = re.search(r"(\d{4})-(\d{2})(?:-(\d+))?$", csv_path.stem)
+    if m:
+        suffix = f"s{m.group(3)}" if m.group(3) else ""
+        file_key = f"{m.group(1)}{m.group(2)}{suffix}"
+    else:
+        file_key = re.sub(r"[^a-z0-9]+", "", csv_path.stem.lower())
 
     records = []
     with open(csv_path, encoding="cp1252", newline="") as f:

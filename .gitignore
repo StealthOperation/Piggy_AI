@@ -6,3 +6,4 @@ out/cache/
 out/*.log
 out/*.txt
 out/decisions.json
+data/incoming/

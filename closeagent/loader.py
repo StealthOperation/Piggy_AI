@@ -34,18 +34,29 @@ def classify(line: dict) -> str:
     return "other"
 
 
+def bank_line_files() -> list:
+    """Pre-loaded pack lines plus anything registered by the upload feature."""
+    files = [DATA / "starter" / "data" / "bank_lines.jsonl"]
+    files += sorted(DATA.glob("clients/larkhall/bank_lines_uploaded*.jsonl"))
+    return files
+
+
 @lru_cache
 def all_bank_lines() -> tuple:
-    out = []
-    with open(DATA / "starter" / "data" / "bank_lines.jsonl", encoding="utf-8") as f:
-        for raw in f:
-            l = json.loads(raw)
-            if l.get("client") != "larkhall":
-                continue
-            l["amount"] = D(str(l["amount"]))
-            l["date"] = dt.date.fromisoformat(l["date"])
-            l["category"] = classify(l)
-            out.append(l)
+    out, seen = [], set()
+    for path in bank_line_files():
+        if not path.exists():
+            continue
+        with open(path, encoding="utf-8") as f:
+            for raw in f:
+                l = json.loads(raw)
+                if l.get("client") != "larkhall" or l["id"] in seen:
+                    continue
+                seen.add(l["id"])
+                l["amount"] = D(str(l["amount"]))
+                l["date"] = dt.date.fromisoformat(l["date"])
+                l["category"] = classify(l)
+                out.append(l)
     return tuple(sorted(out, key=lambda l: l["id"]))
 
 

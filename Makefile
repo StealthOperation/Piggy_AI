@@ -18,6 +18,12 @@ papers:
 verify:
 	$(PY) tools/independent_check.py .
 
+upload:
+	cd data && PYTHONPATH=.. $(PY) -m closeagent.upload
+
+serve-upload:
+	cd data && PYTHONPATH=.. $(PY) -m closeagent.webupload
+
 demo: worked open ui
 
 ui:

@@ -128,3 +128,25 @@ def test_spoken_amounts():
     from closeagent.ingest import spoken_amounts
     assert spoken_amounts("the three hundred quid in cash") == [D(300)]
     assert spoken_amounts("one thousand two hundred and fifty pounds") == [D(1250)]
+
+
+def test_working_papers_match_tom():
+    """The agent's W2-W4 sheets for the worked quarter carry the same figures as Tom's workbook."""
+    import json, openpyxl
+    from pathlib import Path
+    from closeagent import papers
+    stem = papers.build("2026-06..2026-08")
+    ours = json.loads((stem.parent / "working_papers.json").read_text())["sheets"]
+    tom = openpyxl.load_workbook(Path("worked-examples/larkhall/tom-working-papers/Larkhall Working Papers Q2 Aug 2026.xlsx"))
+    num = lambda v: D(str(v)).quantize(D("0.01"))
+    for sheet, cols, rows in (("W2 Sales", (1, 2, 3), 5), ("W3 Purchases", (1, 2), 6)):
+        t = [[num(tom[sheet].cell(4 + i, c + 1).value) for c in cols] for i in range(rows)]
+        o = [[num(r[c]) for c in cols] for r in ours[sheet]["values"][:rows]]
+        assert sorted(t) == sorted(o), sheet
+    t4 = {tom["W4 VAT return"].cell(r, 1).value: tom["W4 VAT return"].cell(r, 3).value for r in range(4, 13)}
+    for box, _, value, _ in ours["W4 VAT return"]["values"]:
+        if not str(t4[box]).startswith("="):
+            assert num(value) == num(t4[box]), box
+    assert {r[0] for r in ours["W1 Bank"]["values"]} == {"2026-06", "2026-07", "2026-08"}
+    assert all(num(r[-1]) == 0 for r in ours["W1 Bank"]["values"])
+    assert (stem.parent / (stem.name + ".xlsx")).exists() and (stem.parent / (stem.name + ".pdf")).exists()

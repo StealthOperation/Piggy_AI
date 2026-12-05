@@ -30,9 +30,10 @@ photo" previews work too. `data/` is never modified by the code.
 
 ```
 # needs the tesseract-ocr system package for receipt photos
-make test      # 13 tests against Tom's worked quarter
+make test      # 14 tests against Tom's worked quarter
 make worked    # Jun-Aug 2026: every box equals Tom's working papers
 make open      # Sep-Nov 2026 draft, taking in the client emails and the this-week folder
+make papers    # Tom-style working papers (xlsx, PDF, JSON) for both quarters
 make verify    # independent re-calculation from the raw files, compared with out/
 make demo      # worked + open, then the website
 ```
@@ -58,9 +59,25 @@ Open quarter: 26 flags for Fiona or Maya (6 high, 20 medium), including the £40
 dispute, the £720 VAT charged on zero-rated green coffee (BCI-5512, kept out of Box 4), no cash banked for 28 November,
 and the "new bank details" email. Fiona's checklist: 12 pass, 8 need review, 4 n/a.
 
+## Working papers (Tom's format)
+
+`make papers` (also run by `make worked` and `make open`) writes Tom-style working papers for each quarter to
+`out/<period>/working-papers/`, laid out like `data/worked-examples/larkhall/tom-working-papers/`:
+
+| File | What it is |
+|---|---|
+| `Larkhall Working Papers Q3 Nov 2026 (Draft).xlsx` | Sheets W0 Index, W1 Bank, W2 Sales, W3 Purchases, W4 VAT return, W5 Queries, W6 Journals, W7 Trial balance, W8 Notes, W9 Checklist |
+| `Larkhall Working Papers Q3 Nov 2026 (Draft).pdf` | The summary PDF: W1, W4, W2, W3, every query and note, Fiona's checklist |
+| `working_papers.json` | The same sheets as data for a website: `sheets["W2 Sales"]["head"]` and `["values"]`, `["kv"]` for W0/W7, `["lines"]` for W8 |
+
+The Q2 Aug 2026 set is the agent's reproduction of Tom's quarter; W2, W3 and W4 carry the same figures as his workbook
+(tested). Two sheets differ from Tom's on purpose: W1 compares with the statement's own running balance (there is no
+ledger export in the pack), and W7 is not produced because a trial balance needs the full ledger. W6 only proposes
+the VAT control journal. The website's sidebar has download buttons for the xlsx and PDF.
+
 ## How the numbers are checked
 
-- `make test`: 13 tests against Tom's worked quarter.
+- `make test`: 14 tests against Tom's worked quarter.
 - `make verify`: a separate script that does not use the pipeline code re-reads the raw Stripe, till, bank, invoice
   and bill files and recomputes online, market, wholesale and export totals for both quarters, checks each box
   equals the sum of the records listed under it, and compares every supplier bill PDF with what was booked.

@@ -113,6 +113,9 @@ period = PERIODS[label]
 if PUBLIC:
     st.sidebar.info("Public copy: figures come from the results committed to GitHub. "
                     "Flag decisions you make here are only visible to you and are lost when you close the page.")
+papers_dir = OUT / period / "working-papers"
+for f in sorted(papers_dir.glob("*.xlsx")) + sorted(papers_dir.glob("*.pdf")):
+    st.sidebar.download_button(f"Download {f.suffix[1:].upper()} working papers", f.read_bytes(), file_name=f.name, key=f"dl-{f.name}")
 if not (OUT / period / "vat_return.json").exists():
     st.error(f"No output for {period}. Run `make demo` first.")
     st.stop()

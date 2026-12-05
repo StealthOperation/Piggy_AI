@@ -458,7 +458,7 @@ function computeHealth(){
   const open = D.flags.filter(f => f.status === 'open' && !decisions[f.id]);
   const pen = open.reduce((s,f) => s + ({high:3, medium:1, low:.25}[f.severity] || 1), 0);
   D.health = Math.max(0, Math.round(pct - pen)); D.openFlags = open; liveBoxes(); renderAlerts();
-  if (typeof live !== 'undefined' && live) live.sendContextualUpdate('The close data changed on screen. Use these figures from now on: ' + JSON.stringify(summary()));
+  if (typeof live !== 'undefined' && live) sendFigures();
   if (/draft/i.test(D.vat.status || '')) $('#statusTag').textContent = open.length ? `DRAFT · ${open.length} open flags` : 'Ready for Fiona to sign off';
   baseMood = D.health >= 85 ? 'happy' : D.health >= 65 ? 'ok' : 'sad';
   setMood(baseMood);
@@ -728,6 +728,7 @@ async function ask(q){
 }
 $('#composer').addEventListener('submit', e => { e.preventDefault(); ask($('#q').value); });
 let live = null, voiceStarting = false, agentSpoke = false;
+function sendFigures(){ try { live && live.sendContextualUpdate('Figures now on screen (these override earlier data): ' + JSON.stringify(summary())); } catch (e) {} }
 function elevenFailed(why){
   live = null; $('#mic').classList.remove('live'); setTalk(null); status("Ask me about Larkhall's numbers");
   if (!$('#chat').classList.contains('open')) return;
@@ -744,7 +745,6 @@ async function startVoice(){
     const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.30.0/+esm');
     const openDash = async () => { if ($('#dash').hidden) { $('#landing').hidden = true; $('#dash').hidden = false; await switchQuarter(Q); } };
     live = await Conversation.startSession({ agentId: CONFIG.ELEVENLABS_AGENT_ID,
-      dynamicVariables: { user_name: 'Maya', close_summary: JSON.stringify(summary() || {}) },
       clientTools: { get_close_summary: () => JSON.stringify(summary()),
         open_box: async ({box}) => { const k = /^\d$/.test(String(box)) ? 'box' + box : String(box); if (!D.boxes[k]) return 'unknown box'; await openDash(); selBox = k; tab = 'boxes'; render(); return 'opened'; },
         open_flags: async () => { await openDash(); tab = 'flags'; render(); return 'opened'; } },
@@ -754,6 +754,7 @@ async function startVoice(){
       onModeChange: ({mode}) => { setTalk(mode === 'speaking' ? 'anim' : null); status(mode === 'speaking' ? 'Talking' : 'Listening…'); },
       onMessage: ({message, source}) => { if (source !== 'user') agentSpoke = true; say(message, source === 'user' ? 'me' : 'pig'); },
       onError: err => { say('Voice error: ' + err, 'sys'); setMood('alarmed', 1800); } });
+    sendFigures();
   } catch (err) {
     if (err && err.name === 'NotAllowedError') { say('I can\'t hear you: allow the microphone in the address bar, or type your question below.', 'sys'); setMood('alarmed', 1800); }
     else elevenFailed(err && err.message || 'could not connect');

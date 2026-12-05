@@ -226,9 +226,6 @@ td:first-child{white-space:nowrap}
 .alert{background:#fde4e8;border:2px solid var(--bad);color:#7a1d2a;border-radius:16px;padding:14px 18px;margin:0 0 16px;display:flex;gap:14px;align-items:flex-start}
 .alert b.t{display:block;font-size:16px;color:var(--bad);margin-bottom:2px}
 .alert .ic{font-size:26px;line-height:1}
-.tomstrip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;margin:12px 0 0;grid-column:1/-1}
-.tomstrip .chip{background:#e2f4ec;color:var(--ok);border-radius:999px;padding:4px 11px;font-weight:700}
-.tomstrip .chip.off{background:#fde4e8;color:var(--bad)}
 .boxcard .d{font-size:11px;font-weight:700;color:#c2486c}
 #drawer .vhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 #drawer .vhead h3{margin:0;flex:1;font-size:16px;word-break:break-all}
@@ -340,7 +337,6 @@ td:first-child{white-space:nowrap}
   </div>
   <div><div id="heroPig" style="width:190px;margin:0 auto"></div><div class="healthline" id="healthLine"></div></div>
   <div class="boxes" id="boxes" style="grid-column:1/-1"></div>
-  <div class="tomstrip" id="tomStrip" hidden></div>
 </div></section>
 
 <main class="wrap">
@@ -496,8 +492,6 @@ function renderBoxes(){
   $('#boxes').innerHTML = show.map(k => { const b = D.boxes[k]; const n = +k.slice(3), dl = D.delta?.[k];
     return `<button class="boxcard ${k===selBox&&tab==='boxes'?'on':''} ${!b.value&&!b.records.length?'zero':''}" data-box="${k}">
       <div class="k">Box ${n} · ${esc(b.label)}</div><div class="v">${n>=6?whole(b.value):gbp(b.value)}</div><div class="c">${b.records.length} records</div>${dl ? `<div class="d">${dl > 0 ? '+' : '−'}${n>=6 ? whole(Math.abs(dl)) : gbp(Math.abs(dl))} from your decisions</div>` : ''}</button>`; }).join('');
-  const ck = D.vat.answer_key_checks, st = $('#tomStrip');
-  st.hidden = !ck; if (ck) st.innerHTML = `<b>Checked against Tom's worked papers:</b> ` + ck.filter(c => /^box/.test(c.item)).map(c => `<span class="chip ${c.match?'':'off'}">Box ${c.item.slice(3)} ${c.match?'✓':'✗'} ${+c.item.slice(3)>=6?whole(c.expected):gbp(c.expected)}</span>`).join('') + ` <span class="hint">${ck.filter(c=>c.match).length} of ${ck.length} checks match</span>`;
 }
 
 /* ================= Views ================= */

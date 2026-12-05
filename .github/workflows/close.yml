@@ -41,6 +41,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr
           python -m pip install -r requirements.txt
+      - name: Test close
+        run: make test
       - name: File incoming documents
         run: |
           incoming="$(find data/incoming -type f ! -name .gitkeep -print -quit)"
@@ -54,8 +56,6 @@ jobs:
           else
             echo "No incoming files"
           fi
-      - name: Test close
-        run: make test
       - name: Rebuild reports
         run: make worked open
       - name: Commit updated data and reports

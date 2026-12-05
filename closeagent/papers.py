@@ -46,7 +46,7 @@ def build(period: str):
     worked = end == dt.date(2026, 8, 31)
     code = f"{end:%y}A{q[1]}"
     due = (end.replace(day=1) + dt.timedelta(days=62)).replace(day=7)
-    gen = d(V["generated_at"][:10])
+    gen = dt.datetime.fromisoformat(V["generated_at"])
     S, Pu, B = V["sales_summary"], V["purchase_summary"], V["boxes"]
     rec = {r["id"]: r for r in R}
     open_flags = [f for f in F if f["status"] not in ("answered", "accepted", "rejected", "included")]
@@ -189,7 +189,7 @@ def build(period: str):
     dest = out / "working-papers"
     dest.mkdir(exist_ok=True)
     stem = f"Larkhall Working Papers {q} {end:%b %Y}" + ("" if worked else " (Draft)")
-    write_xlsx(sheets, dest / f"{stem}.xlsx")
+    write_xlsx(sheets, dest / f"{stem}.xlsx", gen)
     sheets["_flags"] = F
     write_pdf(sheets, dest / f"{stem}.pdf", q, start, end, gen, code, worked, open_flags)
     sheets.pop("_flags", None)
@@ -203,8 +203,10 @@ WIDTH = {"W0 Index": [56, 90], "W1 Bank": [56, 18, 12, 12, 20, 26, 12], "W2 Sale
          "W6 Journals": [12, 22, 50, 34, 12, 12], "W7 Trial balance": [20, 110], "W8 Notes": [140], "W9 Checklist": [5, 36, 90, 14, 70]}
 
 
-def write_xlsx(sheets, path):
+def write_xlsx(sheets, path, generated_at):
     wb = Workbook(); wb.remove(wb.active)
+    wb.properties.created = generated_at
+    wb.properties.modified = generated_at
     base, bold = Font(name="Geist", size=10), Font(name="Geist", size=10, bold=True)
     hfont, hfill = Font(name="Geist", size=10, bold=True, color="FFFFFFFF"), PatternFill("solid", fgColor="FF" + NAVY)
     for name, s in sheets.items():
@@ -257,7 +259,7 @@ class Page:
     def __init__(self, path, title):
         from reportlab.pdfgen import canvas
         _fonts()
-        self.c = canvas.Canvas(str(path), pagesize=A4)
+        self.c = canvas.Canvas(str(path), pagesize=A4, invariant=True)
         self.c.setTitle(title); self.c.setProducer("PDF Document Formatter")
         self.pages, self.y = [[]], 0
 
@@ -335,6 +337,8 @@ class Page:
 
 def write_pdf(sheets, path, q, start, end, gen, code, worked, open_flags):
     pg = Page(path, f"Keane & Keith - Larkhall Working Papers {q} {end:%b %Y}" + ("" if worked else " (Draft)"))
+    pdf_date = f"D:{gen:%Y%m%d%H%M%S}+00'00'"
+    pg.c._doc.info._dateFormatter = lambda *_: pdf_date
     pg.text("Keane & Keith - Chartered Accountants (since 1998)", 52.4, 13, "Geist-Bold", INK)
     pg.text(f"Working Papers {q}: Larkhall Coffee Roasters Ltd | {start.day} {start:%B} to {end.day} {end:%B %Y}", 71.3, 9.5, "Geist-Bold", INK)
     pg.text(f"Prepared by Larkhall close agent ({uk(gen)}) | Reviewed by Fiona Keane (pending) | Status: "

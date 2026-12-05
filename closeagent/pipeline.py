@@ -185,12 +185,32 @@ def run(period: str, decisions: dict | None = None, inbox: tuple = ()) -> dict:
 def write(result: dict) -> Path:
     d = OUT / result["period"].replace("..", "_")
     d.mkdir(parents=True, exist_ok=True)
-    dump = lambda name, obj: (d / name).write_text(json.dumps(obj, default=to_jsonable, indent=1))
-    dump("vat_return.json", {k: result[k] for k in ("client", "vrn", "period", "period_start", "period_end", "generated_at",
-                                                     "status", "boxes", "sales_summary", "purchase_summary",
-                                                     "answer_key_checks", "assumptions", "flag_counts", "inbox", "checklist")})
-    for k in ("records", "flags", "payouts", "market_days", "invoices", "exports", "bank"):
-        dump(f"{k}.json", result[k])
+    outputs = {
+        "vat_return.json": {k: result[k] for k in ("client", "vrn", "period", "period_start", "period_end", "generated_at",
+                                                    "status", "boxes", "sales_summary", "purchase_summary",
+                                                    "answer_key_checks", "assumptions", "flag_counts", "inbox", "checklist")},
+        **{f"{k}.json": result[k] for k in ("records", "flags", "payouts", "market_days", "invoices", "exports", "bank")},
+    }
+    try:
+        previous = json.loads((d / "vat_return.json").read_text())
+        generated_at = previous["generated_at"]
+        previous.pop("generated_at")
+        current = json.loads(json.dumps(outputs["vat_return.json"], default=to_jsonable))
+        current.pop("generated_at")
+        unchanged = previous == current
+        for name, obj in outputs.items():
+            if name == "vat_return.json":
+                continue
+            path = d / name
+            if not path.is_file() or json.loads(path.read_text()) != json.loads(json.dumps(obj, default=to_jsonable)):
+                unchanged = False
+                break
+        if unchanged:
+            outputs["vat_return.json"]["generated_at"] = generated_at
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    for name, obj in outputs.items():
+        (d / name).write_text(json.dumps(obj, default=to_jsonable, indent=1))
     return d
 
 

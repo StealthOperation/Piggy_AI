@@ -1,5 +1,5 @@
 """Build Tom-style working papers from the pipeline output."""
-import argparse, csv, datetime as dt, json
+import argparse, csv, datetime as dt, json, re, zipfile
 from decimal import Decimal as D
 from pathlib import Path
 from openpyxl import Workbook
@@ -235,7 +235,34 @@ def write_xlsx(sheets, path, generated_at):
                         x.font = bold
             if s.get("note"):
                 ws.cell(5 + len(s["rows"]), 1, s["note"]).font = Font(name="Geist", size=9, italic=True)
-    wb.save(path)
+    tmp = path.with_name(f".{path.name}.tmp")
+    try:
+        wb.save(tmp)
+        if path.is_file() and _same_xlsx(path, tmp):
+            tmp.unlink()
+        else:
+            tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _same_xlsx(left, right):
+    try:
+        with zipfile.ZipFile(left) as a, zipfile.ZipFile(right) as b:
+            names = sorted(a.namelist())
+            if names != sorted(b.namelist()):
+                return False
+            for name in names:
+                old, new = a.read(name), b.read(name)
+                if name == "docProps/core.xml":
+                    pattern = rb"(<dcterms:(?:created|modified)\b[^>]*>).*?(</dcterms:(?:created|modified)>)"
+                    old = re.sub(pattern, rb"\1@timestamp@\2", old)
+                    new = re.sub(pattern, rb"\1@timestamp@\2", new)
+                if old != new:
+                    return False
+        return True
+    except (OSError, zipfile.BadZipFile):
+        return False
 
 
 FONTS = Path(__file__).resolve().parent / "fonts"
@@ -336,51 +363,68 @@ class Page:
 
 
 def write_pdf(sheets, path, q, start, end, gen, code, worked, open_flags):
-    pg = Page(path, f"Keane & Keith - Larkhall Working Papers {q} {end:%b %Y}" + ("" if worked else " (Draft)"))
-    pdf_date = f"D:{gen:%Y%m%d%H%M%S}+00'00'"
-    pg.c._doc.info._dateFormatter = lambda *_: pdf_date
-    pg.text("Keane & Keith - Chartered Accountants (since 1998)", 52.4, 13, "Geist-Bold", INK)
-    pg.text(f"Working Papers {q}: Larkhall Coffee Roasters Ltd | {start.day} {start:%B} to {end.day} {end:%B %Y}", 71.3, 9.5, "Geist-Bold", INK)
-    pg.text(f"Prepared by Larkhall close agent ({uk(gen)}) | Reviewed by Fiona Keane (pending) | Status: "
-            + ("Agent reproduction of the filed return" if worked else f"Draft ({len(open_flags)} open queries)"), 85.1, 7.2)
-    pg.y = 85.1
-    pg.heading("W1 Bank Reconciliation Summary", gap=28.7)
-    pg.table([("Month", "l", TX), ("Opening", "r", 226.4), ("Closing Statement", "r", 339.8), ("Recalculated", "r", 453.2), ("Variance", "r", TR)],
-             [[r[0], gbp(r[1]), gbp(r[5]), gbp(r[4]), gbp(r[6])] for r in sheets["W1 Bank"]["values"]])
-    sales = sheets["W2 Sales"]["values"]
-    pg.heading(f"W2 Sales Summary by Channel ({start:%b} - {end:%b %Y})")
-    pg.table([("Channel", "l", TX), ("Gross", "r", 363.2), ("Net (ex VAT)", "r", 453.2), ("Output VAT", "r", TR)],
-             [[r[0], gbp(r[1]), gbp(r[2]), gbp(r[3])] for r in sales])
-    pur = sheets["W3 Purchases"]["values"]
-    money = lambda v: gbp(v) if v != "" else ""
-    pg.heading(f"W3 Purchases & Input VAT Summary ({start:%b} - {end:%b %Y})")
-    pg.table([("Category", "l", TX), ("Net (GBP)", "r", 453.2), ("Input VAT (Box 4)", "r", TR)],
-             [[r[0], money(r[1]), money(r[2])] for r in pur])
-    b = {r[0]: r for r in sheets["W4 VAT return"]["values"]}
-    repay = "Repayment" in b["Box 5"][3]
-    pg.heading(f"W4 VAT Return (Period {code}: {uk(start)} - {uk(end)})")
-    pg.table([("Box", "l", TX), ("Description", "l", 119.4), ("Amount", "r", TR)], [
-        ["Box 1", "VAT due on sales and other outputs", gbp(b["Box 1"][2])],
-        ["Box 2", "VAT due on acquisitions", gbp(b["Box 2"][2])],
-        ["Box 3", "Total VAT due", gbp(b["Box 3"][2])],
-        ["Box 4", "VAT reclaimed on purchases", gbp(b["Box 4"][2])],
-        ["Box 5", "Net VAT repayable by HMRC (repayment claim)" if repay else "Net VAT to pay HMRC" + (" (filed by Tom)" if worked else ""), gbp(b["Box 5"][2])],
-        ["Box 6", "Total sales ex VAT (whole pounds)", gbp(b["Box 6"][2], True)],
-        ["Box 7", "Total purchases ex VAT (whole pounds)", gbp(b["Box 7"][2], True)],
-        ["Box 8 / 9", "EU supplies / acquisitions", f"{gbp(b['Box 8'][2], True)} / {gbp(b['Box 9'][2], True)}"]])
-    if pg.y > 600:  # keep W5/W8 together rather than splitting a query across pages
-        pg.new_page(); pg.y = 51.3 - 21.0
-    pg.heading("W5 Queries & W8 Notes")
-    first = True
-    for i, t in enumerate(query_lines(open_flags_all(sheets), gen), start=1):
-        pg.para(f"Q{i} {t}", first); first = False
-    pg.y += 8.5
-    for t in sheets["W8 Notes"]["lines"]:
-        pg.para(t)
-    pg.heading(f"W7 Trial Balance as at {end.day} {end:%B %Y}")
-    pg.para("Not produced: a trial balance needs the full ledger (payroll, accruals, prior balances), which the agent does not keep. "
-            "Opening position: Tom's W7 at 31 August 2026.", True)
-    pg.save()
+    tmp = path.with_name(f".{path.name}.tmp")
+    try:
+        pg = Page(tmp, f"Keane & Keith - Larkhall Working Papers {q} {end:%b %Y}" + ("" if worked else " (Draft)"))
+        pdf_date = f"D:{gen:%Y%m%d%H%M%S}+00'00'"
+        pg.c._doc.info._dateFormatter = lambda *_: pdf_date
+        pg.text("Keane & Keith - Chartered Accountants (since 1998)", 52.4, 13, "Geist-Bold", INK)
+        pg.text(f"Working Papers {q}: Larkhall Coffee Roasters Ltd | {start.day} {start:%B} to {end.day} {end:%B %Y}", 71.3, 9.5, "Geist-Bold", INK)
+        pg.text(f"Prepared by Larkhall close agent ({uk(gen)}) | Reviewed by Fiona Keane (pending) | Status: "
+                + ("Agent reproduction of the filed return" if worked else f"Draft ({len(open_flags)} open queries)"), 85.1, 7.2)
+        pg.y = 85.1
+        pg.heading("W1 Bank Reconciliation Summary", gap=28.7)
+        pg.table([("Month", "l", TX), ("Opening", "r", 226.4), ("Closing Statement", "r", 339.8), ("Recalculated", "r", 453.2), ("Variance", "r", TR)],
+                 [[r[0], gbp(r[1]), gbp(r[5]), gbp(r[4]), gbp(r[6])] for r in sheets["W1 Bank"]["values"]])
+        sales = sheets["W2 Sales"]["values"]
+        pg.heading(f"W2 Sales Summary by Channel ({start:%b} - {end:%b %Y})")
+        pg.table([("Channel", "l", TX), ("Gross", "r", 363.2), ("Net (ex VAT)", "r", 453.2), ("Output VAT", "r", TR)],
+                 [[r[0], gbp(r[1]), gbp(r[2]), gbp(r[3])] for r in sales])
+        pur = sheets["W3 Purchases"]["values"]
+        money = lambda v: gbp(v) if v != "" else ""
+        pg.heading(f"W3 Purchases & Input VAT Summary ({start:%b} - {end:%b %Y})")
+        pg.table([("Category", "l", TX), ("Net (GBP)", "r", 453.2), ("Input VAT (Box 4)", "r", TR)],
+                 [[r[0], money(r[1]), money(r[2])] for r in pur])
+        b = {r[0]: r for r in sheets["W4 VAT return"]["values"]}
+        repay = "Repayment" in b["Box 5"][3]
+        pg.heading(f"W4 VAT Return (Period {code}: {uk(start)} - {uk(end)})")
+        pg.table([("Box", "l", TX), ("Description", "l", 119.4), ("Amount", "r", TR)], [
+            ["Box 1", "VAT due on sales and other outputs", gbp(b["Box 1"][2])],
+            ["Box 2", "VAT due on acquisitions", gbp(b["Box 2"][2])],
+            ["Box 3", "Total VAT due", gbp(b["Box 3"][2])],
+            ["Box 4", "VAT reclaimed on purchases", gbp(b["Box 4"][2])],
+            ["Box 5", "Net VAT repayable by HMRC (repayment claim)" if repay else "Net VAT to pay HMRC" + (" (filed by Tom)" if worked else ""), gbp(b["Box 5"][2])],
+            ["Box 6", "Total sales ex VAT (whole pounds)", gbp(b["Box 6"][2], True)],
+            ["Box 7", "Total purchases ex VAT (whole pounds)", gbp(b["Box 7"][2], True)],
+            ["Box 8 / 9", "EU supplies / acquisitions", f"{gbp(b['Box 8'][2], True)} / {gbp(b['Box 9'][2], True)}"]])
+        if pg.y > 600:  # keep W5/W8 together rather than splitting a query across pages
+            pg.new_page(); pg.y = 51.3 - 21.0
+        pg.heading("W5 Queries & W8 Notes")
+        first = True
+        for i, t in enumerate(query_lines(open_flags_all(sheets), gen), start=1):
+            pg.para(f"Q{i} {t}", first); first = False
+        pg.y += 8.5
+        for t in sheets["W8 Notes"]["lines"]:
+            pg.para(t)
+        pg.heading(f"W7 Trial Balance as at {end.day} {end:%B %Y}")
+        pg.para("Not produced: a trial balance needs the full ledger (payroll, accruals, prior balances), which the agent does not keep. "
+                "Opening position: Tom's W7 at 31 August 2026.", True)
+        pg.save()
+        if path.is_file() and _same_pdf(path, tmp):
+            tmp.unlink()
+        else:
+            tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _same_pdf(left, right):
+    try:
+        normalize = lambda data: re.sub(rb"/ID\s*\[\s*<[^>]*>\s*<[^>]*>\s*\]", b"/ID []",
+                                       re.sub(rb"/(?:CreationDate|ModDate)\s*\([^)]*\)", b"/metadata-date ()", data))
+        return normalize(left.read_bytes()) == normalize(right.read_bytes())
+    except OSError:
+        return False
 
 
 def open_flags_all(sheets):

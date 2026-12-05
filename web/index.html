@@ -713,12 +713,13 @@ async function ask(q){
     if (a.open_box) { selBox = a.open_box; tab = 'boxes'; render(); } else if (a.tab) { tab = a.tab; render(); }
     return; }
   setThink(true); status('Checking the close…');
-  try { const res = await (await fetch(CONFIG.N8N_ASK_WEBHOOK, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q, client:'larkhall', summary:summary()})})).json();
+  try { const res = await (await fetch(CONFIG.N8N_ASK_WEBHOOK, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q, client:'larkhall', facts:localAnswer(q).answer, summary:summary()})})).json();
+    if (!res || !res.answer) throw new Error('no answer in reply');
     setThink(false); setTalk('anim'); status('Talking'); say(res.answer);
     setTimeout(() => { setTalk(null); status("Ask me about Larkhall's numbers"); }, Math.min(6000, 55 * res.answer.length));
     if (res.open_box) { selBox = res.open_box; tab = 'boxes'; render(); }
     if (res.open_flag) { tab = 'flags'; render(); }
-  } catch (err) { setThink(false); setMood('alarmed', 1800); say('Could not reach n8n: ' + err.message, 'sys'); status('Connection problem'); }
+  } catch (err) { setThink(false); const a = localAnswer(q); say(a.answer); say('n8n did not answer (' + err.message + '), so this came straight from the close data.', 'sys'); status('Answered from the close data'); }
 }
 $('#composer').addEventListener('submit', e => { e.preventDefault(); ask($('#q').value); });
 let live = null;

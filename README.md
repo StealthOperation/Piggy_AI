@@ -5,6 +5,15 @@ Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). 
 It reads the client's raw files, explains every bank line, builds the nine VAT boxes, traces each figure to a
 source row or PDF page, and flags what it cannot explain with one question for Fiona or Maya.
 
+## Live website
+
+Hosted on Streamlit Community Cloud, straight from the `main` branch of this repo: anyone with the link can open it,
+and it redeploys automatically when `main` changes. To set it up (once): sign in at https://share.streamlit.io with
+GitHub, click **Create app**, choose repo `StealthOperation/Piggy_AI`, branch `main`, main file `app.py`, then **Deploy**.
+
+The live site shows the results committed in `out/`. To update the numbers, re-run `make worked` and `make open`
+with the data pack, then commit `out/2026-*` and push.
+
 ## Run the website (no data pack needed)
 
 The results for both quarters are already in `out/`, so the review screen works straight from a clone:

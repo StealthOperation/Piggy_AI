@@ -104,6 +104,9 @@ def records_table(recs: list, key: str):
 # ------------------------------------------------------------------ header
 label = st.sidebar.radio("Quarter", list(PERIODS))
 period = PERIODS[label]
+if not DATA.exists():
+    st.sidebar.info("Public copy: figures come from the results committed to GitHub. "
+                    "Original source files are not included, and flag decisions made here are not kept.")
 if not (OUT / period / "vat_return.json").exists():
     st.error(f"No output for {period}. Run `make demo` first.")
     st.stop()

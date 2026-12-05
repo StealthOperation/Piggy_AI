@@ -168,20 +168,23 @@ with tabs[0]:
 # ------------------------------------------------------------------ payouts
 with tabs[1]:
     pos = D["payouts"]
-    st.dataframe(pd.DataFrame([{"date": p["date"], "payout": p["payout_id"], "sales": p["sales"], "charges": p["n_charges"],
-                                "refunds": p["refunds"], "fees": p["fees"], "net": p["net"], "bank": p["bank_amount"],
-                                "matched": "✅" if p["matched"] else "❌"} for p in pos]), hide_index=True, height=260,
-                 column_config={c: st.column_config.NumberColumn(format="£%.2f") for c in ("sales", "refunds", "fees", "net", "bank")})
-    pid = st.selectbox("Open a payout", [p["payout_id"] for p in pos],
-                       format_func=lambda i: next(f"{p['date']} · {money(p['net'])} · {i}" for p in pos if p["payout_id"] == i))
-    p = next(p for p in pos if p["payout_id"] == pid)
-    bank = next((l for l in D["bank"] if l["id"] == p["bank_id"]), None)
-    st.code(f"Stripe payout, {p['date']}".ljust(48) + f"{money(p['net']):>12}   " + (src(bank["source"]) if bank else "not on this quarter's bank lines") + "\n"
-            + f"  Sales ({p['n_charges']} charges)".ljust(48) + f"{money(p['sales']):>12}\n"
-            + f"  Refunds ({p['n_refunds']})".ljust(48) + f"{money(-p['refunds']):>12}\n"
-            + "  Stripe fees".ljust(48) + f"{money(-p['fees']):>12}\n"
-            + f"Booked as sales of {money(p['sales'])} less refunds and fees, not as one lump of {money(p['net'])}")
-    records_table([by_id[i] for i in p["item_ids"] if i in by_id], f"po-{pid}")
+    if not pos:
+        st.info("No Stripe payouts in this quarter's output. Check the Flags tab for missing Stripe reports.")
+    else:
+        st.dataframe(pd.DataFrame([{"date": p["date"], "payout": p["payout_id"], "sales": p["sales"], "charges": p["n_charges"],
+                                    "refunds": p["refunds"], "fees": p["fees"], "net": p["net"], "bank": p["bank_amount"],
+                                    "matched": "✅" if p["matched"] else "❌"} for p in pos]), hide_index=True, height=260,
+                     column_config={c: st.column_config.NumberColumn(format="£%.2f") for c in ("sales", "refunds", "fees", "net", "bank")})
+        pid = st.selectbox("Open a payout", [p["payout_id"] for p in pos],
+                           format_func=lambda i: next(f"{p['date']} · {money(p['net'])} · {i}" for p in pos if p["payout_id"] == i))
+        p = next(p for p in pos if p["payout_id"] == pid)
+        bank = next((l for l in D["bank"] if l["id"] == p["bank_id"]), None)
+        st.code(f"Stripe payout, {p['date']}".ljust(48) + f"{money(p['net']):>12}   " + (src(bank["source"]) if bank else "not on this quarter's bank lines") + "\n"
+                + f"  Sales ({p['n_charges']} charges)".ljust(48) + f"{money(p['sales']):>12}\n"
+                + f"  Refunds ({p['n_refunds']})".ljust(48) + f"{money(-p['refunds']):>12}\n"
+                + "  Stripe fees".ljust(48) + f"{money(-p['fees']):>12}\n"
+                + f"Booked as sales of {money(p['sales'])} less refunds and fees, not as one lump of {money(p['net'])}")
+        records_table([by_id[i] for i in p["item_ids"] if i in by_id], f"po-{pid}")
 
 # ------------------------------------------------------------------ flags
 with tabs[2]:

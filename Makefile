@@ -12,4 +12,4 @@ open:
 demo: worked open ui
 
 ui:
-	$(PY) -m streamlit run app.py --server.port 8501 --server.address 127.0.0.1 --server.headless true
+	LARKHALL_SAVE_DECISIONS=1 $(PY) -m streamlit run app.py --server.port 8501 --server.address 127.0.0.1 --server.headless true

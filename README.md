@@ -20,7 +20,7 @@ The results for both quarters are already in `out/`, so the review screen works 
 
 ```
 pip install -r requirements.txt
-make ui            # or: python3 -m streamlit run app.py --server.address 127.0.0.1
+make ui            # or: LARKHALL_SAVE_DECISIONS=1 python3 -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 Then open http://localhost:8501. Use the sidebar to switch between the worked quarter and the open quarter.

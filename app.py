@@ -2,7 +2,7 @@
 
     streamlit run app.py
 """
-import csv, io, json, datetime as dt
+import csv, io, json, os, datetime as dt
 from pathlib import Path
 import pandas as pd
 import streamlit as st
@@ -27,7 +27,7 @@ def load(period: str, stamp: float) -> dict:
     return out
 
 
-PUBLIC = not DATA.exists()
+PUBLIC = os.environ.get("LARKHALL_SAVE_DECISIONS") != "1"
 
 
 def decisions() -> dict:
@@ -112,8 +112,7 @@ label = st.sidebar.radio("Quarter", list(PERIODS))
 period = PERIODS[label]
 if PUBLIC:
     st.sidebar.info("Public copy: figures come from the results committed to GitHub. "
-                    "Original source files are not included. Flag decisions you make here are only visible "
-                    "to you and are lost when you close the page.")
+                    "Flag decisions you make here are only visible to you and are lost when you close the page.")
 if not (OUT / period / "vat_return.json").exists():
     st.error(f"No output for {period}. Run `make demo` first.")
     st.stop()

@@ -125,6 +125,33 @@ def test_unsorted_copy_does_not_suppress_corrected_upload(scratch):
     assert unsorted.is_file()
 
 
+def test_refreshed_till_export_replaces_earlier_file(scratch, tmp_path):
+    original = CLIENT_SEP / "till" / "items-2026-09-01-2026-09-30.csv"
+    original_bytes = original.read_bytes()
+    refreshed_bytes = original_bytes.replace(b"21.60", b"21.61", 1)
+    assert refreshed_bytes != original_bytes
+
+    first_dir = tmp_path / "first"
+    first_dir.mkdir()
+    first = first_dir / original.name
+    shutil.copyfile(original, first)
+    [first_result] = upload.sort_many([first], "larkhall")
+    assert first_result["status"] == "filed"
+    target = scratch / first_result["placed"]
+
+    second_dir = tmp_path / "second"
+    second_dir.mkdir()
+    second = second_dir / original.name
+    second.write_bytes(refreshed_bytes)
+    [second_result] = upload.sort_many([second], "larkhall")
+
+    assert second_result["status"] == "filed"
+    assert second_result["placed"] == first_result["placed"]
+    assert second_result["note"] == f"replaced earlier export {target.name}"
+    assert target.read_bytes() == refreshed_bytes
+    assert list(target.parent.iterdir()) == [target]
+
+
 def test_sort_unknown_goes_to_unsorted(scratch, tmp_path):
     weird = tmp_path / "mystery.csv"
     weird.write_text("foo,bar\n1,2\n")

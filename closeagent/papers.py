@@ -8,11 +8,7 @@ from decimal import Decimal as D
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
-from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import mm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak
 
 ROOT = Path(__file__).resolve().parent.parent
 NAVY = "1B2A4A"
@@ -189,7 +185,9 @@ def build(period: str):
     dest.mkdir(exist_ok=True)
     stem = f"Larkhall Working Papers {q} {end:%b %Y}" + ("" if worked else " (Draft)")
     write_xlsx(sheets, dest / f"{stem}.xlsx")
+    sheets["_flags"] = F
     write_pdf(sheets, dest / f"{stem}.pdf", q, start, end, gen, code, worked, open_flags)
+    sheets.pop("_flags", None)
     js = {k: {kk: vv for kk, vv in v.items() if kk != "rows"} for k, v in sheets.items()}
     (dest / "working_papers.json").write_text(json.dumps({"period": period, "file": stem, "sheets": js}, indent=1, default=float))
     return dest / stem
@@ -233,63 +231,175 @@ def write_xlsx(sheets, path):
     wb.save(path)
 
 
+FONTS = Path(__file__).resolve().parent / "fonts"
+INK, GREY, MONO, FOOT, RULE, ZEBRA = "#18263D", "#475569", "#0F172A", "#64748B", "#CBD5E1", "#F4F6FA"
+L, R, PAGE_H = 45.4, 549.9, A4[1]
+TX, TR = 51.4, 543.9  # text inset 6pt inside the table edge
+
+
+def _fonts():
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    for n in ("Geist-Regular", "Geist-Bold", "GeistMono-Regular"):
+        if n not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont(n, str(FONTS / f"{n}.ttf")))
+
+
+class Page:
+    """Absolute layout copied from Tom's PDF (positions are pdfplumber 'top' values, points from the page top)."""
+    ASC = {"Geist-Regular": .70, "Geist-Bold": .70, "GeistMono-Regular": .70}
+
+    def __init__(self, path, title):
+        from reportlab.pdfgen import canvas
+        _fonts()
+        self.c = canvas.Canvas(str(path), pagesize=A4)
+        self.c.setTitle(title); self.c.setProducer("PDF Document Formatter")
+        self.pages, self.y = [[]], 0
+
+    def text(self, s, top, size, font="Geist-Regular", color=GREY, x=TX, align="left"):
+        self.pages[-1].append(("t", s, top, size, font, color, x, align))
+
+    def rect(self, top, h, fill):
+        self.pages[-1].append(("r", top, h, fill))
+
+    def rule(self, top, w=.3):
+        self.pages[-1].append(("l", top, w))
+
+    def new_page(self):
+        self.pages.append([]); self.y = 51.3
+
+    def need(self, h):
+        if self.y + h > 790:
+            self.new_page()
+
+    def heading(self, s, gap=21.0):
+        self.y += gap
+        self.need(40)
+        self.text(s, self.y, 9.5, "Geist-Bold", INK)
+
+    def table(self, cols, rows):
+        """cols: [(header, 'l'|'r', x)]; rows: lists of strings; a cell starting with '£' or '-£' is set in Geist Mono."""
+        top = self.y + 11.7
+        self.rect(top, 15.8, INK)
+        for h, al, x in cols:
+            self.text(h, top + 5.1, 7.2, color="#FFFFFF", x=x, align=al)
+        top += 15.8
+        for i, row in enumerate(rows):
+            if top + 16.2 > 790:
+                self.new_page(); top = self.y
+            self.rect(top, 16.2, "#FFFFFF" if i % 2 == 0 else ZEBRA)
+            self.rule(top)
+            for (h, al, x), v in zip(cols, row):
+                mono = str(v).lstrip("-").startswith("£")
+                self.text(str(v), top + (5.3 if mono else 5.5), 7.8 if mono else 7.2,
+                          "GeistMono-Regular" if mono else "Geist-Regular", MONO if mono else GREY, x, al)
+            top += 16.2
+        self.rule(top)
+        self.y = top
+
+    def para(self, s, first=False):
+        from reportlab.lib.utils import simpleSplit
+        for ln in simpleSplit(s, "Geist-Regular", 7.2, TR - TX - 2):
+            self.y += 13.9 if first else 9.8
+            first = False
+            if self.y > 790:
+                self.new_page()
+            self.text(ln, self.y, 7.2)
+
+    def save(self, footer="Synthetic data, Alfrd Hackathon 2026"):
+        from reportlab.lib import colors as C
+        c, n = self.c, len(self.pages)
+        for p, items in enumerate(self.pages, start=1):
+            for it in items:
+                if it[0] == "r":
+                    c.setFillColor(C.HexColor(it[3])); c.rect(L, PAGE_H - it[1] - it[2], R - L, it[2], stroke=0, fill=1)
+                elif it[0] == "l":
+                    c.setStrokeColor(C.HexColor(RULE)); c.setLineWidth(it[2]); c.line(L, PAGE_H - it[1], R, PAGE_H - it[1])
+                else:
+                    _, s, top, size, font, color, x, al = it
+                    c.setFont(font, size); c.setFillColor(C.HexColor(color))
+                    base = PAGE_H - top - self.ASC[font] * size
+                    (c.drawRightString if al == "r" else c.drawString)(x, base, s)
+            c.setStrokeColor(C.HexColor(RULE)); c.setLineWidth(.5); c.line(L, PAGE_H - 806.5, R, PAGE_H - 806.5)
+            c.setFont("Geist-Regular", 7); c.setFillColor(C.HexColor(FOOT))
+            base = PAGE_H - 812.9 - .70 * 7
+            c.drawString(L, base, footer); c.drawRightString(R, base, f"Page {p} of {n}")
+            c.showPage()
+        c.save()
+
+
 def write_pdf(sheets, path, q, start, end, gen, code, worked, open_flags):
-    st = lambda **k: ParagraphStyle("x", **{"fontName": "Helvetica", **k})
-    H1, H2 = st(fontName="Helvetica-Bold", fontSize=17, leading=21), st(fontName="Helvetica-Bold", fontSize=10.5, leading=14)
-    SUB, H3 = st(fontSize=7, leading=9, textColor=colors.HexColor("#444444")), st(fontName="Helvetica-Bold", fontSize=10, leading=13, spaceBefore=12, spaceAfter=5)
-    TXT, CELL = st(fontSize=7, leading=9), st(fontSize=6.5, leading=8)
-    W = A4[0] - 30 * mm
-
-    def table(head, rows, widths, right=()):
-        t = Table([head] + rows, colWidths=[w * W for w in widths], repeatRows=1)
-        style = [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#" + NAVY)), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-                 ("FONT", (0, 0), (-1, -1), "Helvetica", 7), ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                 ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-                 ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F3F4F6")])]
-        for c in right:
-            style += [("ALIGN", (c, 0), (c, -1), "RIGHT"), ("FONT", (c, 1), (c, -1), "Courier", 7.5)]
-        t.setStyle(TableStyle(style)); return t
-
-    s = []
-    s += [Paragraph("Keane &amp; Keith - Chartered Accountants (since 1998)", H1), Spacer(0, 2),
-          Paragraph(f"Working Papers {q}: Larkhall Coffee Roasters Ltd | {start.day} {start:%B} to {end.day} {end:%B %Y}", H2),
-          Paragraph(f"Prepared by Larkhall close agent ({uk(gen)}) | Reviewed by: pending (Fiona Keane) | Status: "
-                    + ("Agent reproduction of the filed return" if worked else f"DRAFT, {len(open_flags)} open queries"), SUB)]
-    w1 = sheets["W1 Bank"]["values"]
-    s += [Paragraph("W1 Bank Reconciliation Summary", H3),
-          table(["Month", "Opening", "Money In", "Money Out", "Closing (calc.)", "Statement", "Variance"],
-                [[r[0]] + [gbp(x) for x in r[1:]] for r in w1], [.12, .15, .15, .15, .15, .15, .13], right=range(1, 7))]
-    b = sheets["W4 VAT return"]["values"]
-    rows = [[r[0], r[1], gbp(r[2], whole=r[0] in ("Box 6", "Box 7"))] for r in b[:7]] + [["Box 8 / 9", "EU supplies / acquisitions", f"{gbp(b[7][2], True)} / {gbp(b[8][2], True)}"]]
-    rows[4][1] = "Net VAT " + ("repayable by HMRC" if "Repayment" in b[4][3] else "to pay HMRC")
-    s += [Paragraph(f"W4 VAT Return {'(agent reproduction)' if worked else 'DRAFT'} (Period {code}: {uk(start)} - {uk(end)})", H3),
-          table(["Box", "Description", "Amount"], rows, [.15, .63, .22], right=[2])]
-    sv = sheets["W2 Sales"]["values"]
-    s += [Paragraph("W2 Sales Summary by Channel", H3),
-          table(["Channel", "Gross", "Net", "Output VAT"], [[Paragraph(r[0], CELL)] + [gbp(x) for x in r[1:4]] for r in sv],
-                [.55, .15, .15, .15], right=[1, 2, 3])]
-    pv = sheets["W3 Purchases"]["values"]
-    s += [Paragraph("W3 Purchases &amp; Input VAT", H3),
-          table(["Category", "Net", "Input VAT", "Treatment"], [[Paragraph(r[0], CELL), gbp(r[1]) if r[1] != "" else "", gbp(r[2]) if r[2] != "" else "", Paragraph(r[3], CELL)] for r in pv],
-                [.48, .14, .14, .24], right=[1, 2])]
-    s += [Paragraph("W5 Queries &amp; W8 Notes", H3)]
-    for r in sheets["W5 Queries"]["values"]:
-        s.append(Paragraph(f"Q{r[0]} [{r[6]}] {r[2]} -&gt; {r[5]}".replace("&", "&amp;").replace("&amp;gt;", "&gt;").replace("<", "&lt;"), TXT))
-    s.append(Spacer(0, 6))
+    pg = Page(path, f"Keane & Keith - Larkhall Working Papers {q} {end:%b %Y}" + ("" if worked else " (Draft)"))
+    pg.text("Keane & Keith - Chartered Accountants (since 1998)", 52.4, 13, "Geist-Bold", INK)
+    pg.text(f"Working Papers {q}: Larkhall Coffee Roasters Ltd | {start.day} {start:%B} to {end.day} {end:%B %Y}", 71.3, 9.5, "Geist-Bold", INK)
+    pg.text(f"Prepared by Larkhall close agent ({uk(gen)}) | Reviewed by Fiona Keane (pending) | Status: "
+            + ("Agent reproduction of the filed return" if worked else f"Draft ({len(open_flags)} open queries)"), 85.1, 7.2)
+    pg.y = 85.1
+    pg.heading("W1 Bank Reconciliation Summary", gap=28.7)
+    pg.table([("Month", "l", TX), ("Opening", "r", 226.4), ("Closing Statement", "r", 339.8), ("Recalculated", "r", 453.2), ("Variance", "r", TR)],
+             [[r[0], gbp(r[1]), gbp(r[5]), gbp(r[4]), gbp(r[6])] for r in sheets["W1 Bank"]["values"]])
+    b = {r[0]: r for r in sheets["W4 VAT return"]["values"]}
+    repay = "Repayment" in b["Box 5"][3]
+    pg.heading(f"W4 VAT Return (Period {code}: {uk(start)} - {uk(end)})")
+    pg.table([("Box", "l", TX), ("Description", "l", 119.4), ("Amount", "r", TR)], [
+        ["Box 1", "VAT due on sales and other outputs", gbp(b["Box 1"][2])],
+        ["Box 2", "VAT due on acquisitions", gbp(b["Box 2"][2])],
+        ["Box 3", "Total VAT due", gbp(b["Box 3"][2])],
+        ["Box 4", "VAT reclaimed on purchases", gbp(b["Box 4"][2])],
+        ["Box 5", "Net VAT repayable by HMRC (repayment claim)" if repay else "Net VAT to pay HMRC" + (" (filed by Tom)" if worked else ""), gbp(b["Box 5"][2])],
+        ["Box 6", "Total sales ex VAT (whole pounds)", gbp(b["Box 6"][2], True)],
+        ["Box 7", "Total purchases ex VAT (whole pounds)", gbp(b["Box 7"][2], True)],
+        ["Box 8 / 9", "EU supplies / acquisitions", f"{gbp(b['Box 8'][2], True)} / {gbp(b['Box 9'][2], True)}"]])
+    pg.heading("W5 Queries & W8 Notes")
+    first = True
+    for i, t in enumerate(query_lines(open_flags_all(sheets), gen), start=1):
+        pg.para(f"Q{i} {t}", first); first = False
+    pg.y += 8.5
     for t in sheets["W8 Notes"]["lines"]:
-        s.append(Paragraph(t.replace("&", "&amp;").replace("<", "&lt;"), TXT))
-    if "W9 Checklist" in sheets:
-        s += [PageBreak(), Paragraph("W9 Fiona's VAT Review Checklist", H3),
-              table(["#", "Check", "Result", "Why"], [[r[0], Paragraph(r[2], CELL), r[3], Paragraph(str(r[4]), CELL)] for r in sheets["W9 Checklist"]["values"]],
-                    [.05, .5, .1, .35])]
+        pg.para(t)
+    pg.new_page(); pg.y = 51.3 - 21.0
+    sales = sheets["W2 Sales"]["values"]
+    pg.heading(f"W2 Sales Summary by Channel ({start:%b} - {end:%b %Y})")
+    pg.table([("Channel", "l", TX), ("Gross", "r", 363.2), ("Net (ex VAT)", "r", 453.2), ("Output VAT", "r", TR)],
+             [[r[0], gbp(r[1]), gbp(r[2]), gbp(r[3])] for r in sales])
+    pur = sheets["W3 Purchases"]["values"]
+    money = lambda v: gbp(v) if v != "" else ""
+    pg.heading(f"W3 Purchases & Input VAT Summary ({start:%b} - {end:%b %Y})")
+    pg.table([("Category", "l", TX), ("Net (GBP)", "r", 453.2), ("Input VAT (Box 4)", "r", TR)],
+             [[r[0], money(r[1]), money(r[2])] for r in pur])
+    pg.heading(f"W7 Trial Balance as at {end.day} {end:%B %Y}")
+    pg.para("Not produced: a trial balance needs the full ledger (payroll, accruals, prior balances), which the agent does not keep. "
+            "Opening position: Tom's W7 at 31 August 2026.", True)
+    pg.save()
 
-    def foot(c, doc):
-        c.saveState(); c.setFont("Helvetica", 7); c.setStrokeColor(colors.HexColor("#DDDDDD"))
-        c.line(15 * mm, 14 * mm, A4[0] - 15 * mm, 14 * mm)
-        c.drawString(15 * mm, 10 * mm, "Synthetic data, Alfrd Hackathon 2026")
-        c.drawRightString(A4[0] - 15 * mm, 10 * mm, f"Page {doc.page}"); c.restoreState()
-    SimpleDocTemplate(str(path), pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=15 * mm, bottomMargin=20 * mm,
-                      title=f"Keane & Keith - Larkhall Working Papers {q} {end:%b %Y}").build(s, onFirstPage=foot, onLaterPages=foot)
+
+def open_flags_all(sheets):
+    return sheets["_flags"]
+
+
+def query_lines(flags, gen):
+    groups = {}
+    for f in flags:
+        groups.setdefault((f["title"], f["status"]), []).append(f)
+    out = []
+    for (title, _), fs in groups.items():
+        f = fs[0]
+        if len(fs) == 1:
+            bits = ([gbp(f["amount"])] if f.get("amount") is not None else []) + ([uk(d(f["date"]))] if f.get("date") else [])
+            item = title + (f" ({', '.join(bits)})" if bits else "")
+        else:
+            amts = [f"{gbp(x['amount'])} {d(x['date']):%d/%m}" for x in fs if x.get("amount") is not None]
+            item = f"{len(fs)} x {title}" + (f" ({', '.join(amts)})" if amts else "")
+        if f["status"] == "answered":
+            quote = next((e.get("quote") for e in reversed(f.get("evidence", [])) if e.get("quote")), "") or ""
+            res = f"ANSWERED: {f.get('proposed_treatment') or ''}" + (f" ({f.get('ask', 'Client')}: \"{quote[:110].strip()}...\")" if quote else "")
+        elif len({x["question"] for x in fs}) == 1:
+            res = f"OPEN: {f['question']}"
+        else:
+            res = f"OPEN: {f.get('ask', 'Fiona')} to answer each one (listed in W5 of the workbook); held out of the boxes until then."
+        out.append(f"({uk(gen)}): {item} -> {res}")
+    return out
+
 
 
 if __name__ == "__main__":

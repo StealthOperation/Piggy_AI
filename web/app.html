@@ -160,7 +160,7 @@ const CONFIG = {
   // Results written by the backend (make worked / make open). ?data=<url> overrides, e.g. a local server on out/
   // GitHub Pages serves out/ next to index.html; a file:// copy falls back to the committed results on GitHub.
   DATA_BASE: params.get('data') || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
-  N8N_ASK_WEBHOOK: params.get('n8n') || '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: '',
+  N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: '',
 };
 const GH = `https://github.com/${CONFIG.REPO}`;
 document.getElementById('ghLink').href = GH; document.getElementById('ghFoot').href = GH;

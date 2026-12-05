@@ -338,6 +338,15 @@ def write_pdf(sheets, path, q, start, end, gen, code, worked, open_flags):
     pg.heading("W1 Bank Reconciliation Summary", gap=28.7)
     pg.table([("Month", "l", TX), ("Opening", "r", 226.4), ("Closing Statement", "r", 339.8), ("Recalculated", "r", 453.2), ("Variance", "r", TR)],
              [[r[0], gbp(r[1]), gbp(r[5]), gbp(r[4]), gbp(r[6])] for r in sheets["W1 Bank"]["values"]])
+    sales = sheets["W2 Sales"]["values"]
+    pg.heading(f"W2 Sales Summary by Channel ({start:%b} - {end:%b %Y})")
+    pg.table([("Channel", "l", TX), ("Gross", "r", 363.2), ("Net (ex VAT)", "r", 453.2), ("Output VAT", "r", TR)],
+             [[r[0], gbp(r[1]), gbp(r[2]), gbp(r[3])] for r in sales])
+    pur = sheets["W3 Purchases"]["values"]
+    money = lambda v: gbp(v) if v != "" else ""
+    pg.heading(f"W3 Purchases & Input VAT Summary ({start:%b} - {end:%b %Y})")
+    pg.table([("Category", "l", TX), ("Net (GBP)", "r", 453.2), ("Input VAT (Box 4)", "r", TR)],
+             [[r[0], money(r[1]), money(r[2])] for r in pur])
     b = {r[0]: r for r in sheets["W4 VAT return"]["values"]}
     repay = "Repayment" in b["Box 5"][3]
     pg.heading(f"W4 VAT Return (Period {code}: {uk(start)} - {uk(end)})")
@@ -350,6 +359,8 @@ def write_pdf(sheets, path, q, start, end, gen, code, worked, open_flags):
         ["Box 6", "Total sales ex VAT (whole pounds)", gbp(b["Box 6"][2], True)],
         ["Box 7", "Total purchases ex VAT (whole pounds)", gbp(b["Box 7"][2], True)],
         ["Box 8 / 9", "EU supplies / acquisitions", f"{gbp(b['Box 8'][2], True)} / {gbp(b['Box 9'][2], True)}"]])
+    if pg.y > 600:  # keep W5/W8 together rather than splitting a query across pages
+        pg.new_page(); pg.y = 51.3 - 21.0
     pg.heading("W5 Queries & W8 Notes")
     first = True
     for i, t in enumerate(query_lines(open_flags_all(sheets), gen), start=1):
@@ -357,16 +368,6 @@ def write_pdf(sheets, path, q, start, end, gen, code, worked, open_flags):
     pg.y += 8.5
     for t in sheets["W8 Notes"]["lines"]:
         pg.para(t)
-    pg.new_page(); pg.y = 51.3 - 21.0
-    sales = sheets["W2 Sales"]["values"]
-    pg.heading(f"W2 Sales Summary by Channel ({start:%b} - {end:%b %Y})")
-    pg.table([("Channel", "l", TX), ("Gross", "r", 363.2), ("Net (ex VAT)", "r", 453.2), ("Output VAT", "r", TR)],
-             [[r[0], gbp(r[1]), gbp(r[2]), gbp(r[3])] for r in sales])
-    pur = sheets["W3 Purchases"]["values"]
-    money = lambda v: gbp(v) if v != "" else ""
-    pg.heading(f"W3 Purchases & Input VAT Summary ({start:%b} - {end:%b %Y})")
-    pg.table([("Category", "l", TX), ("Net (GBP)", "r", 453.2), ("Input VAT (Box 4)", "r", TR)],
-             [[r[0], money(r[1]), money(r[2])] for r in pur])
     pg.heading(f"W7 Trial Balance as at {end.day} {end:%B %Y}")
     pg.para("Not produced: a trial balance needs the full ledger (payroll, accruals, prior balances), which the agent does not keep. "
             "Opening position: Tom's W7 at 31 August 2026.", True)

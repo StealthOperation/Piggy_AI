@@ -160,7 +160,7 @@ td:first-child{white-space:nowrap}
 /* ================= Config ================= */
 const params = new URLSearchParams(location.search);
 const dataParam = params.get('data') || '';
-const isUnsafeDataParam = value => /^(?:[a-z][a-z0-9+.-]*:|\/\/|\\)/i.test(value) || value.startsWith('/');
+const isUnsafeDataParam = value => /^[a-z][a-z0-9+.-]*:|^\/\/|\\/i.test(value) || value.startsWith('/');
 const relativeDataBase = dataParam && !isUnsafeDataParam(dataParam) ? dataParam : '';
 const CONFIG = {
   REPO: 'StealthOperation/Piggy_AI', BRANCH: 'main',

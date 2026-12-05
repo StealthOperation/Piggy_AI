@@ -221,6 +221,7 @@ td:first-child{white-space:nowrap}
 .res.pass{background:#e2f4ec;color:var(--ok)}.res.nr{background:#fdf1dc;color:var(--warn)}.res.na{background:#f1eef0;color:var(--muted)}
 .quote{border-left:3px solid var(--pink);padding:6px 10px;margin:6px 0;white-space:pre-wrap;font-size:13px;background:#fff8fa;border-radius:0 8px 8px 0}
 .savebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8fa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+.pill:disabled{opacity:.4;cursor:not-allowed}
 .err{background:#fde4e8;color:var(--bad);border-radius:12px;padding:12px;margin:10px 0}
 .more{margin-top:10px}
 .alert{background:#fde4e8;border:2px solid var(--bad);color:#7a1d2a;border-radius:16px;padding:14px 18px;margin:0 0 16px;display:flex;gap:14px;align-items:flex-start}
@@ -238,7 +239,10 @@ td:first-child{white-space:nowrap}
 .foot{color:var(--muted);font-size:13px;padding:24px 0 90px;text-align:center}
 .foot a{color:#c2486c}
 .newline{background:#fff6e0}
+.agent-run{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0}
+.agent-run a{color:#c2486c}
 @media (max-width:900px){.boxes{grid-template-columns:repeat(2,1fr)}.top .wrap,.split{grid-template-columns:1fr}.eq{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){header .wrap{height:auto;min-height:56px;gap:8px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}.navpills{gap:0}.navpills a{padding:5px 7px;font-size:12px}header #ghConnect,header .btn-dark{padding:7px 10px;font-size:12px}}
 </style>
 <link rel="icon" href="data:,">
 </head>
@@ -288,6 +292,7 @@ td:first-child{white-space:nowrap}
 <header><div class="wrap">
   <div class="logo">piggy</div>
   <nav class="navpills"><a href="#" data-home>Upload</a><a href="#" data-goclose>Close</a><a href="#" data-openchat>Ask</a></nav>
+  <button class="pill" id="ghConnect" type="button">Connect GitHub</button>
   <a class="btn-dark" id="ghLink" target="_blank" rel="noopener" style="text-decoration:none">Backend on GitHub</a>
 </div></header>
 
@@ -315,6 +320,7 @@ td:first-child{white-space:nowrap}
   <section class="work" id="work">
     <div class="card">
       <div class="cardhead"><h2>The upload</h2><button class="ghost" id="sampleBtn">🗂 Open Larkhall's close</button></div>
+      <p class="hint">Team only. Fine-grained token for Piggy_AI with Contents and Actions read/write.</p>
       <label class="f">Client</label><div class="chips"><span class="pill on">Larkhall Coffee Roasters Ltd</span></div>
       <label class="f">Documents</label>
       <label class="dz" id="dz"><b>Drop files here</b> or click to browse<br><span class="hint">Or choose the client's whole folder.</span><input type="file" multiple hidden data-picker></label>
@@ -336,6 +342,8 @@ td:first-child{white-space:nowrap}
     </div><span class="status" id="statusTag"></span>
   </div>
   <div><div id="heroPig" style="width:190px;margin:0 auto"></div><div class="healthline" id="healthLine"></div></div>
+  <div id="papersBar" style="grid-column:1/-1" hidden></div>
+  <div class="hint" id="latestRunStatus" style="grid-column:1/-1;margin-top:-8px"></div>
   <div class="boxes" id="boxes" style="grid-column:1/-1"></div>
 </div></section>
 
@@ -361,11 +369,15 @@ td:first-child{white-space:nowrap}
 <script type="module">
 /* ================= Config ================= */
 const params = new URLSearchParams(location.search);
+const dataParam = params.get('data') || '';
+const isUnsafeDataParam = value => /^[a-z][a-z0-9+.-]*:|^\/\/|\\/i.test(value) || value.startsWith('/');
+const relativeDataBase = dataParam && !isUnsafeDataParam(dataParam) ? dataParam : '';
 const CONFIG = {
   REPO: 'StealthOperation/Piggy_AI', BRANCH: 'main',
-  // Results written by the backend (make worked / make open). ?data=<url> overrides, e.g. a local server on out/
+  GH_REPO: 'StealthOperation/Piggy_AI', GH_BRANCH: 'main',
+  // Results written by the backend (make worked / make open). ?data=<relative path> overrides, e.g. out/
   // GitHub Pages serves out/ next to index.html; a file:// copy falls back to the committed results on GitHub.
-  DATA_BASE: params.get('data') || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
+  DATA_BASE: relativeDataBase || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
   N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: 'agent_9501m93adbe8e418xs3wwjp1fqkk',
 };
 const GH = `https://github.com/${CONFIG.REPO}`;
@@ -376,6 +388,47 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gbp = v => v == null ? '' : (v < 0 ? '−' : '') + '£' + Math.abs(+v).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
 const whole = v => (v < 0 ? '−' : '') + '£' + Math.abs(Math.round(+v)).toLocaleString('en-GB');
+const GH_TOKEN_KEY = 'piggy.gh-token';
+const GH_API = `https://api.github.com/repos/${CONFIG.GH_REPO}`;
+let ghToken = localStorage.getItem(GH_TOKEN_KEY) || '';
+function updateGitHubConnection(){
+  $('#ghConnect').textContent = ghToken ? 'Disconnect GitHub' : 'Connect GitHub';
+  $('#ghConnect').title = 'Team only. Fine-grained token for Piggy_AI with Contents and Actions read/write.';
+  if ($('#uploadGitHubArea')) refreshUploadControls();
+}
+$('#ghConnect').addEventListener('click', () => {
+  if (ghToken) {
+    localStorage.removeItem(GH_TOKEN_KEY);
+    ghToken = '';
+  } else {
+    const token = prompt('Team only. Fine-grained token for Piggy_AI with Contents and Actions read/write.');
+    if (token?.trim()) {
+      ghToken = token.trim();
+      localStorage.setItem(GH_TOKEN_KEY, ghToken);
+    }
+  }
+  updateGitHubConnection();
+  if (D) render();
+});
+updateGitHubConnection();
+async function ghRequest(path, options={}){
+  if (!ghToken) throw new Error('Connect GitHub first');
+  return fetch(`${GH_API}${path}`, {
+    ...options, cache: 'no-cache',
+    headers: {'Accept':'application/vnd.github+json', 'Content-Type':'application/json',
+      ...options.headers, 'Authorization':`Bearer ${ghToken}`}
+  });
+}
+function toBase64(value){
+  const bytes = value instanceof Uint8Array ? value : new Uint8Array(value);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
+const utf8Base64 = text => toBase64(new TextEncoder().encode(text));
+const fromBase64 = value => new TextDecoder().decode(
+  Uint8Array.from(atob(value.replace(/\s/g, '')), character => character.charCodeAt(0))
+);
 
 /* source → readable label + link to the original file in the backend repo */
 function srcLink(s){
@@ -402,10 +455,18 @@ $('#heroPig').addEventListener('click', () => setMood('happy', 1400));
 
 /* ================= Decisions (same shape the backend applies from out/decisions.json) ================= */
 const DKEY = 'piggy.flag-decisions';
+const EKEY = 'piggy.decision-edits';
 let decisions = JSON.parse(localStorage.getItem(DKEY) || '{}');
+const savedDecisionEdits = localStorage.getItem(EKEY);
+let decisionEdits = savedDecisionEdits === null
+  ? Object.fromEntries(Object.keys(decisions).map(id => [id, 'set']))
+  : JSON.parse(savedDecisionEdits || '{}');
+if (savedDecisionEdits === null) localStorage.setItem(EKEY, JSON.stringify(decisionEdits));
 let fileHandle = null;
+let savingDecisions = false;
 async function persist(){
   localStorage.setItem(DKEY, JSON.stringify(decisions));
+  localStorage.setItem(EKEY, JSON.stringify(decisionEdits));
   if (fileHandle) { try { const w = await fileHandle.createWritable(); await w.write(JSON.stringify(decisions, null, 1)); await w.close(); saveState = `Saved to ${fileHandle.name}`; }
     catch (e) { saveState = 'Could not write the file: ' + e.message; } }
   if (CONFIG.N8N_DECISION_WEBHOOK) fetch(CONFIG.N8N_DECISION_WEBHOOK, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(decisions)}).catch(()=>{});
@@ -413,6 +474,7 @@ async function persist(){
 let saveState = 'Saved in this browser. Connect a file to write decisions.json directly.';
 async function decide(id, decision){
   decisions[id] = { decision, note: ($(`[data-note="${CSS.escape(id)}"]`)?.value || ''), at: new Date().toISOString().slice(0,19) };
+  decisionEdits[id] = 'set';
   await persist(); computeHealth(); render();
   setMood(decision === 'ask client' ? 'ok' : 'happy', 1300);
 }
@@ -443,7 +505,7 @@ const cache = {};
 let Q = params.get('q') || '2026-09_2026-11', D = null, tab = 'boxes', selBox = 'box1', selPayout = null;
 async function load(q){
   if (cache[q]) return cache[q];
-  const get = async f => { const r = await fetch(CONFIG.DATA_BASE + q + '/' + f + '.json'); if (!r.ok) throw new Error(`${f}.json: HTTP ${r.status}`); return r.json(); };
+  const get = async f => { const r = await fetch(CONFIG.DATA_BASE + q + '/' + f + '.json', {cache:'no-cache'}); if (!r.ok) throw new Error(`${f}.json: HTTP ${r.status}`); return r.json(); };
   const [vat, flags, payouts, bank, records] = await Promise.all(['vat_return','flags','payouts','bank','records'].map(get));
   const papers = await get('working-papers/working_papers').catch(() => null);
   const rec = Object.fromEntries(records.map(r => [r.id, r])), bk = Object.fromEntries(bank.map(b => [b.id, b]));
@@ -472,6 +534,7 @@ async function switchQuarter(q){
   const closed = !/draft/i.test(v.status || '') && q.startsWith('2026-06');
   $('#statusTag').className = 'status ' + (/draft/i.test(v.status) ? 'draft' : 'closed'); $('#statusTag').textContent = v.status;
   computeHealth(); renderBoxes(); render(); shownQ = q;
+  void refreshAgentRuns();
 }
 document.querySelectorAll('#quarters button').forEach(b => b.addEventListener('click', () => switchQuarter(b.dataset.q)));
 
@@ -535,7 +598,9 @@ V.flags = () => {
   return `<div class="savebar"><b>Decisions</b> <span id="saveState">${esc(saveState)}</span>
       ${'showSaveFilePicker' in window ? '<button class="pill" data-connect>Connect decisions.json</button>' : ''}
       <button class="pill" data-download>Download decisions.json</button>
-      <span class="hint">The boxes above update as you decide. Put the file at <code>out/decisions.json</code> and the next <code>make open</code> writes it into the working papers.</span></div>` +
+      <button class="pill" data-save-decisions ${ghToken && !savingDecisions?'':'disabled'}>Save decisions to GitHub</button>
+      ${ghToken ? '' : '<span class="hint">Connect GitHub to save decisions and rerun the close.</span>'}
+      <span class="hint">The boxes above update as you decide. Saving to GitHub writes <code>out/decisions.json</code> and starts a new close run.</span></div>` +
   flags.map(f => { const d = decisions[f.id], done = d || f.status !== 'open';
     return `<div class="qcard"><h4>${esc(f.title)} <span class="tag ${f.severity}">${f.severity}</span> ${f.amount!=null?`<span class="hint">${gbp(f.amount)} · ${esc(f.date||'')}</span>`:''}
       ${/security|bank details/i.test(f.id+f.title) && !d ? '<span class="tag hold">on hold</span>' : ''}</h4>
@@ -576,15 +641,89 @@ V.bank = () => { let rows = D.bank; if (bankOnlyFlagged) rows = rows.filter(b =>
       ${(b.documents||[]).map(d => typeof d === 'string' ? `<div class="hint">${esc(d)}</div>` : srcLink(d)).join(' ')}</td><td>${b.upfile != null ? `<a href="#" class="src" data-upfile="${b.upfile}">${esc(uploads[b.upfile]?.name || '')} · row ${b.row}</a>` : srcLink(b.source)}</td></tr>`).join('')}</table>
   ${rows.length > limit ? `<button class="pill more" data-more>Show all ${rows.length}</button>` : ''}`; };
 
+let agentRuns = [], actionNotice = '', pollTimer = null, pollGeneration = 0;
+const RUN_EVENTS = {push:'New files or decisions', schedule:'Weekly run', workflow_dispatch:'Manual run', pull_request:'Code check'};
+const runLabel = run => RUN_EVENTS[run.event] || 'Close run';
+const runState = run => run.status === 'completed' ? (run.conclusion || 'completed') : (run.status || 'unknown');
+const runTime = run => run.created_at ? new Date(run.created_at).toLocaleString() : '';
+function renderRunActivity(){
+  if (!agentRuns.length) return '<p class="hint">No runs yet</p>';
+  return agentRuns.map(run => `<div class="agent-run"><b>${esc(runLabel(run))}</b> · ${esc(runState(run))} · ${esc(runTime(run))}
+    ${run.html_url ? `· <a href="${esc(run.html_url)}" target="_blank" rel="noopener">View run</a>` : ''}</div>`).join('');
+}
+function renderLatestRunStatus(){
+  const el = $('#latestRunStatus');
+  if (!el) return;
+  if (actionNotice) { el.innerHTML = actionNotice; return; }
+  const run = agentRuns[0];
+  el.innerHTML = run
+    ? `${esc(runLabel(run))} · ${esc(runState(run))} · ${esc(runTime(run))}${run.html_url ? ` · <a href="${esc(run.html_url)}" target="_blank" rel="noopener">View run</a>` : ''}`
+    : 'No runs yet';
+}
+function paperURLs(P){
+  const base = CONFIG.DATA_BASE + Q + '/working-papers/', name = encodeURIComponent(P.file);
+  return {pdf: base + name + '.pdf', xlsx: base + name + '.xlsx'};
+}
+function renderPapersBar(){
+  const bar = $('#papersBar');
+  if (!D?.papers) { bar.hidden = true; bar.innerHTML = ''; }
+  else {
+    const urls = paperURLs(D.papers);
+    bar.hidden = false;
+    bar.innerHTML = `<div class="savebar"><b>Working papers:</b>
+      <a class="pill" href="${esc(urls.pdf)}" target="_blank" rel="noopener" download>Download PDF</a>
+      <span class="hint">·</span><a class="pill" href="${esc(urls.xlsx)}" download>Download Excel</a></div>`;
+  }
+  renderLatestRunStatus();
+}
+async function refreshAgentRuns(){
+  try {
+    const response = await fetch(`${GH_API}/actions/workflows/close.yml/runs?per_page=5`, {cache:'no-cache'});
+    if (!response.ok) agentRuns = [];
+    else agentRuns = (await response.json()).workflow_runs || [];
+  } catch { agentRuns = []; }
+  renderLatestRunStatus();
+  const panel = $('#agentRuns');
+  if (panel) panel.innerHTML = renderRunActivity();
+  return agentRuns;
+}
+function startRunPolling(since){
+  clearTimeout(pollTimer);
+  const generation = ++pollGeneration;
+  actionNotice = 'Waiting for the close run to finish…';
+  renderLatestRunStatus();
+  const check = async () => {
+    const runs = await refreshAgentRuns();
+    if (generation !== pollGeneration) return;
+    const newest = runs.filter(run => Date.parse(run.created_at) >= since)
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
+    if (newest?.status === 'completed') {
+      actionNotice = newest.conclusion === 'success'
+        ? 'Reports rebuilt. Reload to see the new numbers. Pages deployment follows about a minute later. <button class="pill" data-reload-page>Reload</button>'
+        : `Close run finished with ${esc(runState(newest))}.${newest.html_url ? ` <a href="${esc(newest.html_url)}" target="_blank" rel="noopener">View run</a>` : ''}`;
+      renderLatestRunStatus();
+    } else {
+      pollTimer = setTimeout(check, 15000);
+    }
+  };
+  void check();
+}
 let selSheet = 'W4 VAT return';
 const cell = v => typeof v === 'number' ? `<td class="n">${v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>` : `<td>${esc(v)}</td>`;
 V.papers = () => { const P = D.papers;
-  if (!P) return `<div class="err">No working papers for this quarter yet. Run <code>make papers</code> in the backend and commit <code>out/</code>.</div>`;
-  const base = CONFIG.DATA_BASE + Q + '/working-papers/', name = encodeURIComponent(P.file), sheets = P.sheets;
+  const activity = `<section class="qcard" id="agentActivityPanel">
+      <div class="toolbar"><h2 style="margin:0;font-weight:600">Close agent activity</h2>
+        <button class="pill" data-refresh-runs>Refresh</button>
+        <button class="pill" data-rebuild-reports ${ghToken?'':'disabled'}>Rebuild reports now</button></div>
+      <div id="agentRuns">${renderRunActivity()}</div>
+      <div class="hint">Team only. Fine-grained token for Piggy_AI with Contents and Actions read/write.</div>
+    </section>`;
+  if (!P) return activity + `<div class="err">No working papers for this quarter yet. Run <code>make papers</code> in the backend and commit <code>out/</code>.</div>`;
+  const urls = paperURLs(P), base = CONFIG.DATA_BASE + Q + '/working-papers/', sheets = P.sheets;
   if (!sheets[selSheet]) selSheet = Object.keys(sheets)[0];
   const s = sheets[selSheet];
-  return `<div class="savebar"><b>Working papers</b> in Tom's format: <a class="pill" href="${base + name}.pdf" target="_blank" rel="noopener" download>Download PDF</a>
-      <a class="pill" href="${base + name}.xlsx" download>Download Excel</a> <a class="pill" href="${base}working_papers.json" target="_blank" rel="noopener">JSON</a>
+  return activity + `<div class="savebar"><b>Working papers</b> in Tom's format: <a class="pill" href="${esc(urls.pdf)}" target="_blank" rel="noopener" download>Download PDF</a>
+      <a class="pill" href="${esc(urls.xlsx)}" download>Download Excel</a> <a class="pill" href="${esc(base + 'working_papers.json')}" target="_blank" rel="noopener">JSON</a>
       <span class="hint">${esc(P.file)}</span></div>
     <div class="toolbar">${Object.keys(sheets).map(k => `<button class="pill ${k===selSheet?'on':''}" data-sheet="${esc(k)}">${esc(k)}</button>`).join(' ')}</div>
     <h3>${esc(s.title || selSheet)}</h3>
@@ -595,7 +734,7 @@ V.papers = () => { const P = D.papers;
 
 function render(){
   $('#tabs').innerHTML = TABS().map(([k,l,n]) => `<button class="pill ${k===tab?'on':''}" data-tab="${k}">${l}${n?`<span class="n">${n}</span>`:''}</button>`).join('');
-  $('#view').innerHTML = V[tab](); renderBoxes();
+  $('#view').innerHTML = V[tab](); renderBoxes(); renderPapersBar();
 }
 
 /* ================= Source viewer: original files open inside Piggy ================= */
@@ -640,16 +779,21 @@ document.addEventListener('click', async e => {
   const vw = e.target.closest('[data-view]'); if (vw && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openViewer(JSON.parse(vw.dataset.view)); return; }
   const up = e.target.closest('[data-upfile]'); if (up) { e.preventDefault(); openViewer(null, uploads[+up.dataset.upfile]); return; }
   const sh = e.target.closest('[data-sheet]'); if (sh) { selSheet = sh.dataset.sheet; render(); return; }
-  const t = e.target.closest('[data-box],[data-tab],[data-payout],[data-decide],[data-undo],[data-download],[data-connect],[data-more],[data-gotoflag],[data-openchat],#closeChat'); if (!t) return;
+  const t = e.target.closest('[data-box],[data-tab],[data-payout],[data-decide],[data-undo],[data-download],[data-connect],[data-more],[data-gotoflag],[data-openchat],[data-send-github],[data-save-decisions],[data-rebuild-reports],[data-refresh-runs],[data-reload-page],#closeChat'); if (!t) return;
   if (t.dataset.box) { selBox = t.dataset.box; tab = 'boxes'; filter = ''; limit = 150; render(); $('#tabs').scrollIntoView({behavior:'smooth'}); }
-  else if (t.dataset.tab) { tab = t.dataset.tab; filter = ''; limit = 150; render(); }
+  else if (t.dataset.tab) { tab = t.dataset.tab; filter = ''; limit = 150; render(); if (tab === 'papers') void refreshAgentRuns(); }
   else if (t.dataset.payout) { selPayout = t.dataset.payout; render(); }
   else if (t.dataset.decide) decide(t.dataset.decide, t.dataset.d);
-  else if (t.dataset.undo) { delete decisions[t.dataset.undo]; await persist(); computeHealth(); render(); }
+  else if (t.dataset.undo) { delete decisions[t.dataset.undo]; decisionEdits[t.dataset.undo] = 'removed'; await persist(); computeHealth(); render(); }
   else if ('download' in t.dataset) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(decisions, null, 1)], {type:'application/json'})); a.download = 'decisions.json'; a.click(); }
   else if ('connect' in t.dataset) { try { fileHandle = await showSaveFilePicker({suggestedName:'decisions.json', types:[{description:'JSON', accept:{'application/json':['.json']}}]}); await persist(); render(); } catch {} }
   else if ('more' in t.dataset) { limit = 1e9; render(); }
   else if (t.dataset.gotoflag) { tab = 'flags'; render(); }
+  else if ('sendGithub' in t.dataset) void sendUploadsToGitHub(t);
+  else if ('saveDecisions' in t.dataset) void saveDecisionsToGitHub(t);
+  else if ('rebuildReports' in t.dataset) void rebuildReports(t);
+  else if ('refreshRuns' in t.dataset) void refreshAgentRuns();
+  else if ('reloadPage' in t.dataset) location.reload();
   else if (t.id === 'closeChat') { $('#chat').classList.remove('open'); $('#fab').style.display = ''; if (live) live.endSession(); }
   else if (t.hasAttribute('data-openchat')) { e.preventDefault(); $('#chat').classList.add('open'); $('#fab').style.display = 'none'; startVoice(); }
 });
@@ -790,6 +934,118 @@ async function readBankCSV(file){
 const quarterOf = d => d >= '2026-06' && d < '2026-09' ? '2026-06_2026-08' : d >= '2026-09' && d < '2026-12' ? '2026-09_2026-11' : null;
 let uploads = [];
 
+function uploadActionsMarkup(){
+  return ghToken
+    ? `<button class="pill on" data-send-github>Send to GitHub (reruns the close)</button><div id="uploadGitHubResults" class="hint" style="flex-basis:100%"></div>`
+    : '<span class="hint">Connect GitHub to send these; without it they\'re only previewed here</span>';
+}
+function refreshUploadControls(){
+  const area = $('#uploadGitHubArea');
+  if (area) area.innerHTML = uploadActionsMarkup();
+}
+function safeUploadName(name){
+  const safe = String(name).split(/[\\/]/).pop().replace(/[\u0000-\u001f]/g, '_').trim();
+  return safe && safe !== '.' && safe !== '..' ? safe : 'upload';
+}
+function timestampedName(name){
+  const dot = name.lastIndexOf('.');
+  const suffix = `-${Date.now()}`;
+  return dot > 0 ? name.slice(0, dot) + suffix + name.slice(dot) : name + suffix;
+}
+async function sendUploadsToGitHub(button){
+  if (!ghToken || !uploads.length) return;
+  const startedAt = Math.floor(Date.now() / 1000) * 1000;
+  button.disabled = true;
+  actionNotice = 'Sending files to GitHub…';
+  renderLatestRunStatus();
+  const results = $('#uploadGitHubResults');
+  results.replaceChildren();
+  let sent = 0;
+  for (const file of uploads) {
+    const row = document.createElement('div');
+    row.textContent = `${file.name}: sending…`;
+    results.append(row);
+    try {
+      const name = safeUploadName(file.name);
+      const content = toBase64(await file.arrayBuffer());
+      const put = async target => ghRequest(`/contents/data/incoming/${encodeURIComponent(target)}`, {
+        method:'PUT', body:JSON.stringify({message:`Upload ${file.name} from Piggy`, content, branch:CONFIG.GH_BRANCH})
+      });
+      let response = await put(name);
+      if (response.status === 422) response = await put(timestampedName(name));
+      if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
+      sent++;
+      row.textContent = `${file.name}: sent to GitHub`;
+      row.className = 'ok';
+    } catch (error) {
+      row.textContent = `${file.name}: failed (${error.message})`;
+      row.className = 'bad';
+    }
+  }
+  button.disabled = false;
+  if (sent) startRunPolling(startedAt);
+  else { actionNotice = 'No files were sent to GitHub.'; renderLatestRunStatus(); }
+}
+async function saveDecisionsToGitHub(button){
+  if (!ghToken || savingDecisions) return;
+  const startedAt = Math.floor(Date.now() / 1000) * 1000;
+  savingDecisions = true;
+  button.disabled = true;
+  actionNotice = 'Saving decisions to GitHub…';
+  renderLatestRunStatus();
+  saveState = 'Saving decisions to GitHub…';
+  render();
+  try {
+    const existing = await ghRequest('/contents/out/decisions.json');
+    let sha, remote = {};
+    if (existing.status === 200) {
+      const file = await existing.json();
+      sha = file.sha;
+      remote = JSON.parse(fromBase64(file.content));
+      if (!remote || typeof remote !== 'object' || Array.isArray(remote))
+        throw new Error('GitHub decisions must be an object');
+    } else if (existing.status !== 404) throw new Error(`GitHub returned HTTP ${existing.status}`);
+    const merged = {...remote};
+    for (const [id, action] of Object.entries(decisionEdits)) {
+      if (action === 'set') merged[id] = decisions[id];
+      else if (action === 'removed') delete merged[id];
+    }
+    const body = {message:'Reviewer decisions from Piggy', content:utf8Base64(JSON.stringify(merged, null, 1)), branch:CONFIG.GH_BRANCH};
+    if (sha) body.sha = sha;
+    const saved = await ghRequest('/contents/out/decisions.json', {method:'PUT', body:JSON.stringify(body)});
+    if (!saved.ok) throw new Error(`GitHub returned HTTP ${saved.status}`);
+    decisions = merged;
+    decisionEdits = {};
+    await persist();
+    saveState = 'Saved to GitHub; waiting for the close run…';
+    render();
+    startRunPolling(startedAt);
+  } catch (error) {
+    saveState = `Could not save to GitHub (${error.message})`;
+  } finally {
+    savingDecisions = false;
+    render();
+  }
+}
+async function rebuildReports(button){
+  if (!ghToken) return;
+  const startedAt = Math.floor(Date.now() / 1000) * 1000;
+  button.disabled = true;
+  actionNotice = 'Starting a new close run…';
+  renderLatestRunStatus();
+  try {
+    const response = await ghRequest('/actions/workflows/close.yml/dispatches', {
+      method:'POST', body:JSON.stringify({ref:CONFIG.GH_BRANCH})
+    });
+    if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
+    startRunPolling(startedAt);
+  } catch (error) {
+    actionNotice = `Could not start the close run (${error.message})`;
+    renderLatestRunStatus();
+  } finally {
+    button.disabled = false;
+  }
+}
 async function handleUpload(list){
   const files = [...list].filter(f => !f.name.startsWith('.')); if (!files.length) return;
   $('#work').scrollIntoView({behavior:'smooth'});
@@ -829,7 +1085,8 @@ async function handleUpload(list){
   const bankNote = bankFiles.length ? `<span>Bank lines read: <b class="ok">${same} already in the close</b>${added.length ? `, <b style="color:var(--warn)">${added.length} new</b> (now in Bank lines, marked “new upload”)` : ', nothing new'}${other ? `, ${other} outside this quarter` : ''}.</span>` : '';
   $('#uploadNote').innerHTML = `<div class="savebar"><b>Your upload</b> ${files.length} files · ${Object.entries(kinds).map(([k,v])=>`${v.length} ${esc(k)}`).join(' · ')}. ${bankNote}
     ${inRun.length || !bankFiles.length ? `<span><b class="ok">${inRun.length}</b> other files are in the close agent's run` : '<span>'}${inRun.length || !bankFiles.length ? ` from ${esc(D.vat.generated_at.replace('T',' '))}.` : ''}</span>
-    ${fresh.length ? `<span><b style="color:var(--warn)">${fresh.length} new</b> (${fresh.slice(0,6).map(f=>esc(f.name)).join(', ')}${fresh.length>6?'…':''}). They join the figures after the next <code>make open</code>.</span>` : added.length ? '' : '<span>Nothing new: these figures already include every file.</span>'}<div class="hint" style="flex-basis:100%">Click a file to open it: ${fileList}</div></div>`;
+    ${fresh.length ? `<span><b style="color:var(--warn)">${fresh.length} new</b> (${fresh.slice(0,6).map(f=>esc(f.name)).join(', ')}${fresh.length>6?'…':''}). They join the figures after the next <code>make open</code>.</span>` : added.length ? '' : '<span>Nothing new: these figures already include every file.</span>'}<div class="hint" style="flex-basis:100%">Click a file to open it: ${fileList}</div></div>
+    <div class="savebar" id="uploadGitHubArea">${uploadActionsMarkup()}</div>`;
   if (added.length) { tab = 'bank'; bankOnlyFlagged = true; }
   $('#landing').hidden = true; $('#dash').hidden = false; scrollTo(0,0); await switchQuarter(Q);
 }

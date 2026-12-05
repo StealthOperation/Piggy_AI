@@ -1,0 +1,13 @@
+PETROL STATION BRIXTON
+Date: 18/09/2026
+Card ending 1234
+Ref: CD-0115
+a
+Delivery Van Diesel £64.00
+a
+Net £64.00
+VAT (20%) £12.80
+TOTAL £76.80
+VAT RECEIPT - RETAIN FOR RECORDS
+Synthetic data, Alfrd Hackathon 2026
+

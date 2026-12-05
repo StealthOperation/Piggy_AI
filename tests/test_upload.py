@@ -81,8 +81,48 @@ def test_sort_bank_csv_registers_lines(scratch, tmp_path):
     src2 = tmp_path / "again.csv"
     shutil.copy(CLIENT_SEP / "bank" / "2026-10.csv", src2)
     [r2] = upload.sort_many([src2], "larkhall")
-    assert "duplicate" in r2["note"]
+    assert r2["status"] == "duplicate"
+    assert r2["note"].startswith("already in the close as ")
     assert len((scratch / "clients" / "larkhall" / "bank_lines_uploaded.jsonl").read_text().splitlines()) == len(lines)
+
+
+def test_duplicate_receipt_is_removed_from_incoming(scratch):
+    receipt = sorted((CLIENT_SEP / "receipts").glob("*.jpg"))[0]
+    filed = scratch / "clients" / "larkhall" / "receipts" / receipt.name
+    filed.parent.mkdir(parents=True)
+    shutil.copyfile(receipt, filed)
+
+    incoming = scratch / "incoming"
+    incoming.mkdir()
+    duplicate = incoming / receipt.name
+    shutil.copyfile(receipt, duplicate)
+
+    [result] = upload.sort_many([duplicate], "larkhall")
+
+    assert result["status"] == "duplicate"
+    assert result["placed"] == f"clients/larkhall/receipts/{receipt.name}"
+    assert result["note"] == f"already in the close as clients/larkhall/receipts/{receipt.name}"
+    assert not duplicate.exists()
+    assert [path for path in filed.parent.iterdir() if path.is_file()] == [filed]
+
+
+def test_unsorted_copy_does_not_suppress_corrected_upload(scratch):
+    statement = CLIENT_SEP / "bank" / "2026-09.csv"
+    unsorted = scratch / "clients" / "larkhall" / "unsorted" / statement.name
+    unsorted.parent.mkdir(parents=True)
+    shutil.copyfile(statement, unsorted)
+
+    incoming = scratch / "incoming"
+    incoming.mkdir()
+    corrected = incoming / statement.name
+    shutil.copyfile(statement, corrected)
+
+    [result] = upload.sort_many([corrected], "larkhall")
+
+    assert result["status"] == "filed"
+    assert result["placed"] == "clients/larkhall/bank/2026-09.csv"
+    assert (scratch / result["placed"]).is_file()
+    assert unsorted.is_file()
 
 
 def test_sort_unknown_goes_to_unsorted(scratch, tmp_path):
@@ -104,6 +144,26 @@ def test_sort_conflict_never_overwrites(scratch, tmp_path):
     assert "suffix" in result["note"]
     assert (target_dir / "IMG_9999.jpg").read_bytes() == b"original"
     assert (target_dir / "IMG_9999-2.jpg").read_bytes() == b"different bytes"
+
+
+def test_upload_command_leaves_gitkeep_in_incoming(scratch, capsys):
+    incoming = scratch / "incoming"
+    incoming.mkdir()
+    marker = incoming / ".gitkeep"
+    marker.touch()
+
+    assert upload.main([]) == 0
+    assert marker.exists()
+    assert "nothing to upload" in capsys.readouterr().out
+
+
+def test_upload_command_returns_three_for_unsorted_files(scratch):
+    incoming = scratch / "incoming"
+    incoming.mkdir()
+    (incoming / "mystery.csv").write_text("foo,bar\n1,2\n")
+
+    assert upload.main([]) == 3
+    assert (scratch / "clients" / "larkhall" / "unsorted" / "mystery.csv").is_file()
 
 
 def test_loader_includes_uploaded_lines():

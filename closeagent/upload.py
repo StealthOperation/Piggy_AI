@@ -8,9 +8,10 @@ pipeline. Additive only: existing files are never overwritten.
     python -m closeagent.upload --client larkhall
 
 Files we cannot identify go to data/clients/<client>/unsorted/ and are reported, never dropped.
+Exit status 3 means one or more files were saved under unsorted/; an unhandled error exits 1.
 """
 from __future__ import annotations
-import argparse, json, re, shutil, sys, tempfile, threading, datetime as dt
+import argparse, hashlib, json, re, shutil, sys, tempfile, threading, datetime as dt
 from pathlib import Path
 
 from .common import DATA
@@ -137,6 +138,31 @@ def place_unique(target: Path, src: Path) -> tuple[Path, str]:
     return target, ""
 
 
+def sha256_file(path: Path) -> bytes:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.digest()
+
+
+def find_duplicate(src: Path, client: str) -> Path | None:
+    digest = sha256_file(src)
+    source = src.resolve()
+    client_root = client_dir(client)
+    unsorted = client_root / "unsorted"
+    roots = (client_root, DATA / "this-week")
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for existing in sorted(root.rglob("*")):
+            if existing.is_relative_to(unsorted) or not existing.is_file() or existing.is_symlink() or existing.resolve() == source:
+                continue
+            if sha256_file(existing) == digest:
+                return existing
+    return None
+
+
 def merge_bank_lines(records: list[dict], client: str) -> dict:
     """Append new bank lines to the client's uploaded-lines jsonl, deduped by id.
     The original pack files are never touched."""
@@ -159,11 +185,21 @@ def merge_bank_lines(records: list[dict], client: str) -> dict:
 def sort_file(src: Path, client: str) -> dict:
     """Identify and file one uploaded document. src is moved, not copied."""
     src = Path(src)
-    info = sniff(src)
-    kind = info["kind"]
     cdir = client_dir(client)
     rel = lambda p: str(Path(p).resolve().relative_to(DATA))
-    result = {"file": src.name, "kind": kind, "client": client}
+    result = {"file": src.name, "client": client}
+
+    duplicate = find_duplicate(src, client)
+    if duplicate:
+        path = rel(duplicate)
+        src.unlink()
+        result.update(kind="duplicate", placed=path, status="duplicate",
+                      note=f"already in the close as {path}")
+        return result
+
+    info = sniff(src)
+    kind = info["kind"]
+    result["kind"] = kind
 
     if kind == "unknown":
         target, note = place_unique(cdir / "unsorted" / src.name, src)
@@ -261,13 +297,18 @@ def incoming() -> Path:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Sort client-uploaded files into the client's data folders.")
+    ap = argparse.ArgumentParser(
+        description="Sort client-uploaded files into the client's data folders.",
+        epilog="Exit status 3 means one or more files were saved under unsorted/; unexpected errors exit 1.",
+    )
     ap.add_argument("files", nargs="*", help="files to sort (default: everything in data/incoming/)")
     ap.add_argument("--client", default="larkhall")
     ap.add_argument("--copy", action="store_true", help="copy instead of move (keeps the originals)")
     args = ap.parse_args(argv)
 
-    files = [Path(f) for f in args.files] or sorted(p for p in incoming().iterdir() if p.is_file())
+    files = [Path(f) for f in args.files] or sorted(
+        p for p in incoming().iterdir() if p.is_file() and p.name != ".gitkeep"
+    )
     if not files:
         print("nothing to upload: drop files into data/incoming/ or pass paths")
         return 0
@@ -288,7 +329,7 @@ def main(argv=None) -> int:
     bad = [r for r in results if r["status"] == "unsorted"]
     if bad:
         print(f"\n{len(bad)} file(s) unsorted: they are kept under unsorted/ and nothing was guessed.")
-    return 1 if bad else 0
+    return 3 if bad else 0
 
 
 if __name__ == "__main__":

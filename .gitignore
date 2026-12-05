@@ -2,9 +2,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 ~$*
-out/cache/
 out/*.log
 out/*.txt
-out/decisions.json
-data/incoming/
 _site/

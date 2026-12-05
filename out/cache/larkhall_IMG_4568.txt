@@ -1,0 +1,13 @@
+PETROL STATION CLAPHAM
+Date: 20/11/2026
+Card ending 1234
+Ref: CD-0125
+a
+Delivery Van Diesel £70.00
+a
+Net £70.00
+VAT (20%) £14.00
+TOTAL £84.00
+VAT RECEIPT - RETAIN FOR RECORDS
+Synthetic data, Alfrd Hackathon 2026
+

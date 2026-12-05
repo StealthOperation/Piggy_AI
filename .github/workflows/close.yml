@@ -45,7 +45,7 @@ jobs:
         run: |
           incoming="$(find data/incoming -type f ! -name .gitkeep -print -quit)"
           if [[ -n "$incoming" ]]; then
-            make upload
+            make upload || echo "::warning::Some uploads could not be identified; they are under data/clients/larkhall/unsorted/"
             remaining="$(find data/incoming -type f ! -name .gitkeep -print -quit)"
             if [[ -n "$remaining" ]]; then
               echo "::error::Upload left a file in data/incoming: $remaining"

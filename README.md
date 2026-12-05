@@ -1,22 +1,36 @@
 # Larkhall Close Agent
 
-Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). Level reached: **2** (backend).
+Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). Level reached: **2**.
 
 It reads the client's raw files, explains every bank line, builds the nine VAT boxes, traces each figure to a
 source row or PDF page, and flags what it cannot explain with one question for Fiona or Maya.
 
-## Run
+## Run the website (no data pack needed)
+
+The results for both quarters are already in `out/`, so the review screen works straight from a clone:
 
 ```
-pip install -r requirements.txt        # plus the tesseract-ocr system package for receipt photos
-# unzip the Keane & Keith pack into ./data (never modified by the code)
+pip install -r requirements.txt
+make ui            # or: python3 -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Then open http://localhost:8501. Use the sidebar to switch between the worked quarter and the open quarter.
+Without the data pack you see every figure, record, flag and source reference; the "show the original row / PDF /
+photo" previews need the pack in `data/`.
+
+## Re-run the numbers (needs the data pack)
+
+```
+# unzip the Keane & Keith pack into ./data (never modified by the code); install the tesseract-ocr system package
 make test      # 13 tests against Tom's worked quarter
 make worked    # Jun-Aug 2026: every box equals Tom's working papers
 make open      # Sep-Nov 2026 draft, taking in the client emails and the this-week folder
+make demo      # all of the above, then the website
 ```
 
 Output goes to `out/<period>/`: `vat_return.json` (boxes, each a list of record IDs; checklist; inbox changes),
 `records.json`, `flags.json`, `bank.json`, `payouts.json`, `market_days.json`, `invoices.json`, `exports.json`.
+Flag decisions made on the website are saved to `out/decisions.json`.
 
 ## Worked quarter (Jun-Aug 2026) vs Tom
 
@@ -46,5 +60,5 @@ market Hot Drinks/Beans, wholesale and exports. 3 July Stripe payout £1,838.60 
 
 ## Not done
 
-Review screen (Streamlit), `decisions.json` written from the screen (the pipeline already reads it), Level 3
+Level 3
 (Marram & Moth), n8n and voice bolt-ons.

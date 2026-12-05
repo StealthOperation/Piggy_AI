@@ -1,0 +1,948 @@
+[
+ {
+  "invoice": "LCR-1201",
+  "date": "2026-09-01",
+  "customer": "Tooting Bec Espresso",
+  "net": 669.5,
+  "vat": 32.4,
+  "total": 701.9,
+  "status": "paid",
+  "received": 701.9,
+  "bank_ids": [
+   "lar-bank-202610-0005"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1201.pdf"
+ },
+ {
+  "invoice": "LCR-1202",
+  "date": "2026-09-02",
+  "customer": "Pilgrim Coffee House",
+  "net": 1534.0,
+  "vat": 34.2,
+  "total": 1568.2,
+  "status": "paid",
+  "received": 1568.2,
+  "bank_ids": [
+   "lar-bank-202610-0009"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1202.pdf"
+ },
+ {
+  "invoice": "LCR-1203",
+  "date": "2026-09-03",
+  "customer": "Corner Cup",
+  "net": 746.0,
+  "vat": 0.0,
+  "total": 746.0,
+  "status": "paid",
+  "received": 746.0,
+  "bank_ids": [
+   "lar-bank-202610-0012"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1203.pdf"
+ },
+ {
+  "invoice": "LCR-1204",
+  "date": "2026-09-05",
+  "customer": "Little Fern",
+  "net": 898.5,
+  "vat": 47.8,
+  "total": 946.3,
+  "status": "paid",
+  "received": 946.3,
+  "bank_ids": [
+   "lar-bank-202610-0015"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1204.pdf"
+ },
+ {
+  "invoice": "LCR-1205",
+  "date": "2026-09-08",
+  "customer": "Corner Cup",
+  "net": 1368.0,
+  "vat": 47.8,
+  "total": 1415.8,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1205.pdf"
+ },
+ {
+  "invoice": "LCR-1206",
+  "date": "2026-09-08",
+  "customer": "Tulse Hill Roost",
+  "net": 751.0,
+  "vat": 19.0,
+  "total": 770.0,
+  "status": "paid",
+  "received": 770.0,
+  "bank_ids": [
+   "lar-bank-202610-0021"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1206.pdf"
+ },
+ {
+  "invoice": "LCR-1207",
+  "date": "2026-09-10",
+  "customer": "Camberwell Corner Cafe",
+  "net": 792.0,
+  "vat": 29.4,
+  "total": 821.4,
+  "status": "paid",
+  "received": 821.4,
+  "bank_ids": [
+   "lar-bank-202610-0025"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1207.pdf"
+ },
+ {
+  "invoice": "LCR-1208",
+  "date": "2026-09-13",
+  "customer": "Larkspur Bakery & Coffee",
+  "net": 913.5,
+  "vat": 28.8,
+  "total": 942.3,
+  "status": "paid",
+  "received": 942.3,
+  "bank_ids": [
+   "lar-bank-202610-0033"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1208.pdf"
+ },
+ {
+  "invoice": "LCR-1209",
+  "date": "2026-09-16",
+  "customer": "Brockwell Bench Coffee",
+  "net": 587.5,
+  "vat": 0.0,
+  "total": 587.5,
+  "status": "paid",
+  "received": 587.5,
+  "bank_ids": [
+   "lar-bank-202610-0034"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1209.pdf"
+ },
+ {
+  "invoice": "LCR-1210",
+  "date": "2026-09-19",
+  "customer": "Nunhead Steam Cafe",
+  "net": 600.0,
+  "vat": 15.2,
+  "total": 615.2,
+  "status": "paid",
+  "received": 615.2,
+  "bank_ids": [
+   "lar-bank-202610-0042"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1210.pdf"
+ },
+ {
+  "invoice": "LCR-1211",
+  "date": "2026-09-19",
+  "customer": "Clapham Common Pantry",
+  "net": 749.0,
+  "vat": 10.4,
+  "total": 759.4,
+  "status": "paid",
+  "received": 759.4,
+  "bank_ids": [
+   "lar-bank-202610-0044"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1211.pdf"
+ },
+ {
+  "invoice": "LCR-1212",
+  "date": "2026-09-19",
+  "customer": "Stockwell Stove Coffee",
+  "net": 507.5,
+  "vat": 0.0,
+  "total": 507.5,
+  "status": "paid",
+  "received": 507.5,
+  "bank_ids": [
+   "lar-bank-202610-0047"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1212.pdf"
+ },
+ {
+  "invoice": "LCR-1213",
+  "date": "2026-09-19",
+  "customer": "Peckham Rye Press",
+  "net": 690.0,
+  "vat": 32.4,
+  "total": 722.4,
+  "status": "paid",
+  "received": 722.4,
+  "bank_ids": [
+   "lar-bank-202610-0040"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1213.pdf"
+ },
+ {
+  "invoice": "LCR-1214",
+  "date": "2026-09-22",
+  "customer": "Corner Cup",
+  "net": 1316.0,
+  "vat": 28.8,
+  "total": 1344.8,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1214.pdf"
+ },
+ {
+  "invoice": "LCR-1215",
+  "date": "2026-09-24",
+  "customer": "Tooting Bec Espresso",
+  "net": 491.0,
+  "vat": 0.0,
+  "total": 491.0,
+  "status": "paid",
+  "received": 491.0,
+  "bank_ids": [
+   "lar-bank-202610-0054"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1215.pdf"
+ },
+ {
+  "invoice": "LCR-1216",
+  "date": "2026-09-24",
+  "customer": "Pilgrim Coffee House",
+  "net": 1610.5,
+  "vat": 28.8,
+  "total": 1639.3,
+  "status": "paid",
+  "received": 1639.3,
+  "bank_ids": [
+   "lar-bank-202610-0056"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1216.pdf"
+ },
+ {
+  "invoice": "LCR-1217",
+  "date": "2026-09-24",
+  "customer": "Corner Cup",
+  "net": 912.5,
+  "vat": 32.4,
+  "total": 944.9,
+  "status": "paid",
+  "received": 944.9,
+  "bank_ids": [
+   "lar-bank-202610-0051"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1217.pdf"
+ },
+ {
+  "invoice": "LCR-1218",
+  "date": "2026-09-25",
+  "customer": "Pilgrim Coffee House",
+  "net": 740.0,
+  "vat": 5.2,
+  "total": 745.2,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1218.pdf"
+ },
+ {
+  "invoice": "LCR-1219",
+  "date": "2026-09-26",
+  "customer": "Bramble & Bean Coffee",
+  "net": 1039.0,
+  "vat": 29.4,
+  "total": 1068.4,
+  "status": "paid",
+  "received": 1068.4,
+  "bank_ids": [
+   "lar-bank-202610-0058"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1219.pdf"
+ },
+ {
+  "invoice": "LCR-1221",
+  "date": "2026-09-28",
+  "customer": "Camberwell Corner Cafe",
+  "net": 608.0,
+  "vat": 0.0,
+  "total": 608.0,
+  "status": "paid",
+  "received": 608.0,
+  "bank_ids": [
+   "lar-bank-202610-0059"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1221.pdf"
+ },
+ {
+  "invoice": "LCR-1222",
+  "date": "2026-09-28",
+  "customer": "Larkspur Bakery & Coffee",
+  "net": 826.0,
+  "vat": 15.2,
+  "total": 841.2,
+  "status": "paid",
+  "received": 841.2,
+  "bank_ids": [
+   "lar-bank-202610-0061"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1222.pdf"
+ },
+ {
+  "invoice": "LCR-1223",
+  "date": "2026-09-28",
+  "customer": "Brockwell Bench Coffee",
+  "net": 662.5,
+  "vat": 10.4,
+  "total": 672.9,
+  "status": "paid",
+  "received": 672.9,
+  "bank_ids": [
+   "lar-bank-202611-0002"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1223.pdf"
+ },
+ {
+  "invoice": "LCR-1224",
+  "date": "2026-09-30",
+  "customer": "Pilgrim Coffee House",
+  "net": 693.0,
+  "vat": 0.0,
+  "total": 693.0,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1224.pdf"
+ },
+ {
+  "invoice": "LCR-1225",
+  "date": "2026-09-30",
+  "customer": "Clapham Common Pantry",
+  "net": 863.0,
+  "vat": 32.4,
+  "total": 895.4,
+  "status": "paid",
+  "received": 895.4,
+  "bank_ids": [
+   "lar-bank-202611-0003"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1225.pdf"
+ },
+ {
+  "invoice": "LCR-1226",
+  "date": "2026-10-01",
+  "customer": "Little Fern",
+  "net": 766.5,
+  "vat": 15.2,
+  "total": 781.7,
+  "status": "paid",
+  "received": 781.7,
+  "bank_ids": [
+   "lar-bank-202611-0004"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1226.pdf"
+ },
+ {
+  "invoice": "LCR-1227",
+  "date": "2026-10-02",
+  "customer": "Bramble & Bean Coffee",
+  "net": 1085.0,
+  "vat": 29.4,
+  "total": 1114.4,
+  "status": "paid",
+  "received": 1114.4,
+  "bank_ids": [
+   "lar-bank-202611-0008"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1227.pdf"
+ },
+ {
+  "invoice": "LCR-1228",
+  "date": "2026-10-03",
+  "customer": "Tulse Hill Roost",
+  "net": 882.5,
+  "vat": 19.0,
+  "total": 901.5,
+  "status": "paid",
+  "received": 901.5,
+  "bank_ids": [
+   "lar-bank-202611-0010"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1228.pdf"
+ },
+ {
+  "invoice": "LCR-1229",
+  "date": "2026-10-06",
+  "customer": "Little Fern",
+  "net": 1661.0,
+  "vat": 47.8,
+  "total": 1708.8,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1229.pdf"
+ },
+ {
+  "invoice": "LCR-1230",
+  "date": "2026-10-07",
+  "customer": "Larkspur Bakery & Coffee",
+  "net": 866.0,
+  "vat": 15.2,
+  "total": 881.2,
+  "status": "paid",
+  "received": 881.2,
+  "bank_ids": [
+   "lar-bank-202611-0016"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1230.pdf"
+ },
+ {
+  "invoice": "LCR-1231",
+  "date": "2026-10-08",
+  "customer": "Pilgrim Coffee House",
+  "net": 760.0,
+  "vat": 19.0,
+  "total": 779.0,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1231.pdf"
+ },
+ {
+  "invoice": "LCR-1232",
+  "date": "2026-10-09",
+  "customer": "Nunhead Steam Cafe",
+  "net": 745.5,
+  "vat": 28.8,
+  "total": 774.3,
+  "status": "paid",
+  "received": 774.3,
+  "bank_ids": [
+   "lar-bank-202611-0023"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1232.pdf"
+ },
+ {
+  "invoice": "LCR-1233",
+  "date": "2026-10-11",
+  "customer": "Clapham Common Pantry",
+  "net": 896.0,
+  "vat": 32.4,
+  "total": 928.4,
+  "status": "paid",
+  "received": 928.4,
+  "bank_ids": [
+   "lar-bank-202611-0033"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1233.pdf"
+ },
+ {
+  "invoice": "LCR-1234",
+  "date": "2026-10-12",
+  "customer": "Stockwell Stove Coffee",
+  "net": 567.0,
+  "vat": 0.0,
+  "total": 567.0,
+  "status": "paid",
+  "received": 567.0,
+  "bank_ids": [
+   "lar-bank-202611-0024"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1234.pdf"
+ },
+ {
+  "invoice": "LCR-1235",
+  "date": "2026-10-14",
+  "customer": "Peckham Rye Press",
+  "net": 618.0,
+  "vat": 10.4,
+  "total": 628.4,
+  "status": "paid",
+  "received": 628.4,
+  "bank_ids": [
+   "lar-bank-202611-0034"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1235.pdf"
+ },
+ {
+  "invoice": "LCR-1236",
+  "date": "2026-10-14",
+  "customer": "Herne Hill Kitchen",
+  "net": 773.5,
+  "vat": 28.8,
+  "total": 802.3,
+  "status": "paid",
+  "received": 802.3,
+  "bank_ids": [
+   "lar-bank-202611-0035"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1236.pdf"
+ },
+ {
+  "invoice": "LCR-1237",
+  "date": "2026-10-14",
+  "customer": "Tooting Bec Espresso",
+  "net": 548.5,
+  "vat": 0.0,
+  "total": 548.5,
+  "status": "paid",
+  "received": 548.5,
+  "bank_ids": [
+   "lar-bank-202611-0042"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1237.pdf"
+ },
+ {
+  "invoice": "LCR-1238",
+  "date": "2026-10-14",
+  "customer": "Pilgrim Coffee House",
+  "net": 1558.0,
+  "vat": 15.2,
+  "total": 1573.2,
+  "status": "paid",
+  "received": 1573.2,
+  "bank_ids": [
+   "lar-bank-202611-0036"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1238.pdf"
+ },
+ {
+  "invoice": "LCR-1239",
+  "date": "2026-10-16",
+  "customer": "Bramble & Bean Coffee",
+  "net": 486.0,
+  "vat": 0.0,
+  "total": 486.0,
+  "status": "mismatch",
+  "received": 468.0,
+  "bank_ids": [
+   "lar-bank-202611-0026"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1239.pdf"
+ },
+ {
+  "invoice": "LCR-1240",
+  "date": "2026-10-24",
+  "customer": "Little Fern",
+  "net": 743.0,
+  "vat": 0.0,
+  "total": 743.0,
+  "status": "paid",
+  "received": 743.0,
+  "bank_ids": [
+   "lar-bank-202611-0055"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1240.pdf"
+ },
+ {
+  "invoice": "LCR-1241",
+  "date": "2026-10-24",
+  "customer": "Bramble & Bean Coffee",
+  "net": 1106.0,
+  "vat": 32.4,
+  "total": 1138.4,
+  "status": "paid",
+  "received": 1138.4,
+  "bank_ids": [
+   "lar-bank-202611-0059"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1241.pdf"
+ },
+ {
+  "invoice": "LCR-1242",
+  "date": "2026-10-24",
+  "customer": "Tulse Hill Roost",
+  "net": 790.0,
+  "vat": 15.2,
+  "total": 805.2,
+  "status": "paid",
+  "received": 805.2,
+  "bank_ids": [
+   "lar-bank-202611-0052"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1242.pdf"
+ },
+ {
+  "invoice": "LCR-1243",
+  "date": "2026-10-24",
+  "customer": "Camberwell Corner Cafe",
+  "net": 807.0,
+  "vat": 19.0,
+  "total": 826.0,
+  "status": "paid",
+  "received": 826.0,
+  "bank_ids": [
+   "lar-bank-202611-0054"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1243.pdf"
+ },
+ {
+  "invoice": "LCR-1244",
+  "date": "2026-10-24",
+  "customer": "Larkspur Bakery & Coffee",
+  "net": 995.5,
+  "vat": 28.8,
+  "total": 1024.3,
+  "status": "paid",
+  "received": 1024.3,
+  "bank_ids": [
+   "lar-bank-202611-0056"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1244.pdf"
+ },
+ {
+  "invoice": "LCR-1245",
+  "date": "2026-10-24",
+  "customer": "Brockwell Bench Coffee",
+  "net": 812.5,
+  "vat": 32.4,
+  "total": 844.9,
+  "status": "paid",
+  "received": 844.9,
+  "bank_ids": [
+   "lar-bank-202611-0060"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1245.pdf"
+ },
+ {
+  "invoice": "LCR-1248",
+  "date": "2026-10-28",
+  "customer": "Stockwell Stove Coffee",
+  "net": 712.5,
+  "vat": 28.8,
+  "total": 741.3,
+  "status": "paid",
+  "received": 741.3,
+  "bank_ids": [
+   "lar-bank-202611-0069"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1248.pdf"
+ },
+ {
+  "invoice": "LCR-1249",
+  "date": "2026-10-29",
+  "customer": "Peckham Rye Press",
+  "net": 569.0,
+  "vat": 0.0,
+  "total": 569.0,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1249.pdf"
+ },
+ {
+  "invoice": "LCR-1250",
+  "date": "2026-10-29",
+  "customer": "Herne Hill Kitchen",
+  "net": 689.0,
+  "vat": 15.2,
+  "total": 704.2,
+  "status": "paid",
+  "received": 704.2,
+  "bank_ids": [
+   "lar-bank-202611-0070"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1250.pdf"
+ },
+ {
+  "invoice": "LCR-1251",
+  "date": "2026-10-29",
+  "customer": "Tooting Bec Espresso",
+  "net": 585.0,
+  "vat": 10.4,
+  "total": 595.4,
+  "status": "paid",
+  "received": 595.4,
+  "bank_ids": [
+   "lar-bank-202611-0071"
+  ],
+  "file": "clients/larkhall/sales-invoices/LCR-1251.pdf"
+ },
+ {
+  "invoice": "LCR-1252",
+  "date": "2026-11-01",
+  "customer": "Camberwell Corner Cafe",
+  "net": 965.0,
+  "vat": 29.4,
+  "total": 994.4,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1252.pdf"
+ },
+ {
+  "invoice": "LCR-1253",
+  "date": "2026-11-06",
+  "customer": "Larkspur Bakery & Coffee",
+  "net": 1098.5,
+  "vat": 28.8,
+  "total": 1127.3,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1253.pdf"
+ },
+ {
+  "invoice": "LCR-1254",
+  "date": "2026-11-11",
+  "customer": "Brockwell Bench Coffee",
+  "net": 730.0,
+  "vat": 0.0,
+  "total": 730.0,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1254.pdf"
+ },
+ {
+  "invoice": "LCR-1255",
+  "date": "2026-11-16",
+  "customer": "Nunhead Steam Cafe",
+  "net": 824.0,
+  "vat": 15.2,
+  "total": 839.2,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1255.pdf"
+ },
+ {
+  "invoice": "LCR-1256",
+  "date": "2026-11-21",
+  "customer": "Clapham Common Pantry",
+  "net": 944.0,
+  "vat": 10.4,
+  "total": 954.4,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1256.pdf"
+ },
+ {
+  "invoice": "LCR-1257",
+  "date": "2026-11-21",
+  "customer": "Stockwell Stove Coffee",
+  "net": 644.5,
+  "vat": 0.0,
+  "total": 644.5,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1257.pdf"
+ },
+ {
+  "invoice": "LCR-1258",
+  "date": "2026-11-21",
+  "customer": "Peckham Rye Press",
+  "net": 816.0,
+  "vat": 32.4,
+  "total": 848.4,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1258.pdf"
+ },
+ {
+  "invoice": "LCR-1259",
+  "date": "2026-11-21",
+  "customer": "Herne Hill Kitchen",
+  "net": 765.0,
+  "vat": 15.2,
+  "total": 780.2,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1259.pdf"
+ },
+ {
+  "invoice": "LCR-1260",
+  "date": "2026-11-21",
+  "customer": "Tooting Bec Espresso",
+  "net": 610.5,
+  "vat": 0.0,
+  "total": 610.5,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1260.pdf"
+ },
+ {
+  "invoice": "LCR-1261",
+  "date": "2026-11-21",
+  "customer": "Pilgrim Coffee House",
+  "net": 2201.0,
+  "vat": 47.8,
+  "total": 2248.8,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1261.pdf"
+ },
+ {
+  "invoice": "LCR-1262",
+  "date": "2026-11-21",
+  "customer": "Corner Cup",
+  "net": 1201.5,
+  "vat": 51.4,
+  "total": 1252.9,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1262.pdf"
+ },
+ {
+  "invoice": "LCR-1263",
+  "date": "2026-11-21",
+  "customer": "Little Fern",
+  "net": 845.0,
+  "vat": 19.0,
+  "total": 864.0,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1263.pdf"
+ },
+ {
+  "invoice": "LCR-1264",
+  "date": "2026-11-21",
+  "customer": "Bramble & Bean Coffee",
+  "net": 1291.0,
+  "vat": 29.4,
+  "total": 1320.4,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1264.pdf"
+ },
+ {
+  "invoice": "LCR-1265",
+  "date": "2026-11-21",
+  "customer": "Tulse Hill Roost",
+  "net": 1110.0,
+  "vat": 47.8,
+  "total": 1157.8,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1265.pdf"
+ },
+ {
+  "invoice": "LCR-1266",
+  "date": "2026-11-21",
+  "customer": "Camberwell Corner Cafe",
+  "net": 750.5,
+  "vat": 0.0,
+  "total": 750.5,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1266.pdf"
+ },
+ {
+  "invoice": "LCR-1267",
+  "date": "2026-11-21",
+  "customer": "Larkspur Bakery & Coffee",
+  "net": 1128.0,
+  "vat": 15.2,
+  "total": 1143.2,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1267.pdf"
+ },
+ {
+  "invoice": "LCR-1268",
+  "date": "2026-11-21",
+  "customer": "Brockwell Bench Coffee",
+  "net": 810.0,
+  "vat": 10.4,
+  "total": 820.4,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1268.pdf"
+ },
+ {
+  "invoice": "LCR-1269",
+  "date": "2026-11-21",
+  "customer": "Nunhead Steam Cafe",
+  "net": 664.0,
+  "vat": 0.0,
+  "total": 664.0,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1269.pdf"
+ },
+ {
+  "invoice": "LCR-1270",
+  "date": "2026-11-21",
+  "customer": "Clapham Common Pantry",
+  "net": 1096.0,
+  "vat": 32.4,
+  "total": 1128.4,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1270.pdf"
+ },
+ {
+  "invoice": "LCR-1271",
+  "date": "2026-11-21",
+  "customer": "Stockwell Stove Coffee",
+  "net": 704.0,
+  "vat": 15.2,
+  "total": 719.2,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1271.pdf"
+ },
+ {
+  "invoice": "LCR-1272",
+  "date": "2026-11-21",
+  "customer": "Peckham Rye Press",
+  "net": 610.5,
+  "vat": 0.0,
+  "total": 610.5,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1272.pdf"
+ },
+ {
+  "invoice": "LCR-1274",
+  "date": "2026-11-26",
+  "customer": "Tooting Bec Espresso",
+  "net": 776.5,
+  "vat": 32.4,
+  "total": 808.9,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1274.pdf"
+ },
+ {
+  "invoice": "LCR-1275",
+  "date": "2026-11-27",
+  "customer": "Pilgrim Coffee House",
+  "net": 1660.5,
+  "vat": 0.0,
+  "total": 1660.5,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1275.pdf"
+ },
+ {
+  "invoice": "LCR-1276",
+  "date": "2026-11-27",
+  "customer": "Corner Cup",
+  "net": 1056.0,
+  "vat": 10.4,
+  "total": 1066.4,
+  "status": "unpaid",
+  "received": 0.0,
+  "bank_ids": [],
+  "file": "clients/larkhall/sales-invoices/LCR-1276.pdf"
+ }
+]

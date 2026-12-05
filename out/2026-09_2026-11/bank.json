@@ -1,0 +1,5154 @@
+[
+ {
+  "id": "lar-bank-202609-0002",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 2
+  },
+  "date": "2026-09-01",
+  "description": "PILGRIM COFFEE HOUSE LCR-1178",
+  "counterparty": "Pilgrim Coffee House",
+  "amount": 1839.9,
+  "currency": "GBP",
+  "amount_gbp": 1839.9,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0003",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 3
+  },
+  "date": "2026-09-01",
+  "description": "CORNER CUP LCR-1179",
+  "counterparty": "Corner Cup",
+  "amount": 1201.7,
+  "currency": "GBP",
+  "amount_gbp": 1201.7,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0004",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 4
+  },
+  "date": "2026-09-01",
+  "description": "VOLT & CO VC-2026-08",
+  "counterparty": "Volt & Co",
+  "amount": -372.0,
+  "currency": "GBP",
+  "amount_gbp": -372.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0005",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 5
+  },
+  "date": "2026-09-01",
+  "description": "BREWLINE EQUIPMENT LTD BE-3981",
+  "counterparty": "Brewline Equipment Ltd",
+  "amount": -228.0,
+  "currency": "GBP",
+  "amount_gbp": -228.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0006",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 6
+  },
+  "date": "2026-09-01",
+  "description": "KEANE & KEITH KK-2026-0801",
+  "counterparty": "Keane & Keith",
+  "amount": -456.0,
+  "currency": "GBP",
+  "amount_gbp": -456.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0007",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 7
+  },
+  "date": "2026-09-01",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 695.41,
+  "currency": "GBP",
+  "amount_gbp": 695.41,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0008",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 8
+  },
+  "date": "2026-09-01",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 303.0,
+  "currency": "GBP",
+  "amount_gbp": 303.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0009",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 9
+  },
+  "date": "2026-09-01",
+  "description": "STOCKWELL ARCHES LTD RENT",
+  "counterparty": "Stockwell Arches Ltd",
+  "amount": -2200.0,
+  "currency": "GBP",
+  "amount_gbp": -2200.0,
+  "type": "rent",
+  "documents": [],
+  "category": "rent",
+  "explained_by": [
+   {
+    "text": "Rent, Stockwell Arches (exempt, landlord not opted to tax)",
+    "record": "lar-bank-202609-0009-rent"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0010",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 10
+  },
+  "date": "2026-09-02",
+  "description": "LITTLE FERN LCR-1180",
+  "counterparty": "Little Fern",
+  "amount": 917.8,
+  "currency": "GBP",
+  "amount_gbp": 917.8,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0011",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 11
+  },
+  "date": "2026-09-02",
+  "description": "SOUTHBANK ROASTER SPAR SRS-2026-08",
+  "counterparty": "Southbank Roaster Spar Srs-2026-08",
+  "amount": -114.0,
+  "currency": "GBP",
+  "amount_gbp": -114.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0012",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 12
+  },
+  "date": "2026-09-03",
+  "description": "TULSE HILL ROOST LCR-1182",
+  "counterparty": "Tulse Hill Roost Lcr-1182",
+  "amount": 1101.4,
+  "currency": "GBP",
+  "amount_gbp": 1101.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0013",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 13
+  },
+  "date": "2026-09-04",
+  "description": "BRAMBLE & BEAN COFFEE LCR-1181",
+  "counterparty": "Bramble & Bean Coffee Lcr-1181",
+  "amount": 1122.6,
+  "currency": "GBP",
+  "amount_gbp": 1122.6,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0014",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 14
+  },
+  "date": "2026-09-04",
+  "description": "MERTON HYGIENE SUPPLIE MHS-2026-08",
+  "counterparty": "Merton Hygiene Supplie Mhs-2026-08",
+  "amount": -78.0,
+  "currency": "GBP",
+  "amount_gbp": -78.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0015",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 15
+  },
+  "date": "2026-09-04",
+  "description": "CARD 1234 SUPPLIES ONLINE",
+  "counterparty": "Supplies Online",
+  "amount": -58.8,
+  "currency": "GBP",
+  "amount_gbp": -58.8,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "Supplies Online VAT receipt (pdf)",
+    "record": "lar-rcpt-receipt_supplies_0904"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0016",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 16
+  },
+  "date": "2026-09-04",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1765.8,
+  "currency": "GBP",
+  "amount_gbp": 1765.8,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20260904a: \u00a31800.00 sales (36 charges) - \u00a30 refunds - \u00a334.20 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0017",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 17
+  },
+  "date": "2026-09-05",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202609-0017-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0018",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 18
+  },
+  "date": "2026-09-07",
+  "description": "CAMBERWELL CORNER CAFE LCR-1183",
+  "counterparty": "Camberwell Corner Cafe Lcr-1183",
+  "amount": 1056.2,
+  "currency": "GBP",
+  "amount_gbp": 1056.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0019",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 19
+  },
+  "date": "2026-09-07",
+  "description": "LARKSPUR BAKERY & COFF LCR-1184",
+  "counterparty": "Larkspur Bakery & Coff Lcr-1184",
+  "amount": 900.8,
+  "currency": "GBP",
+  "amount_gbp": 900.8,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0020",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 20
+  },
+  "date": "2026-09-07",
+  "description": "BLUEBELL COFFEE IMPORT BCI-5482",
+  "counterparty": "Bluebell Coffee Imports Ltd",
+  "amount": -8400.0,
+  "currency": "GBP",
+  "amount_gbp": -8400.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0021",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 21
+  },
+  "date": "2026-09-07",
+  "description": "THAMESIDE CARD SERVICES",
+  "counterparty": "Thameside Card Services",
+  "amount": -1488.0,
+  "currency": "GBP",
+  "amount_gbp": -1488.0,
+  "type": "card_payment",
+  "documents": [],
+  "category": "card_bill",
+  "explained_by": [
+   {
+    "text": "Credit card settlement: the underlying spend is taken from the card statement and receipts"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0022",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 22
+  },
+  "date": "2026-09-07",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 695.9,
+  "currency": "GBP",
+  "amount_gbp": 695.9,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-09-05: \u00a3708.30 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3708.30 card sales 2026-09-05",
+    "record": "lar-bank-202609-0022-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0023",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 23
+  },
+  "date": "2026-09-08",
+  "description": "NUNHEAD STEAM CAFE LCR-1186",
+  "counterparty": "Nunhead Steam Cafe Lcr-1186",
+  "amount": 808.4,
+  "currency": "GBP",
+  "amount_gbp": 808.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0024",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 24
+  },
+  "date": "2026-09-08",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 303.0,
+  "currency": "GBP",
+  "amount_gbp": 303.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-09-05, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0025",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 25
+  },
+  "date": "2026-09-09",
+  "description": "PRESSMARK PACKAGING LT PM-2026-0810",
+  "counterparty": "Pressmark Packaging Ltd",
+  "amount": -1092.0,
+  "currency": "GBP",
+  "amount_gbp": -1092.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0026",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 26
+  },
+  "date": "2026-09-09",
+  "description": "DASHLINE COURIERS DL-UK-202608",
+  "counterparty": "Dashline Couriers",
+  "amount": -264.0,
+  "currency": "GBP",
+  "amount_gbp": -264.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0027",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 27
+  },
+  "date": "2026-09-09",
+  "description": "DASHLINE COURIERS DL-EXP-202608",
+  "counterparty": "Dashline Couriers",
+  "amount": -185.0,
+  "currency": "GBP",
+  "amount_gbp": -185.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0028",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 28
+  },
+  "date": "2026-09-10",
+  "description": "BROCKWELL BENCH COFFEE LCR-1185",
+  "counterparty": "Brockwell Bench Coffee Lcr-1185",
+  "amount": 780.6,
+  "currency": "GBP",
+  "amount_gbp": 780.6,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0029",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 29
+  },
+  "date": "2026-09-10",
+  "description": "CLAPHAM COMMON PANTRY LCR-1187",
+  "counterparty": "Clapham Common Pantry Lcr-1187",
+  "amount": 991.7,
+  "currency": "GBP",
+  "amount_gbp": 991.7,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0030",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 30
+  },
+  "date": "2026-09-11",
+  "description": "CARD 1234 BRIXTON ICE & DAIRY",
+  "counterparty": "Brixton Ice & Dairy",
+  "amount": -44.0,
+  "currency": "GBP",
+  "amount_gbp": -44.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "BRIXTON ICE & DAIRY receipt (ocr)",
+    "record": "lar-rcpt-IMG_4558"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0031",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 31
+  },
+  "date": "2026-09-11",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1781.56,
+  "currency": "GBP",
+  "amount_gbp": 1781.56,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20260911a: \u00a31816.00 sales (36 charges) - \u00a30 refunds - \u00a334.44 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0032",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 32
+  },
+  "date": "2026-09-12",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202609-0032-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0033",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 33
+  },
+  "date": "2026-09-14",
+  "description": "STOCKWELL STOVE COFFEE LCR-1188",
+  "counterparty": "Stockwell Stove Coffee Lcr-1188",
+  "amount": 696.8,
+  "currency": "GBP",
+  "amount_gbp": 696.8,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0034",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 34
+  },
+  "date": "2026-09-14",
+  "description": "HERNE HILL KITCHEN LCR-1190",
+  "counterparty": "Herne Hill Kitchen Lcr-1190",
+  "amount": 815.9,
+  "currency": "GBP",
+  "amount_gbp": 815.9,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0035",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 35
+  },
+  "date": "2026-09-14",
+  "description": "MERIDIAN GREEN COFFE MGC-2026-0815",
+  "counterparty": "Meridian Green Coffee",
+  "amount": -7340.27,
+  "currency": "GBP",
+  "amount_gbp": -7340.27,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0036",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 36
+  },
+  "date": "2026-09-14",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 684.21,
+  "currency": "GBP",
+  "amount_gbp": 684.21,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-09-12: \u00a3696.40 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3696.40 card sales 2026-09-12",
+    "record": "lar-bank-202609-0036-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0037",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 37
+  },
+  "date": "2026-09-14",
+  "description": "INTL PAY FEE MERIDIAN GREEN C",
+  "counterparty": "Meridian Green Coffee",
+  "amount": -9.5,
+  "currency": "GBP",
+  "amount_gbp": -9.5,
+  "type": "purchase",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "INTL PAY FEE MERIDIAN GREEN C",
+    "record": "lar-bank-202609-0037-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0038",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 38
+  },
+  "date": "2026-09-15",
+  "description": "PECKHAM RYE PRESS LCR-1189",
+  "counterparty": "Peckham Rye Press Lcr-1189",
+  "amount": 636.1,
+  "currency": "GBP",
+  "amount_gbp": 636.1,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0039",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 39
+  },
+  "date": "2026-09-15",
+  "description": "TOOTING BEC ESPRESSO LCR-1191",
+  "counterparty": "Tooting Bec Espresso Lcr-1191",
+  "amount": 782.7,
+  "currency": "GBP",
+  "amount_gbp": 782.7,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0040",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 40
+  },
+  "date": "2026-09-15",
+  "description": "BREWLINE EQUIPMENT LTD BE-4102",
+  "counterparty": "Brewline Equipment Ltd",
+  "amount": -4800.0,
+  "currency": "GBP",
+  "amount_gbp": -4800.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Brewline Equipment Ltd BE-4102: Mahlkonig EK43S Industrial Bulk Grinder (Serial BL-88412) + Installation",
+    "record": "lar-bill-BE-4102"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0041",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 41
+  },
+  "date": "2026-09-15",
+  "description": "ALDERWAY BUSINESS FIN",
+  "counterparty": "Alderway Business Finance Ltd",
+  "amount": -600.0,
+  "currency": "GBP",
+  "amount_gbp": -600.0,
+  "type": "loan",
+  "documents": [],
+  "category": "loan",
+  "explained_by": [
+   {
+    "text": "Loan repayment: outside the scope / exempt interest"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0042",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 42
+  },
+  "date": "2026-09-15",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 298.0,
+  "currency": "GBP",
+  "amount_gbp": 298.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-09-12, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0043",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 43
+  },
+  "date": "2026-09-17",
+  "description": "ALTIPLANO COFFEE TRA ACT-2026-0818",
+  "counterparty": "Altiplano Coffee Traders",
+  "amount": -5093.25,
+  "currency": "GBP",
+  "amount_gbp": -5093.25,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0044",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 44
+  },
+  "date": "2026-09-17",
+  "description": "INTL PAY FEE ALTIPLANO COFFEE",
+  "counterparty": "Altiplano Coffee Traders",
+  "amount": -9.5,
+  "currency": "GBP",
+  "amount_gbp": -9.5,
+  "type": "purchase",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "INTL PAY FEE ALTIPLANO COFFEE",
+    "record": "lar-bank-202609-0044-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0045",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 45
+  },
+  "date": "2026-09-18",
+  "description": "PILGRIM COFFEE HOUSE LCR-1192",
+  "counterparty": "Pilgrim Coffee House",
+  "amount": 1584.3,
+  "currency": "GBP",
+  "amount_gbp": 1584.3,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0046",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 46
+  },
+  "date": "2026-09-18",
+  "description": "LITTLE FERN LCR-1194",
+  "counterparty": "Little Fern",
+  "amount": 948.4,
+  "currency": "GBP",
+  "amount_gbp": 948.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0047",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 47
+  },
+  "date": "2026-09-18",
+  "description": "MERTON HYGIENE SUPPLIE MHS-2026-091",
+  "counterparty": "Merton Hygiene Supplie Mhs-2026-091",
+  "amount": -98.4,
+  "currency": "GBP",
+  "amount_gbp": -98.4,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Merton Hygiene Supplies Ltd MHS-2026-091: Food-Safe Roastery Sanitiser & Coffee Oil Remover",
+    "record": "lar-bill-MHS-2026-091"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0048",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 48
+  },
+  "date": "2026-09-18",
+  "description": "CARD 1234 PETROL STATION BRIXTON",
+  "counterparty": "Petrol Station Brixton",
+  "amount": -76.8,
+  "currency": "GBP",
+  "amount_gbp": -76.8,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "PETROL STATION BRIXTON receipt (ocr)",
+    "record": "lar-rcpt-IMG_4559"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0049",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 49
+  },
+  "date": "2026-09-18",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1765.8,
+  "currency": "GBP",
+  "amount_gbp": 1765.8,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20260918a: \u00a31800.00 sales (36 charges) - \u00a30 refunds - \u00a334.20 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0050",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 50
+  },
+  "date": "2026-09-19",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202609-0050-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0051",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 51
+  },
+  "date": "2026-09-21",
+  "description": "CORNER CUP LCR-1193",
+  "counterparty": "Corner Cup",
+  "amount": 902.6,
+  "currency": "GBP",
+  "amount_gbp": 902.6,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0052",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 52
+  },
+  "date": "2026-09-21",
+  "description": "BRAMBLE & BEAN COFFEE LCR-1195",
+  "counterparty": "Bramble & Bean Coffee Lcr-1195",
+  "amount": 1176.7,
+  "currency": "GBP",
+  "amount_gbp": 1176.7,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0053",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 53
+  },
+  "date": "2026-09-21",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 687.46,
+  "currency": "GBP",
+  "amount_gbp": 687.46,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-09-19: \u00a3699.70 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3699.70 card sales 2026-09-19",
+    "record": "lar-bank-202609-0053-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0054",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 54
+  },
+  "date": "2026-09-22",
+  "description": "HMRC PAYE NIC",
+  "counterparty": "HMRC",
+  "amount": -673.12,
+  "currency": "GBP",
+  "amount_gbp": -673.12,
+  "type": "tax",
+  "documents": [],
+  "category": "hmrc_paye",
+  "explained_by": [
+   {
+    "text": "PAYE/NIC payment to HMRC: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0055",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 55
+  },
+  "date": "2026-09-22",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 299.0,
+  "currency": "GBP",
+  "amount_gbp": 299.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-09-19, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0056",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 56
+  },
+  "date": "2026-09-23",
+  "description": "TULSE HILL ROOST LCR-1196",
+  "counterparty": "Tulse Hill Roost Lcr-1196",
+  "amount": 824.8,
+  "currency": "GBP",
+  "amount_gbp": 824.8,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0057",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 57
+  },
+  "date": "2026-09-23",
+  "description": "LARKSPUR BAKERY & COFF LCR-1198",
+  "counterparty": "Larkspur Bakery & Coff Lcr-1198",
+  "amount": 1054.4,
+  "currency": "GBP",
+  "amount_gbp": 1054.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0058",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 58
+  },
+  "date": "2026-09-23",
+  "description": "SOUTHBANK ROASTER SPAR SRS-2026-091",
+  "counterparty": "Southbank Roaster Spar Srs-2026-091",
+  "amount": -162.0,
+  "currency": "GBP",
+  "amount_gbp": -162.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Southbank Roaster Spares Ltd SRS-2026-091: Cooling Tray Agitator Bearing & Belt",
+    "record": "lar-bill-SRS-2026-091"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0059",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 59
+  },
+  "date": "2026-09-24",
+  "description": "HALFMOON COFFEE BAR LCR-1200 LESS 7.00 FEE",
+  "counterparty": "Halfmoon Coffee Bar",
+  "amount": 2864.27,
+  "currency": "GBP",
+  "amount_gbp": 2864.27,
+  "type": "sale",
+  "documents": [],
+  "category": "export",
+  "explained_by": [
+   {
+    "text": "International receipt fee deducted: HALFMOON COFFEE BAR LCR-1200 LESS 7.00 FEE",
+    "record": "lar-bank-202609-0059-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0060",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 60
+  },
+  "date": "2026-09-24",
+  "description": "NORTHFOLD LABELS NF-8812",
+  "counterparty": "Northfold Labels",
+  "amount": -324.0,
+  "currency": "GBP",
+  "amount_gbp": -324.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Northfold Labels NF-8812: Roll-Fed Blend Labels - Arch Rival & Stockwell Sunrise (6,000)",
+    "record": "lar-bill-NF-8812"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0061",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 61
+  },
+  "date": "2026-09-25",
+  "description": "CAMBERWELL CORNER CAFE LCR-1197",
+  "counterparty": "Camberwell Corner Cafe Lcr-1197",
+  "amount": 801.6,
+  "currency": "GBP",
+  "amount_gbp": 801.6,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0062",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 62
+  },
+  "date": "2026-09-25",
+  "description": "CARD 1234 ROYAL MAIL POST OFFICE",
+  "counterparty": "Royal Mail Post Office",
+  "amount": -42.5,
+  "currency": "GBP",
+  "amount_gbp": -42.5,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "ROYAL MAIL POST OFFICE receipt (ocr)",
+    "record": "lar-rcpt-IMG_4560"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0063",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 63
+  },
+  "date": "2026-09-25",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1781.56,
+  "currency": "GBP",
+  "amount_gbp": 1781.56,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20260925a: \u00a31816.00 sales (36 charges) - \u00a30 refunds - \u00a334.44 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0064",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 64
+  },
+  "date": "2026-09-26",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202609-0064-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0065",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 65
+  },
+  "date": "2026-09-28",
+  "description": "BROCKWELL BENCH COFFEE LCR-1199",
+  "counterparty": "Brockwell Bench Coffee Lcr-1199",
+  "amount": 908.2,
+  "currency": "GBP",
+  "amount_gbp": 908.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Settles a document dated outside this period (debtor/creditor movement, no VAT effect here)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0066",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 66
+  },
+  "date": "2026-09-28",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 677.53,
+  "currency": "GBP",
+  "amount_gbp": 677.53,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-09-26: \u00a3689.60 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3689.60 card sales 2026-09-26",
+    "record": "lar-bank-202609-0066-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0067",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 67
+  },
+  "date": "2026-09-29",
+  "description": "CARD 1234 CLAPHAM HARDWARE",
+  "counterparty": "Clapham Hardware",
+  "amount": -54.0,
+  "currency": "GBP",
+  "amount_gbp": -54.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CLAPHAM HARDWARE receipt (ocr)",
+    "record": "lar-rcpt-IMG_4561"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0068",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 68
+  },
+  "date": "2026-09-29",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 295.0,
+  "currency": "GBP",
+  "amount_gbp": 295.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-09-26, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0069",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 69
+  },
+  "date": "2026-09-30",
+  "description": "KEANE & KEITH KK-2026-0901",
+  "counterparty": "Keane & Keith",
+  "amount": -456.0,
+  "currency": "GBP",
+  "amount_gbp": -456.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Keane & Keith KK-2026-0901: Monthly Bookkeeping, Payroll & Advisory Retainer (September 2026)",
+    "record": "lar-bill-KK-2026-0901"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0070",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 70
+  },
+  "date": "2026-09-30",
+  "description": "JOEL MENSAH SALARY",
+  "counterparty": "Joel Mensah Salary",
+  "amount": -1985.44,
+  "currency": "GBP",
+  "amount_gbp": -1985.44,
+  "type": "purchase",
+  "documents": [],
+  "category": "payroll",
+  "explained_by": [
+   {
+    "text": "Wages: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0071",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 71
+  },
+  "date": "2026-09-30",
+  "description": "ANA SOUSA SALARY",
+  "counterparty": "Ana Sousa Salary",
+  "amount": -1841.44,
+  "currency": "GBP",
+  "amount_gbp": -1841.44,
+  "type": "purchase",
+  "documents": [],
+  "category": "payroll",
+  "explained_by": [
+   {
+    "text": "Wages: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202609-0072",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-09.csv",
+   "row": 72
+  },
+  "date": "2026-09-30",
+  "description": "MONTHLY ACCOUNT FEE",
+  "counterparty": "Thameside Bank",
+  "amount": -8.5,
+  "currency": "GBP",
+  "amount_gbp": -8.5,
+  "type": "fee",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "MONTHLY ACCOUNT FEE",
+    "record": "lar-bank-202609-0072-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0002",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 2
+  },
+  "date": "2026-10-01",
+  "description": "VOLT & CO VC-2026-09",
+  "counterparty": "Volt & Co",
+  "amount": -402.0,
+  "currency": "GBP",
+  "amount_gbp": -402.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Volt & Co VC-2026-09: Commercial Electricity & Gas Supply - Arch 7 (September 2026)",
+    "record": "lar-bill-VC-2026-09"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0003",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 3
+  },
+  "date": "2026-10-01",
+  "description": "STOCKWELL ARCHES LTD RENT",
+  "counterparty": "Stockwell Arches Ltd",
+  "amount": -2200.0,
+  "currency": "GBP",
+  "amount_gbp": -2200.0,
+  "type": "rent",
+  "documents": [],
+  "category": "rent",
+  "explained_by": [
+   {
+    "text": "Rent, Stockwell Arches (exempt, landlord not opted to tax)",
+    "record": "lar-bank-202610-0003-rent"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0004",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 4
+  },
+  "date": "2026-10-01",
+  "description": "HARBOURSIDE INS HBI-COM-2026",
+  "counterparty": "Harbourside Insurance",
+  "amount": -1800.0,
+  "currency": "GBP",
+  "amount_gbp": -1800.0,
+  "type": "insurance",
+  "documents": [],
+  "category": "insurance",
+  "explained_by": [
+   {
+    "text": "Insurance: exempt (IPT is not VAT)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0005",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 5
+  },
+  "date": "2026-10-02",
+  "description": "TOOTING BEC ESPRESSO LCR-1201",
+  "counterparty": "Tooting Bec Espresso Lcr-1201",
+  "amount": 701.9,
+  "currency": "GBP",
+  "amount_gbp": 701.9,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1201 (Tooting Bec Espresso, \u00a3701.90)",
+    "record": "LCR-1201"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0006",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 6
+  },
+  "date": "2026-10-02",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1801.06,
+  "currency": "GBP",
+  "amount_gbp": 1801.06,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261002a: \u00a31836.00 sales (37 charges) - \u00a30 refunds - \u00a334.94 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0007",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 7
+  },
+  "date": "2026-10-03",
+  "description": "CARD 1234 LONDON DIRECT ONLINE",
+  "counterparty": "London Direct Online",
+  "amount": -84.0,
+  "currency": "GBP",
+  "amount_gbp": -84.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "FLAG: Debit card spend with no receipt",
+    "flag": "flag-lar-bank-202610-0007"
+   }
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "lar-bank-202610-0008",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 8
+  },
+  "date": "2026-10-03",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202610-0008-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0009",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 9
+  },
+  "date": "2026-10-05",
+  "description": "PILGRIM COFFEE HOUSE LCR-1202",
+  "counterparty": "Pilgrim Coffee House",
+  "amount": 1568.2,
+  "currency": "GBP",
+  "amount_gbp": 1568.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1202 (Pilgrim Coffee House, \u00a31568.20)",
+    "record": "LCR-1202"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0010",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 10
+  },
+  "date": "2026-10-05",
+  "description": "THAMESIDE CARD SERVICES",
+  "counterparty": "Thameside Card Services",
+  "amount": -2718.19,
+  "currency": "GBP",
+  "amount_gbp": -2718.19,
+  "type": "card_payment",
+  "documents": [],
+  "category": "card_bill",
+  "explained_by": [
+   {
+    "text": "Credit card settlement: the underlying spend is taken from the card statement and receipts"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0011",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 11
+  },
+  "date": "2026-10-05",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 675.76,
+  "currency": "GBP",
+  "amount_gbp": 675.76,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-10-03: \u00a3687.80 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3687.80 card sales 2026-10-03",
+    "record": "lar-bank-202610-0011-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0012",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 12
+  },
+  "date": "2026-10-06",
+  "description": "CORNER CUP LCR-1203",
+  "counterparty": "Corner Cup",
+  "amount": 746.0,
+  "currency": "GBP",
+  "amount_gbp": 746.0,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1203 (Corner Cup, \u00a3746.00)",
+    "record": "LCR-1203"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0013",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 13
+  },
+  "date": "2026-10-06",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 294.0,
+  "currency": "GBP",
+  "amount_gbp": 294.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-10-03, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0014",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 14
+  },
+  "date": "2026-10-07",
+  "description": "BLUEBELL COFFEE IMPORT BCI-5478",
+  "counterparty": "Bluebell Coffee Imports Ltd",
+  "amount": -6080.0,
+  "currency": "GBP",
+  "amount_gbp": -6080.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Bluebell Coffee Imports Ltd BCI-5478: Colombia Huila Washed Excelso Green Coffee",
+    "record": "lar-bill-BCI-5478"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0015",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 15
+  },
+  "date": "2026-10-09",
+  "description": "LITTLE FERN LCR-1204",
+  "counterparty": "Little Fern",
+  "amount": 946.3,
+  "currency": "GBP",
+  "amount_gbp": 946.3,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1204 (Little Fern, \u00a3946.30)",
+    "record": "LCR-1204"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0016",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 16
+  },
+  "date": "2026-10-09",
+  "description": "DASHLINE COURIERS DL-UK-202609",
+  "counterparty": "Dashline Couriers",
+  "amount": -294.0,
+  "currency": "GBP",
+  "amount_gbp": -294.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Dashline Couriers DL-UK-202609: UK Wholesale & Online Subscription Parcels (September 2026)",
+    "record": "lar-bill-DL-UK-202609"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0017",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 17
+  },
+  "date": "2026-10-09",
+  "description": "DASHLINE COURIERS DL-EXP-202609",
+  "counterparty": "Dashline Couriers",
+  "amount": -190.0,
+  "currency": "GBP",
+  "amount_gbp": -190.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Dashline Couriers DL-EXP-202609: International Air Export Freight - Halfmoon Coffee Bar, Brooklyn NY",
+    "record": "lar-bill-DL-EXP-202609"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0018",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 18
+  },
+  "date": "2026-10-09",
+  "description": "CARD 1234 SUPPLIES ONLINE",
+  "counterparty": "Supplies Online",
+  "amount": -72.0,
+  "currency": "GBP",
+  "amount_gbp": -72.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "Supplies Online VAT receipt (pdf)",
+    "record": "lar-rcpt-receipt_supplies_1009"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0019",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 19
+  },
+  "date": "2026-10-09",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1775.45,
+  "currency": "GBP",
+  "amount_gbp": 1775.45,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261009a: \u00a31810.00 sales (37 charges) - \u00a30 refunds - \u00a334.55 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0020",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 20
+  },
+  "date": "2026-10-10",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202610-0020-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0021",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 21
+  },
+  "date": "2026-10-12",
+  "description": "TULSE HILL ROOST LCR-1206",
+  "counterparty": "Tulse Hill Roost Lcr-1206",
+  "amount": 770.0,
+  "currency": "GBP",
+  "amount_gbp": 770.0,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1206 (Tulse Hill Roost, \u00a3770.00)",
+    "record": "LCR-1206"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0022",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 22
+  },
+  "date": "2026-10-12",
+  "description": "PRESSMARK PACKAGING LT PM-2026-0912",
+  "counterparty": "Pressmark Packaging Ltd",
+  "amount": -1092.0,
+  "currency": "GBP",
+  "amount_gbp": -1092.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Pressmark Packaging Ltd PM-2026-0912: 1 kg Matte Kraft Valve Coffee Bags (per 1,000)",
+    "record": "lar-bill-PM-2026-0912"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0023",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 23
+  },
+  "date": "2026-10-12",
+  "description": "HMRC VAT",
+  "counterparty": "HMRC",
+  "amount": -1532.17,
+  "currency": "GBP",
+  "amount_gbp": -1532.17,
+  "type": "tax",
+  "documents": [],
+  "category": "hmrc_vat",
+  "explained_by": [
+   {
+    "text": "VAT payment to HMRC (balance sheet)"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0024",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 24
+  },
+  "date": "2026-10-12",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 682.74,
+  "currency": "GBP",
+  "amount_gbp": 682.74,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-10-10: \u00a3694.90 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3694.90 card sales 2026-10-10",
+    "record": "lar-bank-202610-0024-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0025",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 25
+  },
+  "date": "2026-10-13",
+  "description": "CAMBERWELL CORNER CAFE LCR-1207",
+  "counterparty": "Camberwell Corner Cafe Lcr-1207",
+  "amount": 821.4,
+  "currency": "GBP",
+  "amount_gbp": 821.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1207 (Camberwell Corner Cafe, \u00a3821.40)",
+    "record": "LCR-1207"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0026",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 26
+  },
+  "date": "2026-10-13",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 297.0,
+  "currency": "GBP",
+  "amount_gbp": 297.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-10-10, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0027",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 27
+  },
+  "date": "2026-10-15",
+  "description": "MERIDIAN GREEN COFFE MGC-2026-0915",
+  "counterparty": "Meridian Green Coffee",
+  "amount": -4889.09,
+  "currency": "GBP",
+  "amount_gbp": -4889.09,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Meridian Green Coffee MGC-2026-0915: Ethiopia Guji Grade 1 Green Coffee (648 kg lot, 0% VAT) ($6480.00 @ 1.3554 HMRC Sep 2026)",
+    "record": "lar-bill-MGC-2026-0915"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0028",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 28
+  },
+  "date": "2026-10-15",
+  "description": "INTL PAY FEE MERIDIAN GREEN C",
+  "counterparty": "Meridian Green Coffee",
+  "amount": -9.5,
+  "currency": "GBP",
+  "amount_gbp": -9.5,
+  "type": "purchase",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "INTL PAY FEE MERIDIAN GREEN C",
+    "record": "lar-bank-202610-0028-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0029",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 29
+  },
+  "date": "2026-10-15",
+  "description": "ALDERWAY BUSINESS FIN",
+  "counterparty": "Alderway Business Finance Ltd",
+  "amount": -600.0,
+  "currency": "GBP",
+  "amount_gbp": -600.0,
+  "type": "loan",
+  "documents": [],
+  "category": "loan",
+  "explained_by": [
+   {
+    "text": "Loan repayment: outside the scope / exempt interest"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0030",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 30
+  },
+  "date": "2026-10-16",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1734.7,
+  "currency": "GBP",
+  "amount_gbp": 1734.7,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261016a: \u00a31860.00 sales (37 charges) - \u00a370.00 refunds - \u00a355.30 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0031",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 31
+  },
+  "date": "2026-10-17",
+  "description": "CARD 1234 BRIXTON ICE & DAIRY",
+  "counterparty": "Brixton Ice & Dairy",
+  "amount": -39.0,
+  "currency": "GBP",
+  "amount_gbp": -39.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "BRIXTON ICE \u00a2 DAIRY receipt (ocr)",
+    "record": "lar-rcpt-IMG_4563"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0032",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 32
+  },
+  "date": "2026-10-17",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202610-0032-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0033",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 33
+  },
+  "date": "2026-10-19",
+  "description": "LARKSPUR BAKERY & COFF LCR-1208",
+  "counterparty": "Larkspur Bakery & Coff Lcr-1208",
+  "amount": 942.3,
+  "currency": "GBP",
+  "amount_gbp": 942.3,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1208 (Larkspur Bakery & Coffee, \u00a3942.30)",
+    "record": "LCR-1208"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0034",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 34
+  },
+  "date": "2026-10-19",
+  "description": "BROCKWELL BENCH COFFEE LCR-1209",
+  "counterparty": "Brockwell Bench Coffee Lcr-1209",
+  "amount": 587.5,
+  "currency": "GBP",
+  "amount_gbp": 587.5,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1209 (Brockwell Bench Coffee, \u00a3587.50)",
+    "record": "LCR-1209"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0035",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 35
+  },
+  "date": "2026-10-19",
+  "description": "ALTIPLANO COFFEE TRA ACT-2026-0918",
+  "counterparty": "Altiplano Coffee Traders",
+  "amount": -6337.71,
+  "currency": "GBP",
+  "amount_gbp": -6337.71,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Altiplano Coffee Traders ACT-2026-0918: Brazil Cerrado Natural Green Coffee (960 kg) ($8400.00 @ 1.3554 HMRC Sep 2026)",
+    "record": "lar-bill-ACT-2026-0918"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0036",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 36
+  },
+  "date": "2026-10-19",
+  "description": "INTL PAY FEE ALTIPLANO COFFEE",
+  "counterparty": "Altiplano Coffee Traders",
+  "amount": -9.5,
+  "currency": "GBP",
+  "amount_gbp": -9.5,
+  "type": "purchase",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "INTL PAY FEE ALTIPLANO COFFEE",
+    "record": "lar-bank-202610-0036-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0037",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 37
+  },
+  "date": "2026-10-19",
+  "description": "MERTON HYGIENE SUPPLIE MHS-2026-101",
+  "counterparty": "Merton Hygiene Supplie Mhs-2026-101",
+  "amount": -112.8,
+  "currency": "GBP",
+  "amount_gbp": -112.8,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Merton Hygiene Supplies Ltd MHS-2026-101: Commercial Descaler, Blue Roll & Nitrile Gloves",
+    "record": "lar-bill-MHS-2026-101"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0038",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 38
+  },
+  "date": "2026-10-19",
+  "description": "D OKONJO REF THANKS",
+  "counterparty": "D Okonjo Ref Thanks",
+  "amount": -400.0,
+  "currency": "GBP",
+  "amount_gbp": -400.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "other",
+  "explained_by": [
+   {
+    "text": "FLAG: not explained",
+    "flag": "flag-lar-bank-202610-0038"
+   }
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "lar-bank-202610-0039",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 39
+  },
+  "date": "2026-10-19",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 713.49,
+  "currency": "GBP",
+  "amount_gbp": 713.49,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-10-17: \u00a3726.20 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3726.20 card sales 2026-10-17",
+    "record": "lar-bank-202610-0039-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0040",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 40
+  },
+  "date": "2026-10-20",
+  "description": "PECKHAM RYE PRESS LCR-1213",
+  "counterparty": "Peckham Rye Press Lcr-1213",
+  "amount": 722.4,
+  "currency": "GBP",
+  "amount_gbp": 722.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1213 (Peckham Rye Press, \u00a3722.40)",
+    "record": "LCR-1213"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0041",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 41
+  },
+  "date": "2026-10-20",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 311.0,
+  "currency": "GBP",
+  "amount_gbp": 311.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-10-17, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0042",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 42
+  },
+  "date": "2026-10-21",
+  "description": "NUNHEAD STEAM CAFE LCR-1210",
+  "counterparty": "Nunhead Steam Cafe Lcr-1210",
+  "amount": 615.2,
+  "currency": "GBP",
+  "amount_gbp": 615.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1210 (Nunhead Steam Cafe, \u00a3615.20)",
+    "record": "LCR-1210"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0043",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 43
+  },
+  "date": "2026-10-21",
+  "description": "SOUTHBANK ROASTER SPAR SRS-2026-101",
+  "counterparty": "Southbank Roaster Spar Srs-2026-101",
+  "amount": -192.0,
+  "currency": "GBP",
+  "amount_gbp": -192.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Southbank Roaster Spares Ltd SRS-2026-101: Afterburner Igniter Electrode & Seals",
+    "record": "lar-bill-SRS-2026-101"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0044",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 44
+  },
+  "date": "2026-10-22",
+  "description": "CLAPHAM COMMON PANTRY LCR-1211",
+  "counterparty": "Clapham Common Pantry Lcr-1211",
+  "amount": 759.4,
+  "currency": "GBP",
+  "amount_gbp": 759.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1211 (Clapham Common Pantry, \u00a3759.40)",
+    "record": "LCR-1211"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0045",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 45
+  },
+  "date": "2026-10-22",
+  "description": "NORTHFOLD LABELS NF-8841",
+  "counterparty": "Northfold Labels",
+  "amount": -342.0,
+  "currency": "GBP",
+  "amount_gbp": -342.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Northfold Labels NF-8841: Roll-Fed Thermal Coffee Labels - Autumn Single Origins (6,500)",
+    "record": "lar-bill-NF-8841"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0046",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 46
+  },
+  "date": "2026-10-22",
+  "description": "HMRC PAYE NIC",
+  "counterparty": "HMRC",
+  "amount": -673.12,
+  "currency": "GBP",
+  "amount_gbp": -673.12,
+  "type": "tax",
+  "documents": [],
+  "category": "hmrc_paye",
+  "explained_by": [
+   {
+    "text": "PAYE/NIC payment to HMRC: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0047",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 47
+  },
+  "date": "2026-10-23",
+  "description": "STOCKWELL STOVE COFFEE LCR-1212",
+  "counterparty": "Stockwell Stove Coffee Lcr-1212",
+  "amount": 507.5,
+  "currency": "GBP",
+  "amount_gbp": 507.5,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1212 (Stockwell Stove Coffee, \u00a3507.50)",
+    "record": "LCR-1212"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0048",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 48
+  },
+  "date": "2026-10-23",
+  "description": "CARD 1234 PETROL STATION CLAPHAM",
+  "counterparty": "Petrol Station Clapham",
+  "amount": -81.6,
+  "currency": "GBP",
+  "amount_gbp": -81.6,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "PETROL STATION CLAPHAM receipt (ocr)",
+    "record": "lar-rcpt-IMG_4564"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0049",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 49
+  },
+  "date": "2026-10-23",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1820.76,
+  "currency": "GBP",
+  "amount_gbp": 1820.76,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261023a: \u00a31856.00 sales (37 charges) - \u00a30 refunds - \u00a335.24 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0050",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 50
+  },
+  "date": "2026-10-24",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202610-0050-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0051",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 51
+  },
+  "date": "2026-10-26",
+  "description": "CORNER CUP LCR-1217",
+  "counterparty": "Corner Cup",
+  "amount": 944.9,
+  "currency": "GBP",
+  "amount_gbp": 944.9,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1217 (Corner Cup, \u00a3944.90)",
+    "record": "LCR-1217"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0052",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 52
+  },
+  "date": "2026-10-26",
+  "description": "BREWLINE EQUIPMENT LTD BE-4198",
+  "counterparty": "Brewline Equipment Ltd",
+  "amount": -288.0,
+  "currency": "GBP",
+  "amount_gbp": -288.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Brewline Equipment Ltd BE-4198: Scheduled Cafe Espresso Machine Boiler Descale (3 client sites)",
+    "record": "lar-bill-BE-4198"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0053",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 53
+  },
+  "date": "2026-10-26",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 689.81,
+  "currency": "GBP",
+  "amount_gbp": 689.81,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-10-24: \u00a3702.10 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3702.10 card sales 2026-10-24",
+    "record": "lar-bank-202610-0053-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0054",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 54
+  },
+  "date": "2026-10-27",
+  "description": "TOOTING BEC ESPRESSO LCR-1215",
+  "counterparty": "Tooting Bec Espresso Lcr-1215",
+  "amount": 491.0,
+  "currency": "GBP",
+  "amount_gbp": 491.0,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1215 (Tooting Bec Espresso, \u00a3491.00)",
+    "record": "LCR-1215"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0055",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 55
+  },
+  "date": "2026-10-27",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 300.0,
+  "currency": "GBP",
+  "amount_gbp": 300.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-10-24, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0056",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 56
+  },
+  "date": "2026-10-28",
+  "description": "PILGRIM COFFEE HOUSE LCR-1216",
+  "counterparty": "Pilgrim Coffee House",
+  "amount": 1639.3,
+  "currency": "GBP",
+  "amount_gbp": 1639.3,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1216 (Pilgrim Coffee House, \u00a31639.30)",
+    "record": "LCR-1216"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0057",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 57
+  },
+  "date": "2026-10-28",
+  "description": "HALFMOON COFFEE BAR LCR-1220 LESS 7.00 FEE",
+  "counterparty": "Halfmoon Coffee Bar",
+  "amount": 2921.69,
+  "currency": "GBP",
+  "amount_gbp": 2921.69,
+  "type": "sale",
+  "documents": [],
+  "category": "export",
+  "explained_by": [
+   {
+    "text": "Export invoice LCR-1220: $4000.00 less \u00a37.00 wire fee",
+    "record": null
+   },
+   {
+    "text": "International receipt fee deducted: HALFMOON COFFEE BAR LCR-1220 LESS 7.00 FEE",
+    "record": "lar-bank-202610-0057-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0058",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 58
+  },
+  "date": "2026-10-29",
+  "description": "BRAMBLE & BEAN COFFEE LCR-1219",
+  "counterparty": "Bramble & Bean Coffee Lcr-1219",
+  "amount": 1068.4,
+  "currency": "GBP",
+  "amount_gbp": 1068.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1219 (Bramble & Bean Coffee, \u00a31068.40)",
+    "record": "LCR-1219"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0059",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 59
+  },
+  "date": "2026-10-29",
+  "description": "CAMBERWELL CORNER CAFE LCR-1221",
+  "counterparty": "Camberwell Corner Cafe Lcr-1221",
+  "amount": 608.0,
+  "currency": "GBP",
+  "amount_gbp": 608.0,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1221 (Camberwell Corner Cafe, \u00a3608.00)",
+    "record": "LCR-1221"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0060",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 60
+  },
+  "date": "2026-10-29",
+  "description": "CARD 1234 STOCKWELL COFFEE TOOLS",
+  "counterparty": "Stockwell Coffee Tools",
+  "amount": -64.8,
+  "currency": "GBP",
+  "amount_gbp": -64.8,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "FLAG: Debit card spend with no receipt",
+    "flag": "flag-lar-bank-202610-0060"
+   }
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "lar-bank-202610-0061",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 61
+  },
+  "date": "2026-10-30",
+  "description": "LARKSPUR BAKERY & COFF LCR-1222",
+  "counterparty": "Larkspur Bakery & Coff Lcr-1222",
+  "amount": 841.2,
+  "currency": "GBP",
+  "amount_gbp": 841.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1222 (Larkspur Bakery & Coffee, \u00a3841.20)",
+    "record": "LCR-1222"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0062",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 62
+  },
+  "date": "2026-10-30",
+  "description": "KEANE & KEITH KK-2026-1001",
+  "counterparty": "Keane & Keith",
+  "amount": -456.0,
+  "currency": "GBP",
+  "amount_gbp": -456.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Keane & Keith KK-2026-1001: Monthly Bookkeeping, Payroll & Advisory Retainer (October 2026)",
+    "record": "lar-bill-KK-2026-1001"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0063",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 63
+  },
+  "date": "2026-10-30",
+  "description": "STOCKWELL ARCHES LTD SA-MAINT-202610",
+  "counterparty": "Stockwell Arches Ltd",
+  "amount": -180.0,
+  "currency": "GBP",
+  "amount_gbp": -180.0,
+  "type": "rent",
+  "documents": [],
+  "category": "rent",
+  "explained_by": [
+   {
+    "text": "Stockwell Arches Ltd SA-MAINT-202610: Arch 7 Yard Gate & Loading Bay Gutter Recharge (Exempt service charge)",
+    "record": "lar-bill-SA-MAINT-202610"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0064",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 64
+  },
+  "date": "2026-10-30",
+  "description": "JOEL MENSAH SALARY",
+  "counterparty": "Joel Mensah Salary",
+  "amount": -1985.44,
+  "currency": "GBP",
+  "amount_gbp": -1985.44,
+  "type": "purchase",
+  "documents": [],
+  "category": "payroll",
+  "explained_by": [
+   {
+    "text": "Wages: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0065",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 65
+  },
+  "date": "2026-10-30",
+  "description": "ANA SOUSA SALARY",
+  "counterparty": "Ana Sousa Salary",
+  "amount": -1841.44,
+  "currency": "GBP",
+  "amount_gbp": -1841.44,
+  "type": "purchase",
+  "documents": [],
+  "category": "payroll",
+  "explained_by": [
+   {
+    "text": "Wages: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0066",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 66
+  },
+  "date": "2026-10-30",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1816.82,
+  "currency": "GBP",
+  "amount_gbp": 1816.82,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261030a: \u00a31852.00 sales (37 charges) - \u00a30 refunds - \u00a335.18 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0067",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 67
+  },
+  "date": "2026-10-30",
+  "description": "MONTHLY ACCOUNT FEE",
+  "counterparty": "Thameside Bank",
+  "amount": -8.5,
+  "currency": "GBP",
+  "amount_gbp": -8.5,
+  "type": "fee",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "MONTHLY ACCOUNT FEE",
+    "record": "lar-bank-202610-0067-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202610-0068",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-10.csv",
+   "row": 68
+  },
+  "date": "2026-10-31",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202610-0068-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0002",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 2
+  },
+  "date": "2026-11-02",
+  "description": "BROCKWELL BENCH COFFEE LCR-1223",
+  "counterparty": "Brockwell Bench Coffee Lcr-1223",
+  "amount": 672.9,
+  "currency": "GBP",
+  "amount_gbp": 672.9,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1223 (Brockwell Bench Coffee, \u00a3672.90)",
+    "record": "LCR-1223"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0003",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 3
+  },
+  "date": "2026-11-02",
+  "description": "CLAPHAM COMMON PANTRY LCR-1225",
+  "counterparty": "Clapham Common Pantry Lcr-1225",
+  "amount": 895.4,
+  "currency": "GBP",
+  "amount_gbp": 895.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1225 (Clapham Common Pantry, \u00a3895.40)",
+    "record": "LCR-1225"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0004",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 4
+  },
+  "date": "2026-11-02",
+  "description": "LITTLE FERN LCR-1226",
+  "counterparty": "Little Fern",
+  "amount": 781.7,
+  "currency": "GBP",
+  "amount_gbp": 781.7,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1226 (Little Fern, \u00a3781.70)",
+    "record": "LCR-1226"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0005",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 5
+  },
+  "date": "2026-11-02",
+  "description": "VOLT & CO VC-2026-10",
+  "counterparty": "Volt & Co",
+  "amount": -438.0,
+  "currency": "GBP",
+  "amount_gbp": -438.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Volt & Co VC-2026-10: Commercial Electricity & Gas Supply - Arch 7 (October 2026)",
+    "record": "lar-bill-VC-2026-10"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0006",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 6
+  },
+  "date": "2026-11-02",
+  "description": "STOCKWELL ARCHES LTD RENT",
+  "counterparty": "Stockwell Arches Ltd",
+  "amount": -2200.0,
+  "currency": "GBP",
+  "amount_gbp": -2200.0,
+  "type": "rent",
+  "documents": [],
+  "category": "rent",
+  "explained_by": [
+   {
+    "text": "Rent, Stockwell Arches (exempt, landlord not opted to tax)",
+    "record": "lar-bank-202611-0006-rent"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0007",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 7
+  },
+  "date": "2026-11-02",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 690.5,
+  "currency": "GBP",
+  "amount_gbp": 690.5,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-10-31: \u00a3702.80 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3702.80 card sales 2026-10-31",
+    "record": "lar-bank-202611-0007-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0008",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 8
+  },
+  "date": "2026-11-03",
+  "description": "BRAMBLE & BEAN COFFEE LCR-1227",
+  "counterparty": "Bramble & Bean Coffee Lcr-1227",
+  "amount": 1114.4,
+  "currency": "GBP",
+  "amount_gbp": 1114.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1227 (Bramble & Bean Coffee, \u00a31114.40)",
+    "record": "LCR-1227"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0009",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 9
+  },
+  "date": "2026-11-03",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 301.0,
+  "currency": "GBP",
+  "amount_gbp": 301.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-10-31, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0010",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 10
+  },
+  "date": "2026-11-05",
+  "description": "TULSE HILL ROOST LCR-1228",
+  "counterparty": "Tulse Hill Roost Lcr-1228",
+  "amount": 901.5,
+  "currency": "GBP",
+  "amount_gbp": 901.5,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1228 (Tulse Hill Roost, \u00a3901.50)",
+    "record": "LCR-1228"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0011",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 11
+  },
+  "date": "2026-11-05",
+  "description": "BLUEBELL COFFEE IMPORT BCI-5512",
+  "counterparty": "Bluebell Coffee Imports Ltd",
+  "amount": -3600.0,
+  "currency": "GBP",
+  "amount_gbp": -3600.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Bluebell Coffee Imports Ltd BCI-5512: Colombia Huila Washed Excelso Green Coffee",
+    "record": "lar-bill-BCI-5512"
+   },
+   {
+    "text": "FLAG: Bill BCI-5512 charges VAT on zero-rated green coffee",
+    "flag": "flag-zr-vat-BCI-5512"
+   }
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "lar-bank-202611-0012",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 12
+  },
+  "date": "2026-11-05",
+  "description": "THAMESIDE CARD SERVICES",
+  "counterparty": "Thameside Card Services",
+  "amount": -3185.19,
+  "currency": "GBP",
+  "amount_gbp": -3185.19,
+  "type": "card_payment",
+  "documents": [],
+  "category": "card_bill",
+  "explained_by": [
+   {
+    "text": "Credit card settlement: the underlying spend is taken from the card statement and receipts"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0013",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 13
+  },
+  "date": "2026-11-06",
+  "description": "CARD 1234 SUPPLIES ONLINE",
+  "counterparty": "Supplies Online",
+  "amount": -138.0,
+  "currency": "GBP",
+  "amount_gbp": -138.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "Supplies Online VAT receipt (pdf)",
+    "record": "lar-rcpt-receipt_supplies_1106"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0014",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 14
+  },
+  "date": "2026-11-06",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1828.64,
+  "currency": "GBP",
+  "amount_gbp": 1828.64,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261106a: \u00a31864.00 sales (37 charges) - \u00a30 refunds - \u00a335.36 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0015",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 15
+  },
+  "date": "2026-11-07",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202611-0015-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0016",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 16
+  },
+  "date": "2026-11-09",
+  "description": "LARKSPUR BAKERY & COFF LCR-1230",
+  "counterparty": "Larkspur Bakery & Coff Lcr-1230",
+  "amount": 881.2,
+  "currency": "GBP",
+  "amount_gbp": 881.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1230 (Larkspur Bakery & Coffee, \u00a3881.20)",
+    "record": "LCR-1230"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0017",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 17
+  },
+  "date": "2026-11-09",
+  "description": "PILGRIM COFFEE HOUSE REMITTANCE",
+  "counterparty": "Pilgrim Coffee House",
+  "amount": 2217.2,
+  "currency": "GBP",
+  "amount_gbp": 2217.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale_unreferenced",
+  "explained_by": [
+   {
+    "text": "FLAG: Customer receipt with no invoice number",
+    "flag": "flag-lar-bank-202611-0017"
+   }
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "lar-bank-202611-0018",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 18
+  },
+  "date": "2026-11-09",
+  "description": "NORTHFOLD LABELS NF-8865",
+  "counterparty": "Northfold Labels",
+  "amount": -372.0,
+  "currency": "GBP",
+  "amount_gbp": -372.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Northfold Labels NF-8865: Winter Star Christmas Blend Metallic Foil Labels (5,000)",
+    "record": "lar-bill-NF-8865"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0019",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 19
+  },
+  "date": "2026-11-09",
+  "description": "DASHLINE COURIERS DL-UK-202610",
+  "counterparty": "Dashline Couriers",
+  "amount": -330.0,
+  "currency": "GBP",
+  "amount_gbp": -330.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Dashline Couriers DL-UK-202610: UK Wholesale & Online Subscription Parcels (October 2026)",
+    "record": "lar-bill-DL-UK-202610"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0020",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 20
+  },
+  "date": "2026-11-09",
+  "description": "DASHLINE COURIERS DL-EXP-202610",
+  "counterparty": "Dashline Couriers",
+  "amount": -195.0,
+  "currency": "GBP",
+  "amount_gbp": -195.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Dashline Couriers DL-EXP-202610: International Air Export Freight - Halfmoon Coffee Bar, Brooklyn NY",
+    "record": "lar-bill-DL-EXP-202610"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0021",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 21
+  },
+  "date": "2026-11-09",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 697.57,
+  "currency": "GBP",
+  "amount_gbp": 697.57,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-11-07: \u00a3710.00 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3710.00 card sales 2026-11-07",
+    "record": "lar-bank-202611-0021-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0022",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 22
+  },
+  "date": "2026-11-10",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 304.0,
+  "currency": "GBP",
+  "amount_gbp": 304.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-11-07, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0023",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 23
+  },
+  "date": "2026-11-11",
+  "description": "NUNHEAD STEAM CAFE LCR-1232",
+  "counterparty": "Nunhead Steam Cafe Lcr-1232",
+  "amount": 774.3,
+  "currency": "GBP",
+  "amount_gbp": 774.3,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1232 (Nunhead Steam Cafe, \u00a3774.30)",
+    "record": "LCR-1232"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0024",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 24
+  },
+  "date": "2026-11-12",
+  "description": "STOCKWELL STOVE COFFEE LCR-1234",
+  "counterparty": "Stockwell Stove Coffee Lcr-1234",
+  "amount": 567.0,
+  "currency": "GBP",
+  "amount_gbp": 567.0,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1234 (Stockwell Stove Coffee, \u00a3567.00)",
+    "record": "LCR-1234"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0025",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 25
+  },
+  "date": "2026-11-12",
+  "description": "CARD 1234 BRIXTON ICE & DAIRY",
+  "counterparty": "Brixton Ice & Dairy",
+  "amount": -52.0,
+  "currency": "GBP",
+  "amount_gbp": -52.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "BRIXTON ICE & DAIRY receipt (ocr)",
+    "record": "lar-rcpt-IMG_4567"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0026",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 26
+  },
+  "date": "2026-11-13",
+  "description": "BRAMBLE & BEAN COFFEE LCR-1239",
+  "counterparty": "Bramble & Bean Coffee Lcr-1239",
+  "amount": 468.0,
+  "currency": "GBP",
+  "amount_gbp": 468.0,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1239 (Bramble & Bean Coffee, \u00a3486.00)",
+    "record": "LCR-1239"
+   },
+   {
+    "text": "FLAG: Receipt for LCR-1239 differs from the invoice total",
+    "flag": "flag-pay-LCR-1239"
+   }
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "lar-bank-202611-0027",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 27
+  },
+  "date": "2026-11-13",
+  "description": "MERIDIAN GREEN COFFE MGC-2026-1014",
+  "counterparty": "Meridian Green Coffee",
+  "amount": -11367.94,
+  "currency": "GBP",
+  "amount_gbp": -11367.94,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Meridian Green Coffee MGC-2026-1014: Colombia Huila & Christmas Blend Green Coffee Lot (1,500 kg) ($15000.00 @ 1.3456 HMRC Oct 2026)",
+    "record": "lar-bill-MGC-2026-1014"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0028",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 28
+  },
+  "date": "2026-11-13",
+  "description": "INTL PAY FEE MERIDIAN GREEN C",
+  "counterparty": "Meridian Green Coffee",
+  "amount": -9.5,
+  "currency": "GBP",
+  "amount_gbp": -9.5,
+  "type": "purchase",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "INTL PAY FEE MERIDIAN GREEN C",
+    "record": "lar-bank-202611-0028-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0029",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 29
+  },
+  "date": "2026-11-13",
+  "description": "PRESSMARK PACKAGING LT PM-2026-1018",
+  "counterparty": "Pressmark Packaging Ltd",
+  "amount": -1284.0,
+  "currency": "GBP",
+  "amount_gbp": -1284.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Pressmark Packaging Ltd PM-2026-1018: 1 kg Matte Kraft Valve Coffee Bags (per 1,000)",
+    "record": "lar-bill-PM-2026-1018"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0030",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 30
+  },
+  "date": "2026-11-13",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 1914.92,
+  "currency": "GBP",
+  "amount_gbp": 1914.92,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261113a: \u00a31952.00 sales (39 charges) - \u00a30 refunds - \u00a337.08 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0031",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 31
+  },
+  "date": "2026-11-14",
+  "description": "CASH WITHDRAWAL ATM BRIXTON",
+  "counterparty": "Cash Withdrawal",
+  "amount": -300.0,
+  "currency": "GBP",
+  "amount_gbp": -300.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_withdrawal",
+  "explained_by": [
+   {
+    "text": "FLAG: not explained",
+    "flag": "flag-lar-bank-202611-0031"
+   }
+  ],
+  "status": "flagged"
+ },
+ {
+  "id": "lar-bank-202611-0032",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 32
+  },
+  "date": "2026-11-14",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202611-0032-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0033",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 33
+  },
+  "date": "2026-11-16",
+  "description": "CLAPHAM COMMON PANTRY LCR-1233",
+  "counterparty": "Clapham Common Pantry Lcr-1233",
+  "amount": 928.4,
+  "currency": "GBP",
+  "amount_gbp": 928.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1233 (Clapham Common Pantry, \u00a3928.40)",
+    "record": "LCR-1233"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0034",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 34
+  },
+  "date": "2026-11-16",
+  "description": "PECKHAM RYE PRESS LCR-1235",
+  "counterparty": "Peckham Rye Press Lcr-1235",
+  "amount": 628.4,
+  "currency": "GBP",
+  "amount_gbp": 628.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1235 (Peckham Rye Press, \u00a3628.40)",
+    "record": "LCR-1235"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0035",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 35
+  },
+  "date": "2026-11-16",
+  "description": "HERNE HILL KITCHEN LCR-1236",
+  "counterparty": "Herne Hill Kitchen Lcr-1236",
+  "amount": 802.3,
+  "currency": "GBP",
+  "amount_gbp": 802.3,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1236 (Herne Hill Kitchen, \u00a3802.30)",
+    "record": "LCR-1236"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0036",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 36
+  },
+  "date": "2026-11-16",
+  "description": "PILGRIM COFFEE HOUSE LCR-1238",
+  "counterparty": "Pilgrim Coffee House",
+  "amount": 1573.2,
+  "currency": "GBP",
+  "amount_gbp": 1573.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1238 (Pilgrim Coffee House, \u00a31573.20)",
+    "record": "LCR-1238"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0037",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 37
+  },
+  "date": "2026-11-16",
+  "description": "ALTIPLANO COFFEE TRA ACT-2026-1016",
+  "counterparty": "Altiplano Coffee Traders",
+  "amount": -7775.67,
+  "currency": "GBP",
+  "amount_gbp": -7775.67,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Altiplano Coffee Traders ACT-2026-1016: Brazil Cerrado & Decaf Green Coffee Lot (1,140 kg) ($10260.00 @ 1.3456 HMRC Oct 2026)",
+    "record": "lar-bill-ACT-2026-1016"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0038",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 38
+  },
+  "date": "2026-11-16",
+  "description": "INTL PAY FEE ALTIPLANO COFFEE",
+  "counterparty": "Altiplano Coffee Traders",
+  "amount": -9.5,
+  "currency": "GBP",
+  "amount_gbp": -9.5,
+  "type": "purchase",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "INTL PAY FEE ALTIPLANO COFFEE",
+    "record": "lar-bank-202611-0038-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0039",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 39
+  },
+  "date": "2026-11-16",
+  "description": "MERTON HYGIENE SUPPLIE MHS-2026-111",
+  "counterparty": "Merton Hygiene Supplie Mhs-2026-111",
+  "amount": -105.6,
+  "currency": "GBP",
+  "amount_gbp": -105.6,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Merton Hygiene Supplies Ltd MHS-2026-111: Market Stall Hygiene Kit & Insulated Flask Cleaners",
+    "record": "lar-bill-MHS-2026-111"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0040",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 40
+  },
+  "date": "2026-11-16",
+  "description": "ALDERWAY BUSINESS FIN",
+  "counterparty": "Alderway Business Finance Ltd",
+  "amount": -600.0,
+  "currency": "GBP",
+  "amount_gbp": -600.0,
+  "type": "loan",
+  "documents": [],
+  "category": "loan",
+  "explained_by": [
+   {
+    "text": "Loan repayment: outside the scope / exempt interest"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0041",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 41
+  },
+  "date": "2026-11-16",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 705.43,
+  "currency": "GBP",
+  "amount_gbp": 705.43,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-11-14: \u00a3718.00 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3718.00 card sales 2026-11-14",
+    "record": "lar-bank-202611-0041-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0042",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 42
+  },
+  "date": "2026-11-17",
+  "description": "TOOTING BEC ESPRESSO LCR-1237",
+  "counterparty": "Tooting Bec Espresso Lcr-1237",
+  "amount": 548.5,
+  "currency": "GBP",
+  "amount_gbp": 548.5,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1237 (Tooting Bec Espresso, \u00a3548.50)",
+    "record": "LCR-1237"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0043",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 43
+  },
+  "date": "2026-11-17",
+  "description": "SOUTHBANK ROASTER SPAR SRS-2026-111",
+  "counterparty": "Southbank Roaster Spar Srs-2026-111",
+  "amount": -138.0,
+  "currency": "GBP",
+  "amount_gbp": -138.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Southbank Roaster Spares Ltd SRS-2026-111: Impulse Bag Sealer Heating Elements (4-pack)",
+    "record": "lar-bill-SRS-2026-111"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0044",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 44
+  },
+  "date": "2026-11-17",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 307.0,
+  "currency": "GBP",
+  "amount_gbp": 307.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-11-14, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0045",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 45
+  },
+  "date": "2026-11-18",
+  "description": "PRESSMARK PACKAGING LT PM-2026-1104",
+  "counterparty": "Pressmark Packaging Ltd",
+  "amount": -849.6,
+  "currency": "GBP",
+  "amount_gbp": -849.6,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Pressmark Packaging Ltd PM-2026-1104: 250 g Matte Kraft Valve Coffee Bags - Christmas Run (per 1,000)",
+    "record": "lar-bill-PM-2026-1104"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0046",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 46
+  },
+  "date": "2026-11-20",
+  "description": "CARD 1234 PETROL STATION CLAPHAM",
+  "counterparty": "Petrol Station Clapham",
+  "amount": -84.0,
+  "currency": "GBP",
+  "amount_gbp": -84.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "PETROL STATION CLAPHAM receipt (ocr)",
+    "record": "lar-rcpt-IMG_4568"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0047",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 47
+  },
+  "date": "2026-11-20",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 2001.2,
+  "currency": "GBP",
+  "amount_gbp": 2001.2,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261120a: \u00a32040.00 sales (41 charges) - \u00a30 refunds - \u00a338.80 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0048",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 48
+  },
+  "date": "2026-11-21",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202611-0048-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0049",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 49
+  },
+  "date": "2026-11-23",
+  "description": "HMRC PAYE NIC",
+  "counterparty": "HMRC",
+  "amount": -673.12,
+  "currency": "GBP",
+  "amount_gbp": -673.12,
+  "type": "tax",
+  "documents": [],
+  "category": "hmrc_paye",
+  "explained_by": [
+   {
+    "text": "PAYE/NIC payment to HMRC: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0050",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 50
+  },
+  "date": "2026-11-23",
+  "description": "CARD 1234 ROYAL MAIL POST OFFICE",
+  "counterparty": "Royal Mail Post Office",
+  "amount": -56.0,
+  "currency": "GBP",
+  "amount_gbp": -56.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "ROYAL MAIL POST OFFICE receipt (ocr)",
+    "record": "lar-rcpt-IMG_4569"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0051",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 51
+  },
+  "date": "2026-11-23",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 674.98,
+  "currency": "GBP",
+  "amount_gbp": 674.98,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-11-21: \u00a3687.00 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3687.00 card sales 2026-11-21",
+    "record": "lar-bank-202611-0051-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0052",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 52
+  },
+  "date": "2026-11-24",
+  "description": "TULSE HILL ROOST LCR-1242",
+  "counterparty": "Tulse Hill Roost Lcr-1242",
+  "amount": 805.2,
+  "currency": "GBP",
+  "amount_gbp": 805.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1242 (Tulse Hill Roost, \u00a3805.20)",
+    "record": "LCR-1242"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0053",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 53
+  },
+  "date": "2026-11-24",
+  "description": "CASH DEPOSIT BRANCH MARKET",
+  "counterparty": "Cash Deposit",
+  "amount": 294.0,
+  "currency": "GBP",
+  "amount_gbp": 294.0,
+  "type": "cash",
+  "documents": [],
+  "category": "cash_deposit",
+  "explained_by": [
+   {
+    "text": "Cash tin from market 2026-11-21, split in that day's card ratio",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0054",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 54
+  },
+  "date": "2026-11-25",
+  "description": "CAMBERWELL CORNER CAFE LCR-1243",
+  "counterparty": "Camberwell Corner Cafe Lcr-1243",
+  "amount": 826.0,
+  "currency": "GBP",
+  "amount_gbp": 826.0,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1243 (Camberwell Corner Cafe, \u00a3826.00)",
+    "record": "LCR-1243"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0055",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 55
+  },
+  "date": "2026-11-26",
+  "description": "LITTLE FERN LCR-1240",
+  "counterparty": "Little Fern",
+  "amount": 743.0,
+  "currency": "GBP",
+  "amount_gbp": 743.0,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1240 (Little Fern, \u00a3743.00)",
+    "record": "LCR-1240"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0056",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 56
+  },
+  "date": "2026-11-26",
+  "description": "LARKSPUR BAKERY & COFF LCR-1244",
+  "counterparty": "Larkspur Bakery & Coff Lcr-1244",
+  "amount": 1024.3,
+  "currency": "GBP",
+  "amount_gbp": 1024.3,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1244 (Larkspur Bakery & Coffee, \u00a31024.30)",
+    "record": "LCR-1244"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0057",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 57
+  },
+  "date": "2026-11-26",
+  "description": "HALFMOON COFFEE BAR LCR-1246 LESS 7.00 FEE",
+  "counterparty": "Halfmoon Coffee Bar",
+  "amount": 3008.37,
+  "currency": "GBP",
+  "amount_gbp": 3008.37,
+  "type": "sale",
+  "documents": [],
+  "category": "export",
+  "explained_by": [
+   {
+    "text": "Export invoice LCR-1246: $4100.00 less \u00a37.00 wire fee",
+    "record": null
+   },
+   {
+    "text": "International receipt fee deducted: HALFMOON COFFEE BAR LCR-1246 LESS 7.00 FEE",
+    "record": "lar-bank-202611-0057-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0058",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 58
+  },
+  "date": "2026-11-26",
+  "description": "CARD 1234 SUPPLIES ONLINE",
+  "counterparty": "Supplies Online",
+  "amount": -94.8,
+  "currency": "GBP",
+  "amount_gbp": -94.8,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "Supplies Online VAT receipt (pdf)",
+    "record": "lar-rcpt-receipt_supplies_1126"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0059",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 59
+  },
+  "date": "2026-11-27",
+  "description": "BRAMBLE & BEAN COFFEE LCR-1241",
+  "counterparty": "Bramble & Bean Coffee Lcr-1241",
+  "amount": 1138.4,
+  "currency": "GBP",
+  "amount_gbp": 1138.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1241 (Bramble & Bean Coffee, \u00a31138.40)",
+    "record": "LCR-1241"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0060",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 60
+  },
+  "date": "2026-11-27",
+  "description": "BROCKWELL BENCH COFFEE LCR-1245",
+  "counterparty": "Brockwell Bench Coffee Lcr-1245",
+  "amount": 844.9,
+  "currency": "GBP",
+  "amount_gbp": 844.9,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1245 (Brockwell Bench Coffee, \u00a3844.90)",
+    "record": "LCR-1245"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0061",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 61
+  },
+  "date": "2026-11-27",
+  "description": "NORTHFOLD LABELS NF-8892",
+  "counterparty": "Northfold Labels",
+  "amount": -330.0,
+  "currency": "GBP",
+  "amount_gbp": -330.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Northfold Labels NF-8892: Wholesale Box Barcode Stickers & Blend Replenishment (5,500)",
+    "record": "lar-bill-NF-8892"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0062",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 62
+  },
+  "date": "2026-11-27",
+  "description": "BREWLINE EQUIPMENT LTD BE-4289",
+  "counterparty": "Brewline Equipment Ltd",
+  "amount": -318.0,
+  "currency": "GBP",
+  "amount_gbp": -318.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Brewline Equipment Ltd BE-4289: Roastery Grinder Burr Alignment & Cafe Machine Emergency Call-out",
+    "record": "lar-bill-BE-4289"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0063",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 63
+  },
+  "date": "2026-11-27",
+  "description": "DASHLINE COURIERS DL-UK-202611",
+  "counterparty": "Dashline Couriers",
+  "amount": -408.0,
+  "currency": "GBP",
+  "amount_gbp": -408.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Dashline Couriers DL-UK-202611: UK Wholesale & Online Subscription Parcels (November 2026)",
+    "record": "lar-bill-DL-UK-202611"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0064",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 64
+  },
+  "date": "2026-11-27",
+  "description": "DASHLINE COURIERS DL-EXP-202611",
+  "counterparty": "Dashline Couriers",
+  "amount": -205.0,
+  "currency": "GBP",
+  "amount_gbp": -205.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Dashline Couriers DL-EXP-202611: International Air Export Freight - Halfmoon Coffee Bar, Brooklyn NY",
+    "record": "lar-bill-DL-EXP-202611"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0065",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 65
+  },
+  "date": "2026-11-27",
+  "description": "MERTON HYGIENE SUPPLIE MHS-2026-112",
+  "counterparty": "Merton Hygiene Supplie Mhs-2026-112",
+  "amount": -115.2,
+  "currency": "GBP",
+  "amount_gbp": -115.2,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Merton Hygiene Supplies Ltd MHS-2026-112: Roastery Floor Degreaser & Food-Grade Wipes",
+    "record": "lar-bill-MHS-2026-112"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0066",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 66
+  },
+  "date": "2026-11-27",
+  "description": "STRIPE PAYMENTS UK LTD",
+  "counterparty": "Stripe",
+  "amount": 2119.0,
+  "currency": "GBP",
+  "amount_gbp": 2119.0,
+  "type": "payout",
+  "documents": [],
+  "category": "stripe",
+  "explained_by": [
+   {
+    "text": "Stripe payout po_1TmLk20261127a: \u00a32160.00 sales (43 charges) - \u00a30 refunds - \u00a341.00 fees",
+    "record": null
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0067",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 67
+  },
+  "date": "2026-11-28",
+  "description": "CARD 1234 LAMBETH MARKET SUPPLIES",
+  "counterparty": "Lambeth Market Supplies",
+  "amount": -66.0,
+  "currency": "GBP",
+  "amount_gbp": -66.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "LAMBETH MARKET SUPPLIES receipt (ocr)",
+    "record": "lar-rcpt-IMG_4571"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0068",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 68
+  },
+  "date": "2026-11-28",
+  "description": "CARD 1234 BRIXTON MARKET PITCH",
+  "counterparty": "Brixton Market Pitch",
+  "amount": -45.0,
+  "currency": "GBP",
+  "amount_gbp": -45.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "debit_card",
+  "explained_by": [
+   {
+    "text": "CARD 1234 BRIXTON MARKET PITCH: Market pitch licence (exempt, no VAT receipt issued)",
+    "record": "lar-bank-202611-0068-exempt"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0069",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 69
+  },
+  "date": "2026-11-30",
+  "description": "STOCKWELL STOVE COFFEE LCR-1248",
+  "counterparty": "Stockwell Stove Coffee Lcr-1248",
+  "amount": 741.3,
+  "currency": "GBP",
+  "amount_gbp": 741.3,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1248 (Stockwell Stove Coffee, \u00a3741.30)",
+    "record": "LCR-1248"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0070",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 70
+  },
+  "date": "2026-11-30",
+  "description": "HERNE HILL KITCHEN LCR-1250",
+  "counterparty": "Herne Hill Kitchen Lcr-1250",
+  "amount": 704.2,
+  "currency": "GBP",
+  "amount_gbp": 704.2,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1250 (Herne Hill Kitchen, \u00a3704.20)",
+    "record": "LCR-1250"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0071",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 71
+  },
+  "date": "2026-11-30",
+  "description": "TOOTING BEC ESPRESSO LCR-1251",
+  "counterparty": "Tooting Bec Espresso Lcr-1251",
+  "amount": 595.4,
+  "currency": "GBP",
+  "amount_gbp": 595.4,
+  "type": "sale",
+  "documents": [],
+  "category": "wholesale",
+  "explained_by": [
+   {
+    "text": "Receipt for sales invoice LCR-1251 (Tooting Bec Espresso, \u00a3595.40)",
+    "record": "LCR-1251"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0072",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 72
+  },
+  "date": "2026-11-30",
+  "description": "SOUTHBANK ROASTER SPAR SRS-2026-112",
+  "counterparty": "Southbank Roaster Spar Srs-2026-112",
+  "amount": -168.0,
+  "currency": "GBP",
+  "amount_gbp": -168.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Southbank Roaster Spares Ltd SRS-2026-112: Roaster Drum Temperature Sensor Calibration",
+    "record": "lar-bill-SRS-2026-112"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0073",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 73
+  },
+  "date": "2026-11-30",
+  "description": "KEANE & KEITH KK-2026-1101",
+  "counterparty": "Keane & Keith",
+  "amount": -456.0,
+  "currency": "GBP",
+  "amount_gbp": -456.0,
+  "type": "purchase",
+  "documents": [],
+  "category": "supplier",
+  "explained_by": [
+   {
+    "text": "Keane & Keith KK-2026-1101: Monthly Bookkeeping, Payroll & Advisory Retainer (November 2026)",
+    "record": "lar-bill-KK-2026-1101"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0074",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 74
+  },
+  "date": "2026-11-30",
+  "description": "JOEL MENSAH SALARY",
+  "counterparty": "Joel Mensah Salary",
+  "amount": -1985.44,
+  "currency": "GBP",
+  "amount_gbp": -1985.44,
+  "type": "purchase",
+  "documents": [],
+  "category": "payroll",
+  "explained_by": [
+   {
+    "text": "Wages: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0075",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 75
+  },
+  "date": "2026-11-30",
+  "description": "ANA SOUSA SALARY",
+  "counterparty": "Ana Sousa Salary",
+  "amount": -1841.44,
+  "currency": "GBP",
+  "amount_gbp": -1841.44,
+  "type": "purchase",
+  "documents": [],
+  "category": "payroll",
+  "explained_by": [
+   {
+    "text": "Wages: outside the scope of VAT"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0076",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 76
+  },
+  "date": "2026-11-30",
+  "description": "TILLPOINT SETTLEMENT",
+  "counterparty": "TillPoint",
+  "amount": 684.8,
+  "currency": "GBP",
+  "amount_gbp": 684.8,
+  "type": "payout",
+  "documents": [],
+  "category": "tillpoint",
+  "explained_by": [
+   {
+    "text": "TillPoint card settlement for market 2026-11-28: \u00a3697.00 less 1.75% fee",
+    "record": null
+   },
+   {
+    "text": "TillPoint 1.75% fee on \u00a3697.00 card sales 2026-11-28",
+    "record": "lar-bank-202611-0076-fee"
+   }
+  ],
+  "status": "explained"
+ },
+ {
+  "id": "lar-bank-202611-0077",
+  "client": "larkhall",
+  "source": {
+   "file": "clients/larkhall/bank/2026-11.csv",
+   "row": 77
+  },
+  "date": "2026-11-30",
+  "description": "MONTHLY ACCOUNT FEE",
+  "counterparty": "Thameside Bank",
+  "amount": -8.5,
+  "currency": "GBP",
+  "amount_gbp": -8.5,
+  "type": "fee",
+  "documents": [],
+  "category": "bank_fee",
+  "explained_by": [
+   {
+    "text": "MONTHLY ACCOUNT FEE",
+    "record": "lar-bank-202611-0077-fee"
+   }
+  ],
+  "status": "explained"
+ }
+]

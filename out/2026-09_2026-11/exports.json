@@ -1,0 +1,38 @@
+[
+ {
+  "invoice": "LCR-1220",
+  "date": "2026-09-28",
+  "usd": 4000.0,
+  "rate": 1.3554,
+  "gbp": 2951.16,
+  "bank_id": "lar-bank-202610-0057",
+  "received": 2921.69,
+  "wire_fee": 7.0,
+  "fx_diff": -22.47,
+  "file": "clients/larkhall/exports/Commercial_Invoice_LCR-1220.pdf"
+ },
+ {
+  "invoice": "LCR-1246",
+  "date": "2026-10-27",
+  "usd": 4100.0,
+  "rate": 1.3456,
+  "gbp": 3046.97,
+  "bank_id": "lar-bank-202611-0057",
+  "received": 3008.37,
+  "wire_fee": 7.0,
+  "fx_diff": -31.6,
+  "file": "clients/larkhall/exports/Commercial_Invoice_LCR-1246.pdf"
+ },
+ {
+  "invoice": "LCR-1273",
+  "date": "2026-11-26",
+  "usd": 4200.0,
+  "rate": 1.3396,
+  "gbp": 3135.26,
+  "bank_id": null,
+  "received": null,
+  "wire_fee": null,
+  "fx_diff": null,
+  "file": "clients/larkhall/exports/Commercial_Invoice_LCR-1273.pdf"
+ }
+]

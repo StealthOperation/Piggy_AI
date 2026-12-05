@@ -26,7 +26,7 @@ def load() -> list:
 
 
 def _open(res, *words):
-    return [f for f in res["flags"] if f["status"] == "open" and any(w in f["title"].lower() for w in words)]
+    return [f for f in res["flags"] if f["status"] in ("open", "ask client") and any(w in f["title"].lower() for w in words)]
 
 
 def _recs(res, **w):
@@ -126,7 +126,7 @@ def _c_reasonable(res):
 def _c_trace(res):
     ids = {r["id"] for r in res["records"]}
     ok = all(set(b["records"]) <= ids for b in res["boxes"].values()) and all(r["source"] for r in res["records"])
-    n = sum(1 for f in res["flags"] if f["status"] == "open")
+    n = sum(1 for f in res["flags"] if f["status"] in ("open", "ask client"))
     if not ok:
         return "fail", "A box contains a record with no source."
     return ("needs review", f"Every box opens to its records and source rows. {n} flag(s) still open; partner sign-off is Fiona's.")

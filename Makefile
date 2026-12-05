@@ -9,4 +9,7 @@ worked:
 open:
 	cd data && PYTHONPATH=.. $(PY) -m closeagent.pipeline --period 2026-09..2026-11 --inbox clients/larkhall/email --inbox this-week/larkhall
 
-demo: worked open
+demo: worked open ui
+
+ui:
+	$(PY) -m streamlit run app.py --server.port 8501 --server.address 127.0.0.1 --server.headless true

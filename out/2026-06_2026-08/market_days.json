@@ -1,0 +1,262 @@
+[
+ {
+  "date": "2026-06-06",
+  "card": {
+   "Hot Drinks": 390.4,
+   "Coffee Beans": 303.0
+  },
+  "card_total": 693.4,
+  "settlement_expected": 681.27,
+  "settlement_bank_id": "lar-bank-202606-0009",
+  "settlement_amount": 681.27,
+  "settlement_diff": 0.0,
+  "fee": 12.13,
+  "cash_bank_id": "lar-bank-202606-0011",
+  "cash_amount": 297.0,
+  "cash_split": {
+   "Hot Drinks": 167.22,
+   "Coffee Beans": 129.78
+  },
+  "cash_share": 0.29987883683360256
+ },
+ {
+  "date": "2026-06-13",
+  "card": {
+   "Hot Drinks": 389.2,
+   "Coffee Beans": 323.0
+  },
+  "card_total": 712.2,
+  "settlement_expected": 699.74,
+  "settlement_bank_id": "lar-bank-202606-0022",
+  "settlement_amount": 699.74,
+  "settlement_diff": 0.0,
+  "fee": 12.46,
+  "cash_bank_id": "lar-bank-202606-0023",
+  "cash_amount": 305.0,
+  "cash_split": {
+   "Hot Drinks": 166.68,
+   "Coffee Beans": 138.32
+  },
+  "cash_share": 0.29984270546598507
+ },
+ {
+  "date": "2026-06-20",
+  "card": {
+   "Hot Drinks": 387.6,
+   "Coffee Beans": 323.5
+  },
+  "card_total": 711.1,
+  "settlement_expected": 698.66,
+  "settlement_bank_id": "lar-bank-202606-0033",
+  "settlement_amount": 698.66,
+  "settlement_diff": 0.0,
+  "fee": 12.44,
+  "cash_bank_id": "lar-bank-202606-0034",
+  "cash_amount": 304.0,
+  "cash_split": {
+   "Hot Drinks": 165.7,
+   "Coffee Beans": 138.3
+  },
+  "cash_share": 0.29947788395231995
+ },
+ {
+  "date": "2026-06-27",
+  "card": {
+   "Hot Drinks": 379.8,
+   "Coffee Beans": 316.0
+  },
+  "card_total": 695.8,
+  "settlement_expected": 683.62,
+  "settlement_bank_id": "lar-bank-202606-0043",
+  "settlement_amount": 683.62,
+  "settlement_diff": 0.0,
+  "fee": 12.18,
+  "cash_bank_id": "lar-bank-202606-0047",
+  "cash_amount": 298.0,
+  "cash_split": {
+   "Hot Drinks": 162.66,
+   "Coffee Beans": 135.34
+  },
+  "cash_share": 0.29985912658482594
+ },
+ {
+  "date": "2026-07-04",
+  "card": {
+   "Hot Drinks": 374.0,
+   "Coffee Beans": 320.5
+  },
+  "card_total": 694.5,
+  "settlement_expected": 682.35,
+  "settlement_bank_id": "lar-bank-202607-0018",
+  "settlement_amount": 682.35,
+  "settlement_diff": 0.0,
+  "fee": 12.15,
+  "cash_bank_id": "lar-bank-202607-0019",
+  "cash_amount": 297.0,
+  "cash_split": {
+   "Hot Drinks": 159.94,
+   "Coffee Beans": 137.06
+  },
+  "cash_share": 0.29954614220877457
+ },
+ {
+  "date": "2026-07-11",
+  "card": {
+   "Hot Drinks": 382.0,
+   "Coffee Beans": 313.0
+  },
+  "card_total": 695.0,
+  "settlement_expected": 682.84,
+  "settlement_bank_id": "lar-bank-202607-0031",
+  "settlement_amount": 682.84,
+  "settlement_diff": 0.0,
+  "fee": 12.16,
+  "cash_bank_id": "lar-bank-202607-0033",
+  "cash_amount": 297.0,
+  "cash_split": {
+   "Hot Drinks": 163.24,
+   "Coffee Beans": 133.76
+  },
+  "cash_share": 0.29939516129032256
+ },
+ {
+  "date": "2026-07-18",
+  "card": {
+   "Hot Drinks": 381.0,
+   "Coffee Beans": 308.0
+  },
+  "card_total": 689.0,
+  "settlement_expected": 676.94,
+  "settlement_bank_id": "lar-bank-202607-0046",
+  "settlement_amount": 676.94,
+  "settlement_diff": 0.0,
+  "fee": 12.06,
+  "cash_bank_id": "lar-bank-202607-0048",
+  "cash_amount": 295.0,
+  "cash_split": {
+   "Hot Drinks": 163.13,
+   "Coffee Beans": 131.87
+  },
+  "cash_share": 0.2997967479674797
+ },
+ {
+  "date": "2026-07-25",
+  "card": {
+   "Hot Drinks": 384.0,
+   "Coffee Beans": 304.5
+  },
+  "card_total": 688.5,
+  "settlement_expected": 676.45,
+  "settlement_bank_id": "lar-bank-202607-0060",
+  "settlement_amount": 676.45,
+  "settlement_diff": 0.0,
+  "fee": 12.05,
+  "cash_bank_id": "lar-bank-202607-0061",
+  "cash_amount": 295.0,
+  "cash_split": {
+   "Hot Drinks": 164.53,
+   "Coffee Beans": 130.47
+  },
+  "cash_share": 0.29994916115912557
+ },
+ {
+  "date": "2026-08-01",
+  "card": {
+   "Hot Drinks": 370.8,
+   "Coffee Beans": 323.0
+  },
+  "card_total": 693.8,
+  "settlement_expected": 681.66,
+  "settlement_bank_id": "lar-bank-202608-0009",
+  "settlement_amount": 681.66,
+  "settlement_diff": 0.0,
+  "fee": 12.14,
+  "cash_bank_id": "lar-bank-202608-0011",
+  "cash_amount": 297.0,
+  "cash_split": {
+   "Hot Drinks": 158.73,
+   "Coffee Beans": 138.27
+  },
+  "cash_share": 0.29975777149777955
+ },
+ {
+  "date": "2026-08-08",
+  "card": {
+   "Hot Drinks": 376.4,
+   "Coffee Beans": 332.0
+  },
+  "card_total": 708.4,
+  "settlement_expected": 696.0,
+  "settlement_bank_id": "lar-bank-202608-0025",
+  "settlement_amount": 696.0,
+  "settlement_diff": 0.0,
+  "fee": 12.4,
+  "cash_bank_id": "lar-bank-202608-0027",
+  "cash_amount": 303.0,
+  "cash_split": {
+   "Hot Drinks": 161.0,
+   "Coffee Beans": 142.0
+  },
+  "cash_share": 0.2995847340320348
+ },
+ {
+  "date": "2026-08-15",
+  "card": {
+   "Hot Drinks": 372.2,
+   "Coffee Beans": 314.0
+  },
+  "card_total": 686.2,
+  "settlement_expected": 674.19,
+  "settlement_bank_id": "lar-bank-202608-0039",
+  "settlement_amount": 674.19,
+  "settlement_diff": 0.0,
+  "fee": 12.01,
+  "cash_bank_id": "lar-bank-202608-0043",
+  "cash_amount": 294.0,
+  "cash_split": {
+   "Hot Drinks": 159.47,
+   "Coffee Beans": 134.53
+  },
+  "cash_share": 0.2999387880024485
+ },
+ {
+  "date": "2026-08-22",
+  "card": {
+   "Hot Drinks": 375.6,
+   "Coffee Beans": 328.0
+  },
+  "card_total": 703.6,
+  "settlement_expected": 691.29,
+  "settlement_bank_id": "lar-bank-202608-0052",
+  "settlement_amount": 691.29,
+  "settlement_diff": 0.0,
+  "fee": 12.31,
+  "cash_bank_id": "lar-bank-202608-0054",
+  "cash_amount": 301.0,
+  "cash_split": {
+   "Hot Drinks": 160.68,
+   "Coffee Beans": 140.32
+  },
+  "cash_share": 0.2996217399960183
+ },
+ {
+  "date": "2026-08-29",
+  "card": {
+   "Hot Drinks": 370.8,
+   "Coffee Beans": 337.0
+  },
+  "card_total": 707.8,
+  "settlement_expected": 695.41,
+  "settlement_bank_id": "lar-bank-202609-0007",
+  "settlement_amount": 695.41,
+  "settlement_diff": 0.0,
+  "fee": 12.39,
+  "cash_bank_id": "lar-bank-202609-0008",
+  "cash_amount": 303.0,
+  "cash_split": {
+   "Hot Drinks": 158.73,
+   "Coffee Beans": 144.27
+  },
+  "cash_share": 0.2997625643055006
+ }
+]

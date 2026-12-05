@@ -1,6 +1,6 @@
 # Larkhall Close Agent
 
-Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). Level reached: **2** (backend).
+Route: **Close**. Client: **Larkhall Coffee Roasters Ltd** (VAT quarter close). Level reached: **2**.
 
 It reads the client's raw files, explains every bank line, builds the nine VAT boxes, traces each figure to a
 source row or PDF page, and flags what it cannot explain with one question for Fiona or Maya.
@@ -13,6 +13,7 @@ pip install -r requirements.txt        # plus the tesseract-ocr system package f
 make test      # 13 tests against Tom's worked quarter
 make worked    # Jun-Aug 2026: every box equals Tom's working papers
 make open      # Sep-Nov 2026 draft, taking in the client emails and the this-week folder
+make ui        # review screen on http://localhost:8501 (or `make demo` for all three)
 ```
 
 Output goes to `out/<period>/`: `vat_return.json` (boxes, each a list of record IDs; checklist; inbox changes),
@@ -46,5 +47,5 @@ market Hot Drinks/Beans, wholesale and exports. 3 July Stripe payout £1,838.60 
 
 ## Not done
 
-Review screen (Streamlit), `decisions.json` written from the screen (the pipeline already reads it), Level 3
+Level 3
 (Marram & Moth), n8n and voice bolt-ons.

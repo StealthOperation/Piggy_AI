@@ -1,0 +1,90 @@
+"""Answer-key tests: worked quarter Jun-Aug 2026 vs Tom's working papers."""
+from decimal import Decimal as D
+import pytest
+from closeagent import loader, stripe, till, wholesale
+from closeagent.common import parse_period
+
+S, E = parse_period("2026-06..2026-08")
+
+
+def tot(recs, field, **where):
+    return sum((r[field] for r in recs if all(r[k] == v for k, v in where.items())), D(0))
+
+
+def test_loader_classifies_every_line():
+    lines = loader.bank_lines(S, E)
+    assert len(lines) > 150
+    assert all(l["source"]["file"] and l["source"]["row"] for l in lines)
+    cats = {l["category"] for l in lines}
+    assert {"stripe", "tillpoint", "cash_deposit", "wholesale", "export", "supplier", "rent"} <= cats
+    # the only unclassified line is the known M FERNANDES reimbursement (Tom's query 1)
+    assert [l["id"] for l in lines if l["category"] == "other"] == ["lar-bank-202608-0031"]
+
+
+@pytest.fixture(scope="module")
+def st():
+    return stripe.run(S, E)
+
+
+def test_stripe_payout_3_july(st):
+    p = next(p for p in st[2] if str(p["date"]) == "2026-07-03")
+    assert p["bank_id"] == "lar-bank-202607-0009"
+    assert (p["sales"], p["n_charges"], p["refunds"], p["fees"], p["net"]) == \
+        (D("1920.00"), 38, D("45.00"), D("36.40"), D("1838.60"))
+    assert p["sales"] - p["refunds"] - p["fees"] == p["bank_amount"]
+    assert p["item_ids"][0] == "lar-stripe-202607-0002" and p["item_ids"][-1] == "lar-stripe-202607-0040"
+
+
+def test_stripe_every_bank_payout_explained(st):
+    assert st[1] == []
+    assert all(p["matched"] for p in st[2] if S <= p["date"] <= E)
+
+
+def test_online_sales_quarter(st):
+    assert tot(st[0], "net") == D("24375.00")
+    assert tot(st[0], "vat") == 0
+
+
+@pytest.fixture(scope="module")
+def mk():
+    return till.run(S, E)
+
+
+def test_market_hot_drinks(mk):
+    assert tot(mk[0], "gross", kind="Hot Drinks") == D("7045.51")
+    assert tot(mk[0], "net", kind="Hot Drinks") == D("5871.24")
+    assert tot(mk[0], "vat", kind="Hot Drinks") == D("1174.27")
+
+
+def test_market_beans(mk):
+    assert tot(mk[0], "gross", kind="Coffee Beans") == D("5919.79")
+    assert tot(mk[0], "vat", kind="Coffee Beans") == 0
+
+
+def test_market_settlements_and_bank_holiday(mk):
+    assert mk[1] == []
+    days = {str(d["date"]): d for d in mk[2]}
+    assert len(days) == 13
+    assert all(abs(d["settlement_diff"]) <= till.TOLERANCE for d in mk[2])
+    # 31 Aug 2026 bank holiday: 29 Aug settles 1 Sep
+    assert days["2026-08-29"]["settlement_bank_id"] == "lar-bank-202609-0007"
+    assert days["2026-08-29"]["cash_bank_id"] == "lar-bank-202609-0008"
+
+
+@pytest.fixture(scope="module")
+def wh():
+    return wholesale.run(S, E)
+
+
+def test_wholesale(wh):
+    assert (tot(wh[0], "gross"), tot(wh[0], "net"), tot(wh[0], "vat")) == (D("62037.00"), D("59775.00"), D("2262.00"))
+    nos = sorted(s["invoice"] for s in wh[2])
+    assert nos[0] == "LCR-1134" and nos[-1] == "LCR-1199"
+    assert all(s["status"] == "paid" for s in wh[2])
+
+
+def test_exports():
+    recs, flags, summ = wholesale.run_exports(S, E)
+    assert tot(recs, "net") == D("8737.97")
+    assert [str(s["rate"]) for s in summ] == ["1.3399", "1.3404", "1.3367"]
+    assert flags == []

@@ -71,10 +71,19 @@ def _c_docs(res):
     waiting = _open(res, "no receipt", "could not be read", "no bill")
     if nodoc:
         return "fail", f"{len(nodoc)} input VAT claim(s) with no document."
+    included_cards = [r for r in res["records"] if r["id"].endswith("-included") and r["channel"] == "card"
+                      and "spend with no receipt" in r["description"].lower()]
+    if included_cards:
+        n = len(included_cards)
+        return "needs review", f"{n} card {'payment was' if n == 1 else 'payments were'} included without a receipt; standard rate assumed."
     msg = "Every Box 4 record points at a bill or receipt."
     return ("needs review", msg + f" {len(waiting)} payment(s) have no usable document; their VAT is disallowed until one arrives.") if waiting else ("pass", msg)
 
 def _c_green(res):
+    included = [r for r in res["records"] if r["id"].startswith("flag-zr-vat-") and r["id"].endswith("-included")]
+    if included:
+        bills = ", ".join(f"Bill {r['id'][len('flag-zr-vat-'):-len('-included')]}" for r in included)
+        return "needs review", f"{bills}: VAT on zero-rated coffee was included by the reviewer."
     g = _open(res, "zero-rated green coffee")
     return ("needs review", "; ".join(f["title"] for f in g) + ". The VAT has been left out of Box 4.") if g else ("pass", "No VAT claimed on green coffee.")
 

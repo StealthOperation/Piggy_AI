@@ -125,6 +125,7 @@ def test_level2_this_week_updates_flags():
 
 
 def test_include_decisions_update_boxes_and_working_papers(tmp_path, monkeypatch):
+    from datetime import date
     import json
     from closeagent import pipeline, papers
 
@@ -165,6 +166,19 @@ def test_include_decisions_update_boxes_and_working_papers(tmp_path, monkeypatch
     vat_query = next(row for row in queries if "bluebell_coffee_imports_BCI-5512.pdf" in row[7])
     assert card_query[5].startswith("INCLUDED:")
     assert vat_query[5].startswith("INCLUDED:")
+    docs_check = next(c for c in res["checklist"] if "every input vat claim" in c["text"].lower())
+    green_check = next(c for c in res["checklist"] if "structured e-invoices" in c["text"].lower())
+    assert docs_check["result"] == "needs review"
+    assert "1 card payment was included without a receipt" in docs_check["why"]
+    assert "standard rate assumed" in docs_check["why"]
+    assert green_check["result"] == "needs review"
+    assert "Bill BCI-5512" in green_check["why"]
+    assert "VAT on zero-rated coffee was included by the reviewer" in green_check["why"]
+    pdf_lines = papers.query_lines(res["flags"], date.fromisoformat(res["generated_at"][:10]))
+    card_pdf_line = next(line for line in pdf_lines if "Credit card spend with no receipt (£10.99, 06/09/2026)" in line)
+    vat_pdf_line = next(line for line in pdf_lines if "Bill BCI-5512 charges VAT on zero-rated green coffee (£720.00, 06/10/2026)" in line)
+    assert " -> INCLUDED:" in card_pdf_line and "OPEN:" not in card_pdf_line
+    assert " -> INCLUDED:" in vat_pdf_line and "OPEN:" not in vat_pdf_line
 
 
 def test_other_include_decision_only_changes_status():

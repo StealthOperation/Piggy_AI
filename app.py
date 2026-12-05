@@ -145,7 +145,7 @@ if b["box5"]["value"] < 0:
     st.caption("Box 5 is negative: HMRC owes Larkhall a repayment.")
 
 tabs = st.tabs(["VAT boxes", "Stripe payouts", "Flags", "This week", "Fiona's checklist",
-                "Bank lines", "Markets & invoices"])
+                "Bank lines", "Markets & invoices", "Upload files"])
 
 # ------------------------------------------------------------------ boxes
 with tabs[0]:
@@ -281,3 +281,28 @@ with tabs[6]:
     st.subheader("Exports (USD at HMRC monthly rate)")
     st.dataframe(pd.DataFrame([{k: e.get(k) for k in ("invoice", "date", "usd", "rate", "gbp", "received", "wire_fee", "fx_diff")}
                                for e in D["exports"]]), hide_index=True)
+
+# ------------------------------------------------------------------ upload
+with tabs[7]:
+    st.write("Drop new client files (bank statement CSV, Stripe exports, till export, invoices, bills, receipt photos, "
+             "card statements, emails, WhatsApp chats). Each one is identified from its content and filed under "
+             "`data/clients/larkhall/`. Anything unrecognised goes to `unsorted/`; nothing is guessed or overwritten.")
+    if PUBLIC:
+        st.info("Public site: files are identified and you see where they would be filed, but nothing is saved. "
+                "Run `make ui` (or `make serve-upload`) on your own computer to file them for real.")
+    files = st.file_uploader("Client files", accept_multiple_files=True, key="uploads")
+    if files and st.button("Identify" if PUBLIC else "Identify and file", type="primary"):
+        import tempfile
+        from closeagent import upload as up
+        with tempfile.TemporaryDirectory() as tmp:
+            staged = []
+            for f in files:
+                p = Path(tmp) / Path(f.name).name
+                p.write_bytes(f.getvalue())
+                staged.append(p)
+            results = up.preview_many(staged, "larkhall") if PUBLIC else up.sort_many(staged, "larkhall")
+        st.dataframe(pd.DataFrame([{"file": r["file"], "identified as": r["kind"], "status": r["status"],
+                                    ("would be filed to" if PUBLIC else "filed to"): r["placed"], "note": r.get("note", "")}
+                                   for r in results]), hide_index=True)
+        if not PUBLIC and any(r["status"] == "filed" for r in results):
+            st.success("Filed. Re-run the close for the period these files cover (`make open`), then reload this page.")

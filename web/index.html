@@ -457,7 +457,11 @@ $('#heroPig').addEventListener('click', () => setMood('happy', 1400));
 const DKEY = 'piggy.flag-decisions';
 const EKEY = 'piggy.decision-edits';
 let decisions = JSON.parse(localStorage.getItem(DKEY) || '{}');
-let decisionEdits = JSON.parse(localStorage.getItem(EKEY) || '{}');
+const savedDecisionEdits = localStorage.getItem(EKEY);
+let decisionEdits = savedDecisionEdits === null
+  ? Object.fromEntries(Object.keys(decisions).map(id => [id, 'set']))
+  : JSON.parse(savedDecisionEdits || '{}');
+if (savedDecisionEdits === null) localStorage.setItem(EKEY, JSON.stringify(decisionEdits));
 let fileHandle = null;
 let savingDecisions = false;
 async function persist(){

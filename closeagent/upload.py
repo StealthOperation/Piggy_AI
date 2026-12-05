@@ -138,13 +138,6 @@ def place_unique(target: Path, src: Path) -> tuple[Path, str]:
     return target, ""
 
 
-def replace_export(target: Path, src: Path) -> tuple[Path, str]:
-    if target.exists() and target.read_bytes() != src.read_bytes():
-        shutil.move(str(src), str(target))
-        return target, f"replaced earlier export {target.name}"
-    return place_unique(target, src)
-
-
 def sha256_file(path: Path) -> bytes:
     digest = hashlib.sha256()
     with open(path, "rb") as f:
@@ -229,14 +222,14 @@ def sort_file(src: Path, client: str) -> dict:
 
     if kind == "stripe-payouts":
         month = month_of_dates(src)
-        target, note = replace_export(cdir / "stripe" / f"payout_reconciliation_{month or 'unknown'}.csv", src)
+        target, note = place_unique(cdir / "stripe" / f"payout_reconciliation_{month or 'unknown'}.csv", src)
     elif kind == "stripe-activity":
         month = month_of_dates(src)
-        target, note = replace_export(cdir / "stripe" / f"balance_change_from_activity_{month or 'unknown'}.csv", src)
+        target, note = place_unique(cdir / "stripe" / f"balance_change_from_activity_{month or 'unknown'}.csv", src)
     elif kind == "till-items":
         dates = till_dates(src)
         name = f"items-{dates[0]}-{dates[1]}.csv" if dates else src.name
-        target, note = replace_export(cdir / "till" / name, src)
+        target, note = place_unique(cdir / "till" / name, src)
     elif kind == "sales-invoice":
         target, note = place_unique(cdir / "sales-invoices" / src.name, src)
     elif kind == "bill":

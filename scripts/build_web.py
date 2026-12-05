@@ -1,8 +1,4 @@
-"""Build the Piggy website.
-
-    python3 scripts/build_web.py          # web/index.html (app.html + base.css + pig.html)
-    python3 scripts/build_web.py --site   # also _site/: index.html plus a copy of out/, as deployed to GitHub Pages
-"""
+"""Build the Piggy website."""
 import shutil, sys
 from pathlib import Path
 
@@ -19,5 +15,7 @@ if "--site" in sys.argv:
     site.mkdir()
     shutil.copy(WEB / "index.html", site / "index.html")
     shutil.copytree(ROOT / "out", site / "out", ignore=shutil.ignore_patterns("cache", "*.log", "*.txt", "decisions.json"))
+    shutil.copytree(ROOT / "data" / "clients" / "larkhall", site / "data" / "clients" / "larkhall")
+    shutil.copytree(ROOT / "data" / "this-week" / "larkhall", site / "data" / "this-week" / "larkhall")
     (site / ".nojekyll").write_text("")
-    print("built _site/ (index.html + out/)")
+    print("built _site/ (index.html, out/, and Larkhall source files)")

@@ -1,8 +1,4 @@
-"""Working papers in Tom's format (W0-W9 workbook + PDF summary) built from out/<period>/ results.
-
-Usage: python -m closeagent.papers --period 2026-09..2026-11
-Writes out/<period>/working-papers/: an .xlsx laid out like Tom's Q2 workbook, a PDF like his summary, and
-working_papers.json with the same sheets as plain data for a website to read."""
+"""Build Tom-style working papers from the pipeline output."""
 import argparse, csv, datetime as dt, json
 from decimal import Decimal as D
 from pathlib import Path
@@ -53,7 +49,7 @@ def build(period: str):
     gen = d(V["generated_at"][:10])
     S, Pu, B = V["sales_summary"], V["purchase_summary"], V["boxes"]
     rec = {r["id"]: r for r in R}
-    open_flags = [f for f in F if f["status"] not in ("answered", "accepted", "rejected")]
+    open_flags = [f for f in F if f["status"] not in ("answered", "accepted", "rejected", "included")]
     title_q = f"{uk(start)} to {uk(end)}"
     mname = lambda: f"{start:%b} - {end:%b %Y}"
     sheets = {}
@@ -147,8 +143,17 @@ def build(period: str):
         item = f["title"] + (f" ({', '.join(bits)})" if bits else "")
         ans = f["status"] == "answered"
         quote = next((e.get("quote") for e in reversed(f.get("evidence", [])) if e.get("quote")), "")
+        if f["status"] == "included":
+            resolution = f"INCLUDED: {f.get('decision_note') or 'Added to the VAT return by reviewer'}"
+        elif f["status"] in ("accepted", "rejected"):
+            resolution = f"{f['status'].upper()}: {f.get('decision_note') or 'Reviewer decision'}"
+        elif ans:
+            resolution = (f"ANSWERED: {f.get('proposed_treatment') or ''}"
+                          + (f" Client said: \"{(f.get('answer') or quote)[:220]}\"" if f.get("answer") or quote else ""))
+        else:
+            resolution = f"OPEN: {f['question']}"
         qs.append([i, uk(gen), item, f"Agent flag -> {f.get('ask', 'Fiona')}", uk(gen) if ans else "",
-                   (f"ANSWERED: {f.get('proposed_treatment') or ''} Client said: \"{(f.get('answer') or quote)[:220]}\"") if ans else f"OPEN: {f['question']}", f["severity"], ev(f)])
+                   resolution, f["severity"], ev(f)])
     sheets["W5 Queries"] = {"title": f"W5 - Quarter {q[1]} Queries & Resolutions",
         "head": ["#", "Raised", "Item", "Asked How", "Answered", "Resolution / Journal", "Severity", "Evidence"], "rows": qs, "values": qs}
 

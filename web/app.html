@@ -53,6 +53,24 @@ td:first-child{white-space:nowrap}
 .savebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8fa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:13px}
 .err{background:#fde4e8;color:var(--bad);border-radius:12px;padding:12px;margin:10px 0}
 .more{margin-top:10px}
+.alert{background:#fde4e8;border:2px solid var(--bad);color:#7a1d2a;border-radius:16px;padding:14px 18px;margin:0 0 16px;display:flex;gap:14px;align-items:flex-start}
+.alert b.t{display:block;font-size:16px;color:var(--bad);margin-bottom:2px}
+.alert .ic{font-size:26px;line-height:1}
+.tomstrip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;margin:12px 0 0;grid-column:1/-1}
+.tomstrip .chip{background:#e2f4ec;color:var(--ok);border-radius:999px;padding:4px 11px;font-weight:700}
+.tomstrip .chip.off{background:#fde4e8;color:var(--bad)}
+.boxcard .d{font-size:11px;font-weight:700;color:#c2486c}
+#drawer .vhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#drawer .vhead h3{margin:0;flex:1;font-size:16px;word-break:break-all}
+#drawer iframe{width:100%;height:calc(100vh - 120px);border:1px solid var(--line);border-radius:12px}
+#drawer img{max-width:100%;border-radius:12px}
+#drawer pre{white-space:pre-wrap;font:12px/1.5 var(--mono);margin:0}
+#drawer .hl{background:#ffe08a}
+#drawer .csvwrap{overflow:auto;max-height:calc(100vh - 140px)}
+#drawer .csvwrap td,#drawer .csvwrap th{white-space:nowrap;padding:4px 8px}
+.foot{color:var(--muted);font-size:13px;padding:24px 0 90px;text-align:center}
+.foot a{color:#c2486c}
+.newline{background:#fff6e0}
 @media (max-width:900px){.boxes{grid-template-columns:repeat(2,1fr)}.top .wrap,.split{grid-template-columns:1fr}.eq{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="icon" href="data:,">
@@ -112,9 +130,11 @@ td:first-child{white-space:nowrap}
   </div>
   <div><div id="heroPig" style="width:190px;margin:0 auto"></div><div class="healthline" id="healthLine"></div></div>
   <div class="boxes" id="boxes" style="grid-column:1/-1"></div>
+  <div class="tomstrip" id="tomStrip" hidden></div>
 </div></section>
 
 <main class="wrap">
+  <div id="alerts"></div>
   <div class="tabs" id="tabs"></div>
   <div id="uploadNote"></div>
   <div class="panel" id="view"><p class="hint">Loading…</p></div>
@@ -122,6 +142,8 @@ td:first-child{white-space:nowrap}
 </div>
 
 <div id="drawer"></div>
+<footer class="wrap foot">Backend, data and working papers: <a id="ghFoot" target="_blank" rel="noopener">GitHub</a> ·
+  Backup review site (Streamlit): <a href="https://larkhall-vat.streamlit.app" target="_blank" rel="noopener">larkhall-vat.streamlit.app</a></footer>
 <button id="fab" data-openchat><span id="fabPig"></span>Ask Piggy</button>
 <div id="chat">
   <div class="top" style="padding:10px 14px"><span id="chatPig"></span><div><div class="who">Piggy</div><div class="st" id="chatStatus">Ask me about Larkhall's numbers</div></div><button id="closeChat">✕</button></div>
@@ -138,10 +160,11 @@ const CONFIG = {
   // Results written by the backend (make worked / make open). ?data=<url> overrides, e.g. a local server on out/
   // GitHub Pages serves out/ next to index.html; a file:// copy falls back to the committed results on GitHub.
   DATA_BASE: params.get('data') || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
-  N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: '',
+  N8N_ASK_WEBHOOK: params.get('n8n') || '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: '',
 };
 const GH = `https://github.com/${CONFIG.REPO}`;
-document.getElementById('ghLink').href = GH;
+document.getElementById('ghLink').href = GH; document.getElementById('ghFoot').href = GH;
+const DATA_ROOT = CONFIG.DATA_BASE.replace(/out\/?$/, '') + 'data/';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -154,7 +177,7 @@ function srcLink(s){
   const where = 'row' in s ? `row ${s.row}` : 'page' in s ? `p.${s.page}${'line' in s ? ` l.${s.line}` : ''}` : 'line' in s ? `line ${s.line}` : '';
   const path = 'data/' + s.file.split('/').map(encodeURIComponent).join('/');
   const anchor = /\.(csv|txt|eml)$/i.test(s.file) && (s.row || s.line) ? `?plain=1#L${s.row || s.line}` : '';
-  return `<a class="src" href="${GH}/blob/${CONFIG.BRANCH}/${path}${anchor}" target="_blank" rel="noopener" title="${esc(s.file)}">${esc(s.file.split('/').pop())}${where ? ' · ' + where : ''}</a>`;
+  return `<a class="src" href="${GH}/blob/${CONFIG.BRANCH}/${path}${anchor}" target="_blank" rel="noopener" data-view="${esc(JSON.stringify(s))}" title="Open ${esc(s.file)} in Piggy">${esc(s.file.split('/').pop())}${where ? ' · ' + where : ''}</a>`;
 }
 
 /* ================= Pig ================= */
@@ -188,6 +211,27 @@ async function decide(id, decision){
   setMood(decision === 'ask client' ? 'ok' : 'happy', 1300);
 }
 
+/* Which flags can go into the return if Fiona says so, and what they add.
+   Same rule as closeagent/pipeline.py: no-receipt card spend at standard rate (VAT = gross / 6), BCI-5512's VAT in full. */
+const r2 = v => Math.round((v + 1e-9) * 100) / 100;
+function impact(f){
+  if (f.status !== 'open' || !(f.amount > 0)) return null;
+  if (/spend with no receipt/i.test(f.title)) { const vat = r2(f.amount / 6); return { vat, net: r2(f.amount - vat), gross: f.amount }; }
+  if (f.id.startsWith('flag-zr-vat-')) return { vat: f.amount, net: 0, gross: f.amount };
+  return null;
+}
+function liveBoxes(){
+  const B = JSON.parse(JSON.stringify(D.vat.boxes)); let dv = 0, dn = 0;
+  for (const f of D.flags) { const d = decisions[f.id], m = impact(f); if (!d || d.decision !== 'include' || !m) continue;
+    const id = f.id + '-included';
+    D.rec[id] = { id, channel: 'card', kind: 'purchase', date: f.date, description: `${f.title} ${gbp(f.amount)} (included by reviewer; standard rate assumed)`,
+                  net: m.net, vat: m.vat, gross: m.gross, vat_rate: '20%', source: (f.evidence || [])[0], included: true };
+    dv += m.vat; dn += m.net; if (m.vat) B.box4.records.push(id), B.box5.records.push(id); B.box7.records.push(id); }
+  B.box4.value = r2(B.box4.value + dv); B.box5.value = r2(B.box3.value - B.box4.value);
+  if (dn) { B.box7.exact = r2((B.box7.exact ?? B.box7.value) + dn); B.box7.value = Math.floor(B.box7.exact); }
+  D.boxes = B; D.delta = { box4: r2(dv), box5: r2(-dv), box7: B.box7.value - D.vat.boxes.box7.value };
+}
+
 /* ================= Data ================= */
 const cache = {};
 let Q = params.get('q') || '2026-09_2026-11', D = null, tab = 'boxes', selBox = 'box1', selPayout = null;
@@ -200,13 +244,14 @@ async function load(q){
   return cache[q] = { vat, flags, payouts, bank, records, rec, bk, papers };
 }
 function computeHealth(){
-  const explained = D.bank.filter(b => b.status === 'explained').length, pct = 100 * explained / D.bank.length;
+  const explained = D.bank.filter(b => b.status === 'explained').length, newLines = D.bank.filter(b => b.status === 'new upload').length, pct = 100 * explained / D.bank.length;
   const open = D.flags.filter(f => f.status === 'open' && !decisions[f.id]);
   const pen = open.reduce((s,f) => s + ({high:3, medium:1, low:.25}[f.severity] || 1), 0);
-  D.health = Math.max(0, Math.round(pct - pen)); D.openFlags = open;
+  D.health = Math.max(0, Math.round(pct - pen)); D.openFlags = open; liveBoxes(); renderAlerts();
+  if (/draft/i.test(D.vat.status || '')) $('#statusTag').textContent = open.length ? `DRAFT · ${open.length} open flags` : 'Ready for Fiona to sign off';
   baseMood = D.health >= 85 ? 'happy' : D.health >= 65 ? 'ok' : 'sad';
   setMood(baseMood);
-  $('#healthLine').innerHTML = `Invoice health <b>${D.health}%</b><br>${explained}/${D.bank.length} bank lines explained · ${open.length} open flags`;
+  $('#healthLine').innerHTML = `Invoice health <b>${D.health}%</b><br>${explained}/${D.bank.length} bank lines explained · ${open.length} open flags${newLines ? ` · ${newLines} new uploaded lines` : ''}`;
 }
 async function switchQuarter(q){
   Q = q; document.querySelectorAll('#quarters button').forEach(b => b.classList.toggle('on', b.dataset.q === q));
@@ -222,12 +267,25 @@ async function switchQuarter(q){
 }
 document.querySelectorAll('#quarters button').forEach(b => b.addEventListener('click', () => switchQuarter(b.dataset.q)));
 
+/* ================= Security banner ================= */
+function renderAlerts(){
+  const sec = D.flags.filter(f => /security/.test(f.category || '') && f.status === 'open' && !decisions[f.id]);
+  if (!sec.length) { $('#alerts').innerHTML = ''; return; }
+  const ev = sec[0].evidence?.[0] || {}, subj = (ev.quote || '').split('\n')[0].replace(/^Subject:\s*/i, '');
+  $('#alerts').innerHTML = `<div class="alert"><div class="ic">⚠</div><div><b class="t">Possible payment fraud: do not change any bank details</b>
+    ${sec.length} message${sec.length>1?'s':''} ask${sec.length>1?'':'s'} Larkhall to pay a supplier into a new account${subj ? `: “${esc(subj)}”` : ''}. Piggy changed nothing.
+    Fiona needs to phone the supplier on a number she already has before anything is paid.
+    <div class="actions" style="margin-top:8px">${srcLink(ev).replace('class="src"', 'class="pill"')} <button class="pill on" data-tab="flags">Open the security flags</button></div></div></div>`;
+}
+
 /* ================= Top: VAT box cards ================= */
 function renderBoxes(){
   const show = ['box1','box4','box5','box6','box7','box2','box3','box8','box9'];
-  $('#boxes').innerHTML = show.map(k => { const b = D.vat.boxes[k]; const n = +k.slice(3);
+  $('#boxes').innerHTML = show.map(k => { const b = D.boxes[k]; const n = +k.slice(3), dl = D.delta?.[k];
     return `<button class="boxcard ${k===selBox&&tab==='boxes'?'on':''} ${!b.value&&!b.records.length?'zero':''}" data-box="${k}">
-      <div class="k">Box ${n} · ${esc(b.label)}</div><div class="v">${n>=6?whole(b.value):gbp(b.value)}</div><div class="c">${b.records.length} records</div></button>`; }).join('');
+      <div class="k">Box ${n} · ${esc(b.label)}</div><div class="v">${n>=6?whole(b.value):gbp(b.value)}</div><div class="c">${b.records.length} records</div>${dl ? `<div class="d">${dl > 0 ? '+' : '−'}${n>=6 ? whole(Math.abs(dl)) : gbp(Math.abs(dl))} from your decisions</div>` : ''}</button>`; }).join('');
+  const ck = D.vat.answer_key_checks, st = $('#tomStrip');
+  st.hidden = !ck; if (ck) st.innerHTML = `<b>Checked against Tom's worked papers:</b> ` + ck.filter(c => /^box/.test(c.item)).map(c => `<span class="chip ${c.match?'':'off'}">Box ${c.item.slice(3)} ${c.match?'✓':'✗'} ${+c.item.slice(3)>=6?whole(c.expected):gbp(c.expected)}</span>`).join('') + ` <span class="hint">${ck.filter(c=>c.match).length} of ${ck.length} checks match</span>`;
 }
 
 /* ================= Views ================= */
@@ -237,7 +295,7 @@ let filter = '', limit = 150;
 const V = {};
 
 V.boxes = () => {
-  const b = D.vat.boxes[selBox], n = +selBox.slice(3);
+  const b = D.boxes[selBox], n = +selBox.slice(3);
   let recs = b.records.map(id => D.rec[id]).filter(Boolean);
   const f = filter.toLowerCase(); if (f) recs = recs.filter(r => JSON.stringify(r).toLowerCase().includes(f));
   const field = n === 1 || n === 4 ? 'vat' : 'net';
@@ -271,18 +329,19 @@ V.flags = () => {
   return `<div class="savebar"><b>Decisions</b> <span id="saveState">${esc(saveState)}</span>
       ${'showSaveFilePicker' in window ? '<button class="pill" data-connect>Connect decisions.json</button>' : ''}
       <button class="pill" data-download>Download decisions.json</button>
-      <span class="hint">Put it at <code>out/decisions.json</code> and the next <code>make open</code> applies it.</span></div>` +
+      <span class="hint">The boxes above update as you decide. Put the file at <code>out/decisions.json</code> and the next <code>make open</code> writes it into the working papers.</span></div>` +
   flags.map(f => { const d = decisions[f.id], done = d || f.status !== 'open';
     return `<div class="qcard"><h4>${esc(f.title)} <span class="tag ${f.severity}">${f.severity}</span> ${f.amount!=null?`<span class="hint">${gbp(f.amount)} · ${esc(f.date||'')}</span>`:''}
       ${/security|bank details/i.test(f.id+f.title) && !d ? '<span class="tag hold">on hold</span>' : ''}</h4>
       <div>${esc(f.reason)}</div><div class="hint">Tried: ${esc(f.tried||'')}</div>
       ${(f.evidence||[]).map(e => `<div class="ev"><b>evidence</b>${srcLink(e)}${e.quote?`<div class="quote">${esc(e.quote)}</div>`:''}</div>`).join('')}
       <div class="ask"><b>Question for ${esc(f.ask)}.</b> ${esc(f.question)}</div>
-      ${d ? `<div class="done">✓ <b>${esc(d.decision)}</b> · ${esc(d.at)}${d.note?' · '+esc(d.note):''} <button class="pill" data-undo="${esc(f.id)}">Undo</button></div>`
+      ${d ? `<div class="done">✓ <b>${esc(d.decision === 'include' ? `included: Box 4 +${gbp(impact(f)?.vat)}` : d.decision)}</b> · ${esc(d.at)}${d.note?' · '+esc(d.note):''} <button class="pill" data-undo="${esc(f.id)}">Undo</button></div>`
         : f.status !== 'open' ? `<div class="done">Status from the backend: <b>${esc(f.status)}</b>${f.decision_note?' · '+esc(f.decision_note):''}</div>`
         : `<div class="actions"><input data-note="${esc(f.id)}" placeholder="Note (optional)" style="border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:13px var(--font);flex:1;min-width:160px">
           <button class="pill on" data-decide="${esc(f.id)}" data-d="accepted">Accept</button><button class="pill" data-decide="${esc(f.id)}" data-d="rejected">Reject</button>
-          <button class="pill" data-decide="${esc(f.id)}" data-d="ask client">Ask client</button></div>`}</div>`; }).join('');
+          <button class="pill" data-decide="${esc(f.id)}" data-d="ask client">Ask client</button>
+          ${impact(f) ? `<button class="pill" data-decide="${esc(f.id)}" data-d="include" title="Fiona's call: puts it in Box 4${impact(f).net ? ' and Box 7' : ''}">Include in return (+${gbp(impact(f).vat)} VAT)</button>` : ''}</div>`}</div>`; }).join('');
 };
 
 V.week = () => { const ch = D.vat.inbox?.changes || [];
@@ -306,9 +365,9 @@ V.bank = () => { let rows = D.bank; if (bankOnlyFlagged) rows = rows.filter(b =>
   return `<div class="toolbar"><input placeholder="Search description, counterparty…" value="${esc(filter)}" data-filter>
     <label class="hint"><input type="checkbox" data-onlyflagged ${bankOnlyFlagged?'checked':''}> Only unexplained</label><span class="hint">${rows.length} lines</span></div>
   <table><tr><th>Date</th><th>Bank line</th><th class="n">Amount</th><th>What explains it</th><th>Source</th></tr>
-  ${rows.slice(0, limit).map(b => `<tr><td>${esc(b.date)}</td><td>${esc(b.description)}<div class="hint">${esc(b.category||b.type||'')}</div></td><td class="n">${gbp(b.amount)}</td>
+  ${rows.slice(0, limit).map(b => `<tr class="${b.status==='new upload'?'newline':''}"><td>${esc(b.date)}</td><td>${esc(b.description)}<div class="hint">${esc(b.category||b.type||'')}</div></td><td class="n">${gbp(b.amount)}</td>
     <td><span class="tag ${b.status==='explained'?'ev':'miss'}">${esc(b.status)}</span> ${(b.explained_by||[]).map(e => `<div class="hint">${esc(e.text)}</div>`).join('')}
-      ${(b.documents||[]).map(d => typeof d === 'string' ? `<div class="hint">${esc(d)}</div>` : srcLink(d)).join(' ')}</td><td>${srcLink(b.source)}</td></tr>`).join('')}</table>
+      ${(b.documents||[]).map(d => typeof d === 'string' ? `<div class="hint">${esc(d)}</div>` : srcLink(d)).join(' ')}</td><td>${b.upfile != null ? `<a href="#" class="src" data-upfile="${b.upfile}">${esc(uploads[b.upfile]?.name || '')} · row ${b.row}</a>` : srcLink(b.source)}</td></tr>`).join('')}</table>
   ${rows.length > limit ? `<button class="pill more" data-more>Show all ${rows.length}</button>` : ''}`; };
 
 let selSheet = 'W4 VAT return';
@@ -333,8 +392,47 @@ function render(){
   $('#view').innerHTML = V[tab](); renderBoxes();
 }
 
+/* ================= Source viewer: original files open inside Piggy ================= */
+const viewer = $('#drawer');
+function closeViewer(){ viewer.classList.remove('open'); viewer.innerHTML = ''; }
+function parseCSV(t){ const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"') { if (t[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c; }
+  if (cur || row.length) { row.push(cur); rows.push(row); } return rows; }
+async function openViewer(s, blob){
+  const name = blob ? blob.name : s.file.split('/').pop(), ext = (name.split('.').pop() || '').toLowerCase();
+  const url = blob ? URL.createObjectURL(blob) : DATA_ROOT + s.file.split('/').map(encodeURIComponent).join('/');
+  const gh = blob ? '' : `<a class="pill" target="_blank" rel="noopener" href="${GH}/blob/${CONFIG.BRANCH}/data/${s.file.split('/').map(encodeURIComponent).join('/')}">GitHub</a>`;
+  const where = s && ('row' in s ? `row ${s.row}` : 'page' in s ? `page ${s.page}${'line' in s ? `, line ${s.line}` : ''}` : 'line' in s ? `line ${s.line}` : '');
+  viewer.innerHTML = `<div class="vhead"><h3>${esc(name)} <span class="hint">${esc(where || (blob ? 'your upload' : ''))}</span></h3>
+    <a class="pill" href="${url}" download="${esc(name)}">Download</a>${gh}<button class="pill" data-closeviewer>✕</button></div><div id="vbody"><p class="hint">Opening…</p></div>`;
+  viewer.classList.add('open');
+  const body = $('#vbody');
+  try {
+    if (ext === 'pdf') body.innerHTML = `<iframe src="${url}#page=${s?.page || 1}&view=FitH" title="${esc(name)}"></iframe>`;
+    else if (/^(png|jpe?g|gif|webp)$/.test(ext)) body.innerHTML = `<img src="${url}" alt="${esc(name)}">`;
+    else if (/^(csv|txt|eml|md|json|xml)$/.test(ext)) {
+      const buf = await (blob || await (async () => { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r; })()).arrayBuffer();
+      let text = new TextDecoder('utf-8').decode(buf); if (text.includes('\uFFFD')) text = new TextDecoder('windows-1252').decode(buf);
+      const hit = s?.row || s?.line;
+      if (ext === 'csv') { const rows = parseCSV(text.replace(/^\uFEFF/, '')).filter(r => r.join('') !== '');
+        body.innerHTML = `<div class="csvwrap"><table><tr><th>#</th>${rows[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.slice(1).map((r, i) =>
+          `<tr class="${i + 2 === hit ? 'hl' : ''}" ${i + 2 === hit ? 'id="vhit"' : ''}><td>${i + 2}</td>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`; }
+      else body.innerHTML = `<pre>${text.split('\n').map((l, i) => i + 1 === hit ? `<span class="hl" id="vhit">${esc(l)}</span>` : esc(l)).join('\n')}</pre>`;
+      $('#vhit')?.scrollIntoView({block: 'center'});
+    } else body.innerHTML = `<p>This file type (${esc(ext)}) can't be shown in the browser. Use Download${gh ? ' or GitHub' : ''}.</p>`;
+  } catch (e) { body.innerHTML = `<div class="err">Could not open ${esc(name)}: ${esc(e.message)}</div>`; }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && viewer.classList.contains('open')) closeViewer(); });
+
 /* ================= Events ================= */
 document.addEventListener('click', async e => {
+  if (e.target.closest('[data-closeviewer]')) { closeViewer(); return; }
+  const vw = e.target.closest('[data-view]'); if (vw && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openViewer(JSON.parse(vw.dataset.view)); return; }
+  const up = e.target.closest('[data-upfile]'); if (up) { e.preventDefault(); openViewer(null, uploads[+up.dataset.upfile]); return; }
   const sh = e.target.closest('[data-sheet]'); if (sh) { selSheet = sh.dataset.sheet; render(); return; }
   const t = e.target.closest('[data-box],[data-tab],[data-payout],[data-decide],[data-undo],[data-download],[data-connect],[data-more],[data-gotoflag],[data-openchat],#closeChat'); if (!t) return;
   if (t.dataset.box) { selBox = t.dataset.box; tab = 'boxes'; filter = ''; limit = 150; render(); $('#tabs').scrollIntoView({behavior:'smooth'}); }
@@ -359,12 +457,51 @@ say("Hi Maya! Ask me why a number is what it is. I'll answer from the close and 
 $('#sugg').innerHTML = ['Why is Box 5 a repayment this quarter?', 'Sales are up but the bank keeps going down. Why?', 'Steamline want 10x my biggest order on 60-day terms. Can I take it?']
   .map(s => `<button type="button" class="pill">${esc(s)}</button>`).join('');
 $('#sugg').addEventListener('click', e => { if (e.target.matches('.pill')) ask(e.target.textContent); });
-const summary = () => D && { quarter: Q, boxes: Object.fromEntries(Object.entries(D.vat.boxes).map(([k,b]) => [k, {label:b.label, value:b.value}])),
+const summary = () => D && { quarter: Q, boxes: Object.fromEntries(Object.entries(D.boxes).map(([k,b]) => [k, {label:b.label, value:b.value}])),
   sales_summary: D.vat.sales_summary, purchase_summary: D.vat.purchase_summary, assumptions: D.vat.assumptions,
   open_flags: D.openFlags.map(f => ({id:f.id, severity:f.severity, title:f.title, amount:f.amount, question:f.question})) };
+function localAnswer(q){
+  const t = q.toLowerCase(), B = D.boxes, v = D.vat, open = D.openFlags, qname = Q.startsWith('2026-06') ? 'Jun–Aug' : 'Sep–Nov';
+  const top = (ids, f, n=3) => ids.map(id => D.rec[id]).filter(Boolean).sort((a, b) => Math.abs(b[f]) - Math.abs(a[f])).slice(0, n);
+  const bx = t.match(/box\s*([1-9])/);
+  if (/repay|refund|box\s*5|owe|net vat|pay hmrc/.test(t) && !/stripe/.test(t)) {
+    const big = top(B.box4.records, 'vat').map(r => `${r.description.slice(0, 60)} (${gbp(r.vat)} VAT)`).join('; ');
+    return { open_box: 'box5', answer: B.box5.value < 0
+      ? `For ${qname}, Box 5 is ${gbp(B.box5.value)}, so HMRC owes Larkhall. VAT reclaimed on purchases (Box 4, ${gbp(B.box4.value)}) is more than VAT charged on sales (Box 3, ${gbp(B.box3.value)}). Biggest reclaims: ${big}. ${open.length} flags are still open, so this is a draft.`
+      : `For ${qname}, Box 5 is ${gbp(B.box5.value)} to pay: Box 3 ${gbp(B.box3.value)} minus Box 4 ${gbp(B.box4.value)}. Biggest reclaims: ${big}.` }; }
+  if (bx) { const k = 'box' + bx[1], b = B[k], n = +bx[1], f = n === 1 || n === 4 ? 'vat' : 'net';
+    const items = top(b.records, f).map(r => `${r.description.slice(0, 60)} (${gbp(r[f])})`).join('; ');
+    return { open_box: k, answer: `Box ${n} (${b.label}) is ${n >= 6 ? whole(b.value) : gbp(b.value)} from ${b.records.length} records.${items ? ' Largest: ' + items + '.' : ''} I've opened it so you can see every row and its source file.` }; }
+  if (/fraud|scam|bank details|security|phish/.test(t)) { const s = D.flags.filter(f => /security/.test(f.category || ''));
+    return { tab: 'flags', answer: s.length ? `${s.length} messages ask Larkhall to change a supplier's bank details. Nothing was changed. Fiona should phone the supplier on a number she already has before paying anything.` : 'No bank-detail change requests this quarter.' }; }
+  const inv = q.match(/\b(LCR|BCI)-?\d+/i);
+  if (inv) { const ref = inv[0].toUpperCase(), recs = D.records.filter(r => JSON.stringify(r).toUpperCase().includes(ref)), fl = D.flags.filter(f => JSON.stringify(f).toUpperCase().includes(ref));
+    return { answer: recs.length || fl.length ? `${ref}: ${recs.slice(0, 4).map(r => `${r.date} ${r.description.slice(0, 50)} net ${gbp(r.net)} VAT ${gbp(r.vat)}`).join('; ')}${fl.length ? `. Open question: ${fl[0].question}` : ''}` : `I can't find ${ref} in the ${qname} records.` }; }
+  const amt = q.match(/£\s?([\d,]+(?:\.\d{1,2})?)/);
+  if (amt) { const a = +amt[1].replace(/,/g, ''), near = x => Math.abs(Math.abs(+x) - a) < 0.005;
+    const f = D.flags.find(f => near(f.amount)), b = D.bank.filter(b => near(b.amount));
+    if (f) return { tab: 'flags', answer: `${gbp(a)}: “${f.title}” (${f.date || ''}). ${f.answer ? 'Answer on file: ' + f.answer.slice(0, 200) : f.proposed_treatment ? f.proposed_treatment : 'Still open. ' + f.question}` };
+    if (b.length) return { tab: 'bank', answer: b.slice(0, 3).map(x => `${x.date} ${x.description} ${gbp(x.amount)}: ${(x.explained_by || []).map(e => e.text).join('; ') || x.status}`).join(' | ') };
+    return { answer: `I can't find ${gbp(a)} in the ${qname} bank lines or flags.` }; }
+  if (/flag|open|question|outstanding|fiona/.test(t)) { const hi = open.filter(f => f.severity === 'high');
+    return { tab: 'flags', answer: `${open.length} flags are open for ${qname} (${hi.length} high). ${hi.slice(0, 3).map(f => f.title + (f.amount != null ? ' ' + gbp(f.amount) : '')).join('; ')}.` }; }
+  if (/bank|cash|going down|money|balance/.test(t)) { const by = {}; let inn = 0, out = 0;
+    D.bank.forEach(b => { if (b.amount > 0) inn += b.amount; else { out -= b.amount; by[b.category || b.type] = (by[b.category || b.type] || 0) - b.amount; } });
+    const big = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, x]) => `${k} ${gbp(x)}`).join(', ');
+    return { tab: 'bank', answer: `In ${qname} ${gbp(inn)} came into the bank and ${gbp(out)} went out, a net ${gbp(inn - out)}. Sales (Box 6) were ${whole(B.box6.value)} ex VAT, but money only arrives when customers pay, and the biggest outgoings were ${big}.` }; }
+  if (/sales|turnover|revenue/.test(t)) { const ss = v.sales_summary || {};
+    return { open_box: 'box6', answer: `Sales ex VAT for ${qname}: ${whole(B.box6.value)}. Online ${gbp(ss.online_net)}, wholesale ${gbp(ss.wholesale_net)}, exports ${gbp(ss.export_net)}, market hot drinks ${gbp(ss.market_hot_drinks_net)}, market beans ${gbp(ss.market_beans_net)}.` }; }
+  return { answer: "I can't answer that from Larkhall's records, so it's one for Fiona. Ask me about a VAT box, an amount like £300, an invoice like LCR-1239, the open flags or the bank." };
+}
 async function ask(q){
   if (!q.trim()) return; say(q, 'me'); $('#q').value = '';
-  if (!CONFIG.N8N_ASK_WEBHOOK) { say('Piggy is not connected yet. Set N8N_ASK_WEBHOOK in CONFIG.', 'sys'); return; }
+  if (!CONFIG.N8N_ASK_WEBHOOK) { if (!D) D = await load(Q).catch(() => null); if (!D) { say("I can't reach the close results right now.", 'sys'); return; }
+    if (!D.boxes) computeHealth();
+    const a = localAnswer(q); setTalk('anim'); say(a.answer); status('Answered from the close data');
+    setTimeout(() => setTalk(null), Math.min(5000, 45 * a.answer.length));
+    if ((a.open_box || a.tab) && $('#dash').hidden) { $('#landing').hidden = true; $('#dash').hidden = false; await switchQuarter(Q); }
+    if (a.open_box) { selBox = a.open_box; tab = 'boxes'; render(); } else if (a.tab) { tab = a.tab; render(); }
+    return; }
   setThink(true); status('Checking the close…');
   try { const res = await (await fetch(CONFIG.N8N_ASK_WEBHOOK, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q, client:'larkhall', summary:summary()})})).json();
     setThink(false); setTalk('anim'); status('Talking'); say(res.answer);
@@ -381,7 +518,7 @@ $('#mic').addEventListener('click', async () => {
   try { await navigator.mediaDevices.getUserMedia({audio:true});
     const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm');
     live = await Conversation.startSession({ agentId: CONFIG.ELEVENLABS_AGENT_ID,
-      clientTools: { get_close_summary: () => JSON.stringify(summary()), open_box: ({box}) => { if (!D.vat.boxes[box]) return 'unknown box'; selBox = box; tab = 'boxes'; render(); return 'opened'; },
+      clientTools: { get_close_summary: () => JSON.stringify(summary()), open_box: ({box}) => { if (!D.boxes[box]) return 'unknown box'; selBox = box; tab = 'boxes'; render(); return 'opened'; },
         open_flags: () => { tab = 'flags'; render(); return 'opened'; } },
       onConnect: () => { $('#mic').classList.add('live'); status('Listening…'); },
       onDisconnect: () => { live = null; $('#mic').classList.remove('live'); setTalk(null); status("Ask me about Larkhall's numbers"); },
@@ -400,6 +537,27 @@ const kindOf = n => { n = n.toLowerCase();
   if (/\.(pdf|xml)$/.test(n)) return 'bill'; if (/\.xlsx?$/.test(n)) return 'spreadsheet'; return 'other'; };
 function showDash(){ $('#landing').hidden = true; $('#dash').hidden = false; scrollTo(0,0); if (!D) switchQuarter(Q); }
 function showLanding(){ $('#dash').hidden = true; $('#landing').hidden = false; scrollTo(0,0); setMood('ok'); }
+/* Bank Format A CSVs are read here with the same rules as closeagent/bankcsv.py, and compared line by line with the close. */
+const BANK_HEADER = 'Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance';
+const CP_RULES = [["STRIPE PAYMENTS", "Stripe", "payout"], ["SHOPIFY", "Shopify", "payout"], ["ETSY", "Etsy", "payout"], ["TILLPOINT", "TillPoint", "payout"], ["HMRC VAT", "HMRC", "tax"], ["HMRC PAYE", "HMRC", "tax"], ["HMRC", "HMRC", "tax"], ["THAMESIDE CARD SERVICES", "Thameside Card Services", "card_payment"], ["ALDERWAY BUSINESS", "Alderway Business Finance Ltd", "loan"], ["STOCKWELL ARCHES", "Stockwell Arches Ltd", "rent"], ["HARBOURSIDE INS", "Harbourside Insurance", "insurance"], ["BLUEBELL COFFEE", "Bluebell Coffee Imports Ltd", "purchase"], ["MERIDIAN GREEN", "Meridian Green Coffee", "purchase"], ["ALTIPLANO COFFEE", "Altiplano Coffee Traders", "purchase"], ["PRESSMARK", "Pressmark Packaging Ltd", "purchase"], ["NORTHFOLD", "Northfold Labels", "purchase"], ["BREWLINE", "Brewline Equipment Ltd", "purchase"], ["DASHLINE", "Dashline Couriers", "purchase"], ["VOLT & CO", "Volt & Co", "purchase"], ["SEABRIGHT FREIGHT", "Seabright Freight Ltd", "purchase"], ["OLARIA ATLANTICA", "Olaria Atlantica", "purchase"], ["VAUXHALL PACKAGING", "Vauxhall Packaging Co", "purchase"], ["LONDON BARISTA", "London Barista Supply", "purchase"], ["KEANE & KEITH", "Keane & Keith", "purchase"], ["HALFMOON COFFEE", "Halfmoon Coffee Bar", "sale"], ["PILGRIM COFFEE", "Pilgrim Coffee House", "sale"], ["CORNER CUP", "Corner Cup", "sale"], ["LITTLE FERN", "Little Fern", "sale"], ["CASH DEPOSIT", "Cash Deposit", "cash"], ["CASH WITHDRAWAL", "Cash Withdrawal", "cash"], ["ATM ", "Cash Withdrawal", "cash"], ["INTL WIRE FEE", "Thameside Bank", "fee"], ["INTL PAY FEE", "Thameside Bank", "fee"], ["MONTHLY ACCOUNT FEE", "Thameside Bank", "fee"], ["BANK CHARGE", "Thameside Bank", "fee"]];
+function bankType(desc, tx, amt){ const u = desc.toUpperCase();
+  for (const [needle, cp, t] of CP_RULES) if (u.includes(needle)) return [cp, t];
+  if (tx === 'CHG' || tx === 'FEE') return ['Bank', 'fee']; if (tx === 'CPT' || u.includes('CASH')) return ['Cash', 'cash'];
+  if (u.startsWith('CARD ')) return [u.split(/\s+/).slice(2).join(' ') || desc, amt < 0 ? 'purchase' : 'other'];
+  if ((tx === 'FPI' || tx === 'BGC') && amt > 0) return [desc, 'sale']; if (tx === 'SO') return [desc, /RENT|ARCHES/.test(u) ? 'rent' : 'purchase'];
+  if (tx === 'DD') return [desc, 'purchase']; if (tx === 'FPO') return [desc, u.includes('FERNANDES') ? 'transfer' : 'purchase']; return [desc, 'other']; }
+async function readBankCSV(file){
+  const buf = await file.arrayBuffer(); let t = new TextDecoder('utf-8').decode(buf); if (t.includes('\uFFFD')) t = new TextDecoder('windows-1252').decode(buf);
+  t = t.replace(/^\uFEFF/, ''); if (!t.startsWith(BANK_HEADER)) return null;
+  const rows = parseCSV(t), h = rows[0], out = [];
+  rows.slice(1).forEach((r, i) => { const o = Object.fromEntries(h.map((k, j) => [k, (r[j] || '').trim()]));
+    const amt = o['Credit Amount'] ? +o['Credit Amount'] : o['Debit Amount'] ? -o['Debit Amount'] : null; if (amt == null || !o['Transaction Date']) return;
+    const [dd, mm, yy] = o['Transaction Date'].split('/'), [cp, type] = bankType(o['Transaction Description'], o['Transaction Type'], amt);
+    out.push({ row: i + 2, date: `${yy}-${mm}-${dd}`, description: o['Transaction Description'], counterparty: cp, type, amount: amt }); });
+  return out; }
+const quarterOf = d => d >= '2026-06' && d < '2026-09' ? '2026-06_2026-08' : d >= '2026-09' && d < '2026-12' ? '2026-09_2026-11' : null;
+let uploads = [];
+
 async function handleUpload(list){
   const files = [...list].filter(f => !f.name.startsWith('.')); if (!files.length) return;
   $('#work').scrollIntoView({behavior:'smooth'});
@@ -407,7 +565,14 @@ async function handleUpload(list){
   $('#statusCard').innerHTML = `<div class="empty"><div id="workPig" style="width:130px;margin:0 auto"></div><h3>Reading your files…</h3><ul class="steps">${steps.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
   mountPig($('#workPig')); setThink(true);
   const li = [...document.querySelectorAll('.steps li')], tick = async i => { await new Promise(r=>setTimeout(r,300)); li[i].classList.add('done'); };
-  await tick(0); const kinds = {}; files.forEach(f => (kinds[kindOf(f.name)] ??= []).push(f.name)); await tick(1);
+  uploads = files;
+  await tick(0); const kinds = {}; files.forEach(f => (kinds[kindOf(f.name)] ??= []).push(f.name));
+  const bankFiles = []; for (const f of files) { if (!/\.csv$/i.test(f.name)) continue; const lines = await readBankCSV(f).catch(() => null); if (lines) bankFiles.push({ f, lines }); }
+  bankFiles.forEach(({ f }) => { for (const k in kinds) kinds[k] = kinds[k].filter(n => n !== f.name); (kinds['bank export'] ??= []).push(f.name); });
+  for (const k in kinds) if (!kinds[k].length) delete kinds[k];
+  const months = {}; bankFiles.forEach(b => b.lines.forEach(l => months[l.date.slice(0, 7)] = (months[l.date.slice(0, 7)] || 0) + 1));
+  const topMonth = Object.entries(months).sort((a, b) => b[1] - a[1])[0]?.[0]; if (topMonth && quarterOf(topMonth)) Q = quarterOf(topMonth);
+  await tick(1);
   let known = new Set(), err = null;
   try { D = await load(Q);
     const add = s => s?.file && known.add(s.file.split('/').pop());
@@ -416,11 +581,24 @@ async function handleUpload(list){
   } catch (e) { err = e; }
   await tick(2); setThink(false);
   if (err) { setMood('alarmed'); $('#statusCard').insertAdjacentHTML('beforeend', `<div class="err">Could not reach the close agent's results: ${esc(err.message)}</div>`); return; }
-  const inRun = files.filter(f => known.has(f.name)), fresh = files.filter(f => !known.has(f.name));
+  const isBank = f => bankFiles.some(b => b.f === f), inRun = files.filter(f => !isBank(f) && known.has(f.name)), fresh = files.filter(f => !isBank(f) && !known.has(f.name));
+  const key = b => `${b.date}|${b.description}|${(+b.amount).toFixed(2)}`, have = new Set(D.bank.map(key));
+  let same = 0, added = [], other = 0;
+  for (const { f, lines } of bankFiles) for (const l of lines) {
+    if (quarterOf(l.date) !== Q) { other++; continue; }
+    if (have.has(key(l))) { same++; continue; }
+    const id = `upload-${f.name}-${l.row}`; have.add(key(l));
+    const b = { id, ...l, amount_gbp: l.amount, currency: 'GBP', category: l.type, documents: [], status: 'new upload', upfile: files.indexOf(f),
+      explained_by: [{ text: `From your upload ${f.name}, row ${l.row}. Not in the VAT return yet: it needs a document, then the next make open.` }] };
+    D.bank.push(b); D.bk[id] = b; added.push(b); }
+  if (added.length) D.bank.sort((a, b) => a.date.localeCompare(b.date));
   await tick(3);
-  $('#uploadNote').innerHTML = `<div class="savebar"><b>Your upload</b> ${files.length} files · ${Object.entries(kinds).map(([k,v])=>`${v.length} ${esc(k)}`).join(' · ')}.
-    <span><b class="ok">${inRun.length}</b> are in the close agent's run from ${esc(D.vat.generated_at.replace('T',' '))}.</span>
-    ${fresh.length ? `<span><b style="color:var(--warn)">${fresh.length} new</b> (${fresh.slice(0,6).map(f=>esc(f.name)).join(', ')}${fresh.length>6?'…':''}). They join the figures after the next <code>make open</code>.</span>` : '<span>Nothing new: these figures already include every file.</span>'}</div>`;
+  const fileList = files.slice(0, 12).map((f, i) => `<a href="#" class="src" data-upfile="${i}">${esc(f.name)}</a>`).join(' ') + (files.length > 12 ? ' …' : '');
+  const bankNote = bankFiles.length ? `<span>Bank lines read: <b class="ok">${same} already in the close</b>${added.length ? `, <b style="color:var(--warn)">${added.length} new</b> (now in Bank lines, marked “new upload”)` : ', nothing new'}${other ? `, ${other} outside this quarter` : ''}.</span>` : '';
+  $('#uploadNote').innerHTML = `<div class="savebar"><b>Your upload</b> ${files.length} files · ${Object.entries(kinds).map(([k,v])=>`${v.length} ${esc(k)}`).join(' · ')}. ${bankNote}
+    ${inRun.length || !bankFiles.length ? `<span><b class="ok">${inRun.length}</b> other files are in the close agent's run` : '<span>'}${inRun.length || !bankFiles.length ? ` from ${esc(D.vat.generated_at.replace('T',' '))}.` : ''}</span>
+    ${fresh.length ? `<span><b style="color:var(--warn)">${fresh.length} new</b> (${fresh.slice(0,6).map(f=>esc(f.name)).join(', ')}${fresh.length>6?'…':''}). They join the figures after the next <code>make open</code>.</span>` : added.length ? '' : '<span>Nothing new: these figures already include every file.</span>'}<div class="hint" style="flex-basis:100%">Click a file to open it: ${fileList}</div></div>`;
+  if (added.length) { tab = 'bank'; bankOnlyFlagged = true; }
   $('#landing').hidden = true; $('#dash').hidden = false; scrollTo(0,0); await switchQuarter(Q);
 }
 document.querySelectorAll('[data-picker]').forEach(inp => inp.addEventListener('change', e => handleUpload(e.target.files)));

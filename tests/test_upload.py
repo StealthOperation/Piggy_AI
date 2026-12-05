@@ -144,6 +144,56 @@ def test_upload_dedupes_bank_lines_by_content(scratch, tmp_path, monkeypatch):
     assert len(uploaded_lines.read_text().splitlines()) == 3
 
 
+def test_other_client_bank_line_does_not_match_larkhall_upload(scratch):
+    pack_lines = scratch / "starter" / "data" / "bank_lines.jsonl"
+    pack_lines.parent.mkdir(parents=True)
+    other = {
+        "id": "other-bank-line-1",
+        "client": "other-client",
+        "date": "2026-11-28",
+        "description": "ROASTMASTER SUPPLIES",
+        "amount": -186.0,
+    }
+    pack_lines.write_text(json.dumps(other) + "\n")
+
+    incoming = {
+        "id": "lar-bank-202611s2-0003",
+        "client": "larkhall",
+        "date": "2026-11-28",
+        "description": "ROASTMASTER SUPPLIES",
+        "amount": -186.0,
+    }
+
+    assert upload.merge_bank_lines([incoming], "larkhall") == {"added": 1, "duplicates": 0}
+
+
+def test_duplicate_uploaded_id_does_not_hide_new_bank_content(scratch):
+    pack_lines = scratch / "starter" / "data" / "bank_lines.jsonl"
+    pack_lines.parent.mkdir(parents=True)
+    pack_id = "lar-bank-202611-0002"
+    pack = next(
+        json.loads(line)
+        for line in (DATA / "starter" / "data" / "bank_lines.jsonl").read_text().splitlines()
+        if json.loads(line)["id"] == pack_id
+    )
+    pack_lines.write_text(json.dumps(pack) + "\n")
+
+    stale_upload = {
+        **pack,
+        "date": "2026-11-28",
+        "description": "ROASTMASTER SUPPLIES",
+        "amount": -186.0,
+    }
+    uploaded_lines = scratch / "clients" / "larkhall" / "bank_lines_uploaded.jsonl"
+    uploaded_lines.write_text(json.dumps(stale_upload) + "\n")
+    incoming = {
+        **stale_upload,
+        "id": "lar-bank-202611s2-0003",
+    }
+
+    assert upload.merge_bank_lines([incoming], "larkhall") == {"added": 1, "duplicates": 0}
+
+
 def test_duplicate_receipt_is_removed_from_incoming(scratch):
     receipt = sorted((CLIENT_SEP / "receipts").glob("*.jpg"))[0]
     filed = scratch / "clients" / "larkhall" / "receipts" / receipt.name

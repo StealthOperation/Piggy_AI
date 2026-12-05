@@ -178,6 +178,8 @@ def merge_bank_lines(records: list[dict], client: str) -> dict:
             if not line.strip():
                 continue
             existing = json.loads(line)
+            if existing.get("client") != client or existing["id"] in seen:
+                continue
             seen.add(existing["id"])
             key = (existing["date"], existing["description"].strip(), Decimal(str(existing["amount"])))
             content_counts[key] += 1

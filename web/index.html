@@ -370,7 +370,9 @@ const CONFIG = {
   // Results written by the backend (make worked / make open). ?data=<url> overrides, e.g. a local server on out/
   // GitHub Pages serves out/ next to index.html; a file:// copy falls back to the committed results on GitHub.
   DATA_BASE: params.get('data') || (location.protocol === 'file:' ? 'https://raw.githubusercontent.com/StealthOperation/Piggy_AI/main/out/' : 'out/'),
-  N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: 'agent_1901m934rw9rfy2tf8w5bczc9r4z',
+  N8N_ASK_WEBHOOK: '', N8N_DECISION_WEBHOOK: '', ELEVENLABS_AGENT_ID: 'agent_9501m93adbe8e418xs3wwjp1fqkk',
+  // 'elevenlabs' = the agent above; 'browser' = the browser's own speech. ElevenLabs falls back to browser speech if it can't connect.
+  VOICE: params.get('voice') || 'elevenlabs',
 };
 const GH = `https://github.com/${CONFIG.REPO}`;
 document.getElementById('ghLink').href = GH; document.getElementById('ghFoot').href = GH;
@@ -654,7 +656,7 @@ document.addEventListener('click', async e => {
   else if ('connect' in t.dataset) { try { fileHandle = await showSaveFilePicker({suggestedName:'decisions.json', types:[{description:'JSON', accept:{'application/json':['.json']}}]}); await persist(); render(); } catch {} }
   else if ('more' in t.dataset) { limit = 1e9; render(); }
   else if (t.dataset.gotoflag) { tab = 'flags'; render(); }
-  else if (t.id === 'closeChat') { $('#chat').classList.remove('open'); $('#fab').style.display = ''; if (live) live.endSession(); }
+  else if (t.id === 'closeChat') { $('#chat').classList.remove('open'); $('#fab').style.display = ''; if (live) live.endSession(); stopVoice(); }
   else if (t.hasAttribute('data-openchat')) { e.preventDefault(); $('#chat').classList.add('open'); $('#fab').style.display = 'none'; startVoice(); }
 });
 document.addEventListener('input', e => { if (e.target.matches('[data-filter]')) { filter = e.target.value; const pos = e.target.selectionStart; render(); const i = $('[data-filter]'); i.focus(); i.setSelectionRange(pos, pos); } });
@@ -713,7 +715,7 @@ async function ask(q){
     setTimeout(() => setTalk(null), Math.min(5000, 45 * a.answer.length));
     if ((a.open_box || a.tab) && $('#dash').hidden) { $('#landing').hidden = true; $('#dash').hidden = false; await switchQuarter(Q); }
     if (a.open_box) { selBox = a.open_box; tab = 'boxes'; render(); } else if (a.tab) { tab = a.tab; render(); }
-    return; }
+    return a.answer; }
   setThink(true); status('Checking the close…');
   try { const res = await (await fetch(CONFIG.N8N_ASK_WEBHOOK, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q, client:'larkhall', facts:localAnswer(q).answer, summary:summary()})})).json();
     if (!res || !res.answer) throw new Error('no answer in reply');
@@ -721,30 +723,91 @@ async function ask(q){
     setTimeout(() => { setTalk(null); status("Ask me about Larkhall's numbers"); }, Math.min(6000, 55 * res.answer.length));
     if (res.open_box) { selBox = res.open_box; tab = 'boxes'; render(); }
     if (res.open_flag) { tab = 'flags'; render(); }
-  } catch (err) { setThink(false); const a = localAnswer(q); say(a.answer); say('n8n did not answer (' + err.message + '), so this came straight from the close data.', 'sys'); status('Answered from the close data'); }
+    return res.answer;
+  } catch (err) { setThink(false); const a = localAnswer(q); say(a.answer); say('n8n did not answer (' + err.message + '), so this came straight from the close data.', 'sys'); status('Answered from the close data'); return a.answer; }
 }
 $('#composer').addEventListener('submit', e => { e.preventDefault(); ask($('#q').value); });
-let live = null, voiceStarting = false;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, voiceOn = false, voiceBusy = false;
+function speak(t){
+  return new Promise(done => {
+    if (!window.speechSynthesis) return done();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t.replace(/−/g, 'minus ').replace(/£/g, '£'));
+    u.lang = 'en-GB'; u.rate = 1.05; u.onend = u.onerror = () => done();
+    setTalk('anim'); status('Talking'); speechSynthesis.speak(u);
+  }).then(() => setTalk(null));
+}
+function listen(){
+  if (!voiceOn || voiceBusy) return;
+  rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = false; rec.maxAlternatives = 1;
+  rec.onresult = async e => {
+    const q = e.results[0][0].transcript; voiceBusy = true;
+    try { const a = await ask(q); if (a && voiceOn) await speak(a); } finally { voiceBusy = false; }
+    if (voiceOn) listen();
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') {
+      say('I can\'t hear you: allow the microphone in the address bar, or type your question below.', 'sys'); stopVoice();
+    }
+  };
+  rec.onend = () => { rec = null; if (voiceOn && !voiceBusy) setTimeout(listen, 250); };
+  $('#mic').classList.add('live'); status('Listening… ask me anything');
+  try { rec.start(); } catch (err) {}
+}
+function stopVoice(){
+  voiceOn = false; voiceBusy = false;
+  if (rec) { rec.onend = null; rec.abort(); rec = null; }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  $('#mic').classList.remove('live'); setTalk(null); status("Ask me about Larkhall's numbers");
+}
 async function startVoice(){
-  if (live || voiceStarting) return;
-  if (!CONFIG.ELEVENLABS_AGENT_ID) { say('Voice is not connected yet. Set ELEVENLABS_AGENT_ID in CONFIG.', 'sys'); return; }
-  voiceStarting = true;
+  if (CONFIG.VOICE === 'elevenlabs' && CONFIG.ELEVENLABS_AGENT_ID) return startElevenLabs();
+  return startBrowserVoice();
+}
+async function startBrowserVoice(){
+  if (voiceOn) return;
+  if (!SR) { say('This browser has no built-in voice. Use Chrome, Edge or Safari, or type your question below.', 'sys'); return; }
+  voiceOn = true;
+  await speak("Hi, I'm Piggy. Ask me about Larkhall's VAT.");
+  listen();
+}
+let live = null, voiceStarting = false, agentSpoke = false;
+function elevenFailed(why){
+  live = null; $('#mic').classList.remove('live'); setTalk(null);
+  if (!$('#chat').classList.contains('open')) return;
+  say('ElevenLabs voice is unavailable (' + why + '), so I\'m using the browser\'s voice instead.', 'sys');
+  startBrowserVoice();
+}
+async function startElevenLabs(){
+  if (live || voiceStarting || voiceOn) return;
+  voiceStarting = true; agentSpoke = false;
+  if (!D) D = await load(Q).catch(() => null);
+  if (D && !D.boxes) computeHealth();
   try { const mic = await navigator.mediaDevices.getUserMedia({audio:true});
     mic.getTracks().forEach(t => t.stop());
-    const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm');
+    const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.30.0/+esm');
+    const openDash = async () => { if ($('#dash').hidden) { $('#landing').hidden = true; $('#dash').hidden = false; await switchQuarter(Q); } };
     live = await Conversation.startSession({ agentId: CONFIG.ELEVENLABS_AGENT_ID,
-      clientTools: { get_close_summary: () => JSON.stringify(summary()), open_box: ({box}) => { if (!D.boxes[box]) return 'unknown box'; selBox = box; tab = 'boxes'; render(); return 'opened'; },
-        open_flags: () => { tab = 'flags'; render(); return 'opened'; } },
+      dynamicVariables: { user_name: 'Maya', close_summary: JSON.stringify(summary() || {}) },
+      clientTools: { get_close_summary: () => JSON.stringify(summary()),
+        open_box: async ({box}) => { const k = /^\d$/.test(String(box)) ? 'box' + box : String(box); if (!D.boxes[k]) return 'unknown box'; await openDash(); selBox = k; tab = 'boxes'; render(); return 'opened'; },
+        open_flags: async () => { await openDash(); tab = 'flags'; render(); return 'opened'; } },
       onConnect: () => { $('#mic').classList.add('live'); status('Listening…'); },
-      onDisconnect: () => { live = null; $('#mic').classList.remove('live'); setTalk(null); status("Ask me about Larkhall's numbers"); },
+      onDisconnect: d => { if (d && d.reason === 'error' && !agentSpoke) return elevenFailed(d.message || 'connection lost');
+        live = null; $('#mic').classList.remove('live'); setTalk(null); status("Ask me about Larkhall's numbers"); },
       onModeChange: ({mode}) => { setTalk(mode === 'speaking' ? 'anim' : null); status(mode === 'speaking' ? 'Talking' : 'Listening…'); },
-      onMessage: ({message, source}) => say(message, source === 'user' ? 'me' : 'pig'),
+      onMessage: ({message, source}) => { if (source !== 'user') agentSpoke = true; say(message, source === 'user' ? 'me' : 'pig'); },
       onError: err => { say('Voice error: ' + err, 'sys'); setMood('alarmed', 1800); } });
-  } catch (err) { say('Could not start voice: ' + err.message, 'sys'); setMood('alarmed', 1800); }
+  } catch (err) {
+    if (err && err.name === 'NotAllowedError') { say('I can\'t hear you: allow the microphone in the address bar, or type your question below.', 'sys'); setMood('alarmed', 1800); }
+    else elevenFailed(err && err.message || 'could not connect');
+  }
   finally { voiceStarting = false; }
 }
 $('#mic').addEventListener('click', async () => {
   if (live) { await live.endSession(); return; }
+  if (voiceOn) { stopVoice(); return; }
   await startVoice();
 });
 

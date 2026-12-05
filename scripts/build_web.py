@@ -17,5 +17,7 @@ if "--site" in sys.argv:
     shutil.copytree(ROOT / "out", site / "out", ignore=shutil.ignore_patterns("cache", "*.log", "*.txt", "decisions.json"))
     shutil.copytree(ROOT / "data" / "clients" / "larkhall", site / "data" / "clients" / "larkhall")
     shutil.copytree(ROOT / "data" / "this-week" / "larkhall", site / "data" / "this-week" / "larkhall")
+    shutil.copytree(ROOT / "data" / "worked-examples" / "larkhall", site / "data" / "worked-examples" / "larkhall")
+    shutil.copytree(ROOT / "data" / "reference" / "exchange_rates", site / "data" / "reference" / "exchange_rates")
     (site / ".nojekyll").write_text("")
     print("built _site/ (index.html, out/, and Larkhall source files)")

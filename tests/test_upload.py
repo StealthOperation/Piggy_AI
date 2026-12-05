@@ -106,6 +106,17 @@ def test_sort_conflict_never_overwrites(scratch, tmp_path):
     assert (target_dir / "IMG_9999-2.jpg").read_bytes() == b"different bytes"
 
 
+def test_upload_command_leaves_gitkeep_in_incoming(scratch, capsys):
+    incoming = scratch / "incoming"
+    incoming.mkdir()
+    marker = incoming / ".gitkeep"
+    marker.touch()
+
+    assert upload.main([]) == 0
+    assert marker.exists()
+    assert "nothing to upload" in capsys.readouterr().out
+
+
 def test_loader_includes_uploaded_lines():
     """The pipeline loader must expose lines the upload feature registered (whichever exist)."""
     from closeagent import loader

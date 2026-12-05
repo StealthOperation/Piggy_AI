@@ -1,0 +1,100 @@
+name: Run the close
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/incoming/**
+      - out/decisions.json
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * 1"
+  pull_request:
+    paths:
+      - closeagent/**
+      - tests/**
+      - .github/workflows/close.yml
+      - Makefile
+      - requirements.txt
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: close
+  cancel-in-progress: false
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install Tesseract and Python dependencies
+        run: |
+          sudo apt-get install -y tesseract-ocr
+          python -m pip install -r requirements.txt
+      - name: File incoming documents
+        run: |
+          incoming="$(find data/incoming -type f ! -name .gitkeep -print -quit)"
+          if [[ -n "$incoming" ]]; then
+            make upload
+            remaining="$(find data/incoming -type f ! -name .gitkeep -print -quit)"
+            if [[ -n "$remaining" ]]; then
+              echo "::error::Upload left a file in data/incoming: $remaining"
+              exit 1
+            fi
+          else
+            echo "No incoming files"
+          fi
+      - name: Test close
+        run: make test
+      - name: Rebuild reports
+        run: make worked open
+      - name: Commit updated data and reports
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Piggy close agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data out
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Close agent: rerun ($GITHUB_EVENT_NAME)"
+            gh auth setup-git
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+            gh workflow run pages.yml --ref main
+          fi
+      - name: Summarize Sep–Nov results
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          period = Path("out/2026-09_2026-11/vat_return.json")
+          data = json.loads(period.read_text())
+          print("## Sep–Nov 2026")
+          print()
+          print("| Box | Description | Amount |")
+          print("|---:|---|---:|")
+          for number in range(1, 8):
+              box = data["boxes"][f"box{number}"]
+              amount = box["value"]
+              display = f"{amount:,.0f}" if number >= 6 else f"{amount:,.2f}"
+              print(f"| {number} | {box['label']} | £{display} |")
+          counts = data["flag_counts"]
+          total = sum(counts.values())
+          breakdown = ", ".join(f"{severity}: {count}" for severity, count in counts.items())
+          print()
+          print(f"Open flags: {total} ({breakdown})")
+          PY

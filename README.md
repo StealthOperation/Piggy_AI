@@ -10,6 +10,19 @@ https://stealthoperation.github.io/Piggy_AI/ is our static site, built from `web
 It shows the worked and open quarters, box details, source previews, flags, messages, bank lines, and Fiona's checklist.
 The site build includes `out/` and Larkhall's source files for same-site previews.
 
+## How it runs by itself
+
+A new file in `data/incoming/` or a decision in `out/decisions.json` starts the close on GitHub. It also runs at
+07:00 UTC on Mondays, or when someone presses **Rebuild reports now**. The workflow files uploads, runs the tests, rebuilds
+both quarters and their PDF and Excel working papers, then asks Pages to publish any changes. Code pull requests run
+the tests without committing client data.
+
+To connect Piggy:
+
+1. Make a fine-grained token for `Piggy_AI` with Contents and Actions read/write.
+2. Click **Connect GitHub** in Piggy and paste the token. It stays in this browser.
+3. Drop files and choose **Send to GitHub**, or save Fiona's decisions from the Flags tab.
+
 ## Run locally
 
 Install the Python dependencies, then run:

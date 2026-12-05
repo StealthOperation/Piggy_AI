@@ -1,0 +1,11 @@
+NORTHFOLD LABELS
+INVOICE NF-8841 | Date: 08/10/2026
+VAT Reg: GB901522211
+Bill To: Larkhall Coffee Roasters Ltd
+6,500 Thermal coffee Bag Labels £285.00
+Net £285.00
+VAT (20%) £57.00
+TOTAL DUE £342.00
+PAID BY BACS / 14 DAYS NET
+Synthetic data, Alfrd Hackathon 2026
+

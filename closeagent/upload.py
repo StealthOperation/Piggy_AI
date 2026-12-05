@@ -267,7 +267,9 @@ def main(argv=None) -> int:
     ap.add_argument("--copy", action="store_true", help="copy instead of move (keeps the originals)")
     args = ap.parse_args(argv)
 
-    files = [Path(f) for f in args.files] or sorted(p for p in incoming().iterdir() if p.is_file())
+    files = [Path(f) for f in args.files] or sorted(
+        p for p in incoming().iterdir() if p.is_file() and p.name != ".gitkeep"
+    )
     if not files:
         print("nothing to upload: drop files into data/incoming/ or pass paths")
         return 0

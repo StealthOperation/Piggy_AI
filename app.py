@@ -6,6 +6,7 @@ import csv, io, json, os, datetime as dt
 from pathlib import Path
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 ROOT = Path(__file__).parent
 OUT, DATA = ROOT / "out", ROOT / "data"
@@ -127,6 +128,13 @@ for f in D["flags"]:
         f["status"], f["decision_note"] = dec[f["id"]]["decision"], dec[f["id"]].get("note")
 UNRESOLVED = ("open", "ask client")
 open_flags = [f for f in D["flags"] if f["status"] in UNRESOLVED]
+components.html(
+    """
+    <elevenlabs-convai agent-id="agent_1901m934rw9rfy2tf8w5bczc9r4z"></elevenlabs-convai>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+    """,
+    height=600,
+)
 
 st.title("Larkhall Coffee Roasters Ltd")
 st.caption(f"VAT {vat['vrn']} · period {vat['period_start']} to {vat['period_end']} · generated {vat['generated_at']}")

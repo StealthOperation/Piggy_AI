@@ -245,11 +245,14 @@ $('#heroPig').addEventListener('click', () => setMood('happy', 1400));
 
 /* ================= Decisions (same shape the backend applies from out/decisions.json) ================= */
 const DKEY = 'piggy.flag-decisions';
+const EKEY = 'piggy.decision-edits';
 let decisions = JSON.parse(localStorage.getItem(DKEY) || '{}');
+let decisionEdits = JSON.parse(localStorage.getItem(EKEY) || '{}');
 let fileHandle = null;
 let savingDecisions = false;
 async function persist(){
   localStorage.setItem(DKEY, JSON.stringify(decisions));
+  localStorage.setItem(EKEY, JSON.stringify(decisionEdits));
   if (fileHandle) { try { const w = await fileHandle.createWritable(); await w.write(JSON.stringify(decisions, null, 1)); await w.close(); saveState = `Saved to ${fileHandle.name}`; }
     catch (e) { saveState = 'Could not write the file: ' + e.message; } }
   if (CONFIG.N8N_DECISION_WEBHOOK) fetch(CONFIG.N8N_DECISION_WEBHOOK, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(decisions)}).catch(()=>{});
@@ -257,6 +260,7 @@ async function persist(){
 let saveState = 'Saved in this browser. Connect a file to write decisions.json directly.';
 async function decide(id, decision){
   decisions[id] = { decision, note: ($(`[data-note="${CSS.escape(id)}"]`)?.value || ''), at: new Date().toISOString().slice(0,19) };
+  decisionEdits[id] = 'set';
   await persist(); computeHealth(); render();
   setMood(decision === 'ask client' ? 'ok' : 'happy', 1300);
 }
@@ -566,7 +570,7 @@ document.addEventListener('click', async e => {
   else if (t.dataset.tab) { tab = t.dataset.tab; filter = ''; limit = 150; render(); if (tab === 'papers') void refreshAgentRuns(); }
   else if (t.dataset.payout) { selPayout = t.dataset.payout; render(); }
   else if (t.dataset.decide) decide(t.dataset.decide, t.dataset.d);
-  else if (t.dataset.undo) { delete decisions[t.dataset.undo]; await persist(); computeHealth(); render(); }
+  else if (t.dataset.undo) { delete decisions[t.dataset.undo]; decisionEdits[t.dataset.undo] = 'removed'; await persist(); computeHealth(); render(); }
   else if ('download' in t.dataset) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(decisions, null, 1)], {type:'application/json'})); a.download = 'decisions.json'; a.click(); }
   else if ('connect' in t.dataset) { try { fileHandle = await showSaveFilePicker({suggestedName:'decisions.json', types:[{description:'JSON', accept:{'application/json':['.json']}}]}); await persist(); render(); } catch {} }
   else if ('more' in t.dataset) { limit = 1e9; render(); }
@@ -792,12 +796,17 @@ async function saveDecisionsToGitHub(button){
       if (!remote || typeof remote !== 'object' || Array.isArray(remote))
         throw new Error('GitHub decisions must be an object');
     } else if (existing.status !== 404) throw new Error(`GitHub returned HTTP ${existing.status}`);
-    const merged = {...remote, ...decisions};
+    const merged = {...remote};
+    for (const [id, action] of Object.entries(decisionEdits)) {
+      if (action === 'set') merged[id] = decisions[id];
+      else if (action === 'removed') delete merged[id];
+    }
     const body = {message:'Reviewer decisions from Piggy', content:utf8Base64(JSON.stringify(merged, null, 1)), branch:CONFIG.GH_BRANCH};
     if (sha) body.sha = sha;
     const saved = await ghRequest('/contents/out/decisions.json', {method:'PUT', body:JSON.stringify(body)});
     if (!saved.ok) throw new Error(`GitHub returned HTTP ${saved.status}`);
     decisions = merged;
+    decisionEdits = {};
     await persist();
     saveState = 'Saved to GitHub; waiting for the close run…';
     render();
